@@ -36,9 +36,7 @@ This mod aims to address all the issues listed above and make perks more consist
 
 - **Sledges [Medicine, 75]:** +15 mount HP comes from the surgeon, not the party leader.
 - **Fortitude Tonic [Medicine, 225]:** Party hero HP bonus comes from the surgeon; every hero except the surgeon gets it.
-- **Minister of Health [Medicine, 275]:** Troop HP bonus uses the surgeon's perk and Medicine skill. Default strength is 0.675 HP per Medicine point above 250 (vanilla 1; slider in MCM).
-- **Price of Loyalty [Steward, 275]:** Magnitude slider for both effects (quartermaster food/wages/combat morale loss and governor tax). Vanilla 0.5% per Steward point (MCM).
-- **Mighty Blow [Athletics, 275]:** Personal HP per Athletics point above 250 is a slider (vanilla 1; MCM). Stun-on-block is unchanged.
+- **Minister of Health [Medicine, 275]:** Troop HP bonus uses the surgeon's perk and Medicine skill (instead of the party leader's).
 - **Artisan Community [Trade, 125]:** Extra merchant recruit slot comes from the quartermaster, not the recruiting hero.
 - **Rapid Development [Trade, 175]:** Trade-good price discount only needs the quartermaster (not the clan leader as well).
 - **Masterwork [Engineering, 275]:** Siege-engine damage scales with the engineer's Engineering, not the party leader's.
@@ -46,6 +44,12 @@ This mod aims to address all the issues listed above and make perks more consist
 - **On The March [Engineering, 150], Great Leader [Leadership, 225], Enemy of the Wood [Mariner, 100], Commodore [Shipmaster, 275]:** Also work for a party that is not in an army, using that party's leader.
 - **Gilded Purse [Boatswain, 100], Popular Captain [Boatswain, 175], Port Authority / Blessings of the Sea [Boatswain, 200], Shipwright's Hand [Boatswain, 225], Merchant Fleet [Boatswain, 250]:** Moved from party leader to first mate where the effect belongs.
 - **Unflinching / Shore Master [Shipmaster, 175], Fleet Commander [Shipmaster, 200], Stormrider / Master and Commander [Shipmaster, 225]:** Ship-handling / ship-limit effects moved from party leader to navigator (troop XP halves stay with the leader).
+
+**Magnitude sliders (MCM)**
+
+- **Minister of Health [Medicine, 275]:** Troop HP per Medicine point above 250. Default 0.675 (vanilla 1; +50 HP at 330 Medicine).
+- **Price of Loyalty [Steward, 275]:** % per Steward point for both effects (quartermaster food, wages and combat morale loss above 250; governor tax above 200). Vanilla 0.5.
+- **Mighty Blow [Athletics, 275]:** Personal HP per Athletics point above 250. Vanilla 1. Stun-on-block is unchanged.
 
 **Battle fixes (on by default)**
 
