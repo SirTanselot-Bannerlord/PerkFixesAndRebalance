@@ -37,6 +37,8 @@ This mod aims to address all the issues listed above and make perks more consist
 - **Sledges [Medicine, 75]:** +15 mount HP comes from the surgeon, not the party leader.
 - **Fortitude Tonic [Medicine, 225]:** Party hero HP bonus comes from the surgeon; every hero except the surgeon gets it.
 - **Minister of Health [Medicine, 275]:** Troop HP bonus uses the surgeon's perk and Medicine skill. Default strength is 0.675 HP per Medicine point above 250 (vanilla 1; slider in MCM).
+- **Price of Loyalty [Steward, 275]:** Magnitude slider for both effects (quartermaster food/wages/combat morale loss and governor tax). Vanilla 0.5% per Steward point (MCM).
+- **Mighty Blow [Athletics, 275]:** Personal HP per Athletics point above 250 is a slider (vanilla 1; MCM). Stun-on-block is unchanged.
 - **Artisan Community [Trade, 125]:** Extra merchant recruit slot comes from the quartermaster, not the recruiting hero.
 - **Rapid Development [Trade, 175]:** Trade-good price discount only needs the quartermaster (not the clan leader as well).
 - **Masterwork [Engineering, 275]:** Siege-engine damage scales with the engineer's Engineering, not the party leader's.

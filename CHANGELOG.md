@@ -20,3 +20,7 @@ Initial Nexus release. See `NEXUS.md`.
 ## 1.0.3
 
 - Localization support: every player-facing string (perk tooltips and MCM) has a translation key; English template ships under `ModuleData/Languages/`. Untranslated languages still show English. Thanks to [Cartoonist57](https://forums.nexusmods.com/profile/3230702-cartoonist57/) (OhMyMike57 on GitHub).
+
+## 1.0.4
+
+- MCM sliders for **Price of Loyalty** (Steward 275: % per Steward point, vanilla 0.5, range 0.05–1) and **Mighty Blow** (Athletics 275: personal HP per Athletics above 250, vanilla 1, range 0.05–2). Same style as Minister of Health.
