@@ -25,8 +25,10 @@ namespace PerkFixesAndRebalance
         private const string VanillaNoHorse = " Vanilla skips any troop with a horse in its equipment, so cavalry and horse archers never get it, even on foot.";
         private const string Campaign = "{=PFx_McmGroup_Campaign}Campaign";
         private const string Crossbow = Campaign + "|{=PFx_McmGroup_Crossbow}Crossbow";
+        private const string Steward = Campaign + "|{=PFx_McmGroup_Steward}Steward";
         private const string Trade = Campaign + "|{=PFx_McmGroup_Trade}Trade";
         private const string Medicine = Campaign + "|{=PFx_McmGroup_Medicine}Medicine";
+        private const string Athletics = Campaign + "|{=PFx_McmGroup_Athletics}Athletics";
         private const string Engineering = Campaign + "|{=PFx_McmGroup_Engineering}Engineering";
         private const string Tactics = Campaign + "|{=PFx_McmGroup_Tactics}Tactics";
         private const string ArmyCommander = Campaign + "|{=PFx_McmGroup_ArmyCommander}Army commander";
@@ -120,6 +122,11 @@ namespace PerkFixesAndRebalance
         [SettingPropertyGroup(Crossbow, GroupOrder = 0)]
         public bool PickedShotsCrossbowOnly { get; set; } = true;
 
+        [SettingPropertyFloatingInteger("{=PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint}Price of Loyalty (275): % per Steward point", 0.05f, 2f, "0.00", Order = 0, RequireRestart = false,
+            HintText = "{=PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint_Hint}Magnitude for both effects: quartermaster food, wages and combat morale loss per Steward above 250, and governor tax per Steward above 200. Vanilla is 0.5." + LoadNote)]
+        [SettingPropertyGroup(Steward, GroupOrder = 1)]
+        public float PriceOfLoyaltyPercentPerSkillPoint { get; set; } = 0.5f;
+
         [SettingPropertyBool("{=PFx_Mcm_ArtisanCommunityQuartermaster}Artisan Community (125): recruit slot from quartermaster", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_ArtisanCommunityQuartermaster_Hint}The +1 recruitment slot with merchant notables comes from the quartermaster of the recruiting hero's party, as described. Vanilla reads the recruiting hero (usually the party leader)." + LoadNote)]
         [SettingPropertyGroup(Trade, GroupOrder = 2)]
@@ -149,6 +156,11 @@ namespace PerkFixesAndRebalance
             HintText = "{=PFx_Mcm_MinisterOfHealthHitpointsPerSkillPoint_Hint}Troop HP per Medicine point above 250, from whoever holds the perk. Vanilla is 1. The default 0.675 gives +50 HP at 330 Medicine." + LoadNote)]
         [SettingPropertyGroup(Medicine)]
         public float MinisterOfHealthHitpointsPerSkillPoint { get; set; } = 0.675f;
+
+        [SettingPropertyFloatingInteger("{=PFx_Mcm_MightyBlowHitpointsPerSkillPoint}Mighty Blow (275): HP per Athletics point above 250", 0.05f, 2f, "0.000", Order = 0, RequireRestart = false,
+            HintText = "{=PFx_Mcm_MightyBlowHitpointsPerSkillPoint_Hint}Personal hit points per Athletics point above 250. Vanilla is 1. The stun-on-block effect is unchanged." + LoadNote)]
+        [SettingPropertyGroup(Athletics, GroupOrder = 9)]
+        public float MightyBlowHitpointsPerSkillPoint { get; set; } = 1f;
 
         [SettingPropertyBool("{=PFx_Mcm_MasterworkEngineerSkill}Masterwork (275): skill from engineer", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_MasterworkEngineerSkill_Hint}The siege engine damage scales with the Engineering of the engineer, who is the one that needs the perk. Vanilla uses the party leader's Engineering." + LoadNote)]
