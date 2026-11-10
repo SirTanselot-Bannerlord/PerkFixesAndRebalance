@@ -21,6 +21,7 @@ namespace PerkFixesAndRebalance
         private const string Vandal = ArmorPenetration + "|{=PFx_McmGroup_Vandal}Vandal (Two-Handed, 225)";
         private const string MovementSpeed = Battle + "|{=PFx_McmGroup_MovementSpeed}Movement speed";
         private const string SkillBonuses = Battle + "|{=PFx_McmGroup_SkillBonuses}Captain skill bonuses for all troops";
+        private const string Athletics = Battle + "|{=PFx_McmGroup_Athletics}Athletics";
         private const string Mariner = Battle + "|{=PFx_McmGroup_Mariner}Mariner (War Sails)";
         private const string VanillaNoHorse = " Vanilla skips any troop with a horse in its equipment, so cavalry and horse archers never get it, even on foot.";
         private const string Campaign = "{=PFx_McmGroup_Campaign}Campaign";
@@ -28,7 +29,6 @@ namespace PerkFixesAndRebalance
         private const string Steward = Campaign + "|{=PFx_McmGroup_Steward}Steward";
         private const string Trade = Campaign + "|{=PFx_McmGroup_Trade}Trade";
         private const string Medicine = Campaign + "|{=PFx_McmGroup_Medicine}Medicine";
-        private const string Athletics = Campaign + "|{=PFx_McmGroup_Athletics}Athletics";
         private const string Engineering = Campaign + "|{=PFx_McmGroup_Engineering}Engineering";
         private const string Tactics = Campaign + "|{=PFx_McmGroup_Tactics}Tactics";
         private const string ArmyCommander = Campaign + "|{=PFx_McmGroup_ArmyCommander}Army commander";
@@ -117,6 +117,11 @@ namespace PerkFixesAndRebalance
         [SettingPropertyGroup(SkillBonuses)]
         public bool FlexibleFighterCavalry { get; set; } = true;
 
+        [SettingPropertyFloatingInteger("{=PFx_Mcm_MightyBlowHitpointsPerSkillPoint}Mighty Blow (275): HP per Athletics point above 250", 0.05f, 2f, "0.000", Order = 0, RequireRestart = false,
+            HintText = "{=PFx_Mcm_MightyBlowHitpointsPerSkillPoint_Hint}Personal hit points per Athletics point above 250. Vanilla is 1. The stun-on-block effect is unchanged." + LoadNote)]
+        [SettingPropertyGroup(Athletics, GroupOrder = 3)]
+        public float MightyBlowHitpointsPerSkillPoint { get; set; } = 1f;
+
         [SettingPropertyBool("{=PFx_Mcm_PickedShotsCrossbowOnly}Picked Shots (250): crossbow troops only", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_PickedShotsCrossbowOnly_Hint}The -50% wage for tier 4+ ranged troops and the +5 HP for ranged troops only apply to troops that carry a crossbow." + LoadNote)]
         [SettingPropertyGroup(Crossbow, GroupOrder = 0)]
@@ -156,11 +161,6 @@ namespace PerkFixesAndRebalance
             HintText = "{=PFx_Mcm_MinisterOfHealthHitpointsPerSkillPoint_Hint}Troop HP per Medicine point above 250, from whoever holds the perk. Vanilla is 1. The default 0.675 gives +50 HP at 330 Medicine." + LoadNote)]
         [SettingPropertyGroup(Medicine)]
         public float MinisterOfHealthHitpointsPerSkillPoint { get; set; } = 0.675f;
-
-        [SettingPropertyFloatingInteger("{=PFx_Mcm_MightyBlowHitpointsPerSkillPoint}Mighty Blow (275): HP per Athletics point above 250", 0.05f, 2f, "0.000", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_MightyBlowHitpointsPerSkillPoint_Hint}Personal hit points per Athletics point above 250. Vanilla is 1. The stun-on-block effect is unchanged." + LoadNote)]
-        [SettingPropertyGroup(Athletics, GroupOrder = 9)]
-        public float MightyBlowHitpointsPerSkillPoint { get; set; } = 1f;
 
         [SettingPropertyBool("{=PFx_Mcm_MasterworkEngineerSkill}Masterwork (275): skill from engineer", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_MasterworkEngineerSkill_Hint}The siege engine damage scales with the Engineering of the engineer, who is the one that needs the perk. Vanilla uses the party leader's Engineering." + LoadNote)]
