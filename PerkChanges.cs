@@ -183,8 +183,8 @@ namespace PerkFixesAndRebalance
                 Edit(perks, "_medicineSledges", secondaryRole: PartyRole.Surgeon);
             }
 
-            // Slider is the displayed % (0.5); perk bonuses are AddFactor (±0.005). Always set so MCM Done can restore vanilla.
-            float priceOfLoyalty = s.PriceOfLoyaltyPercentPerSkillPoint / 100f;
+            // Slider is percentage points (vanilla 0.5 → AddFactor ±0.005). Always set so MCM Done can restore vanilla.
+            float priceOfLoyalty = s.PriceOfLoyaltyPercentPerSkillPoint * 0.01f;
             Edit(perks, "_stewardPriceOfLoyalty", primaryBonus: -priceOfLoyalty, secondaryBonus: priceOfLoyalty);
 
             // Secondary only: personal HP per Athletics above 250. Primary stun-on-block stays vanilla.

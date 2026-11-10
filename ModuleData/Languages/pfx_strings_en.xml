@@ -186,7 +186,7 @@
     <string id="PFx_Mcm_PickedShotsCrossbowOnly" text="Picked Shots (250): crossbow troops only" />
     <string id="PFx_Mcm_PickedShotsCrossbowOnly_Hint" text="The -50% wage for tier 4+ ranged troops and the +5 HP for ranged troops only apply to troops that carry a crossbow. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint" text="Price of Loyalty (275): % per Steward point" />
-    <string id="PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint_Hint" text="Magnitude for both effects: quartermaster food, wages and combat morale loss per Steward above 250, and governor tax per Steward above 200. Vanilla is 0.5. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint_Hint" text="Percentage points for both effects (quartermaster food, wages and combat morale loss per Steward above 250; governor tax per Steward above 200). 0.5 is vanilla 0.5% per point. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_ArtisanCommunityQuartermaster" text="Artisan Community (125): recruit slot from quartermaster" />
     <string id="PFx_Mcm_ArtisanCommunityQuartermaster_Hint" text="The +1 recruitment slot with merchant notables comes from the quartermaster of the recruiting hero's party, as described. Vanilla reads the recruiting hero (usually the party leader). Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_RapidDevelopmentQuartermaster" text="Rapid Development (175): price discount from quartermaster" />
