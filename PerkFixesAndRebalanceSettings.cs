@@ -122,7 +122,7 @@ namespace PerkFixesAndRebalance
         [SettingPropertyGroup(Crossbow, GroupOrder = 0)]
         public bool PickedShotsCrossbowOnly { get; set; } = true;
 
-        [SettingPropertyFloatingInteger("{=PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint}Price of Loyalty (275): % per Steward point", 0.05f, 2f, "0.00", Order = 0, RequireRestart = false,
+        [SettingPropertyFloatingInteger("{=PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint}Price of Loyalty (275): % per Steward point", 0.05f, 1f, "0.00", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint_Hint}Magnitude for both effects: quartermaster food, wages and combat morale loss per Steward above 250, and governor tax per Steward above 200. Vanilla is 0.5." + LoadNote)]
         [SettingPropertyGroup(Steward, GroupOrder = 1)]
         public float PriceOfLoyaltyPercentPerSkillPoint { get; set; } = 0.5f;
