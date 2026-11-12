@@ -581,7 +581,7 @@ namespace PerkFixesAndRebalance
         /// <summary>
         /// Captain troop-usage masks only affect order-of-battle captain scoring, not who gets the bonus in battle.
         /// Align each mask with the code's real conditions (and with MCM options that change those conditions).
-        /// Land/Naval bits: omit both when the effect applies in either context; see <see cref="TroopUsageBits"/>.
+        /// Land versus sea is vanilla's effect environment, so these masks do not repeat it.
         /// </summary>
         private static void ApplyCaptainTroopUsageMasks(DefaultPerks perks, PerkFixesAndRebalanceSettings s)
         {
@@ -616,17 +616,11 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_polearmCounterweight",
                 s.CounterweightAllTroops ? TroopUsageFlags.PolearmUser : TroopUsageFlags.OnFoot | TroopUsageFlags.PolearmUser);
 
-            // Land-only scoring: charge / mounts / land terrain. (Mounted-tagged perks already miss OnFoot sea formations.)
-            SetCaptainMask(perks, "_polearmSureFooted", TroopUsageBits.Land);
-            SetCaptainMask(perks, "_athleticsBraced", TroopUsageBits.Land);
-            SetCaptainMask(perks, "_twoHandedBeastSlayer", TroopUsageBits.Land | TroopUsageFlags.TwoHandedUser);
-            SetCaptainMask(perks, "_throwingHunter", TroopUsageBits.Land | TroopUsageFlags.ThrownUser);
-            SetCaptainMask(perks, "_throwingKnockOff", TroopUsageBits.Land | TroopUsageFlags.ThrownUser);
-            SetCaptainMask(perks, "_crossbowUnhorser", TroopUsageBits.Land | TroopUsageFlags.CrossbowUser);
-            SetCaptainMask(perks, "_polearmBraced", TroopUsageBits.Land | TroopUsageFlags.OnFoot);
-            SetCaptainMask(perks, "_polearmSteedKiller", TroopUsageBits.Land | TroopUsageFlags.OnFoot | TroopUsageFlags.PolearmUser);
-            SetCaptainMask(perks, "_tacticsDecisiveBattle", TroopUsageBits.Land | TroopUsageFlags.OnFoot);
-            SetCaptainMask(perks, "_tacticsExtendedSkirmish", TroopUsageBits.Land | TroopUsageFlags.OnFoot);
+            // Formation match only. Vanilla already keeps these off the naval list.
+            SetCaptainMask(perks, "_twoHandedBeastSlayer", TroopUsageFlags.TwoHandedUser);
+            SetCaptainMask(perks, "_throwingKnockOff", TroopUsageFlags.ThrownUser);
+            SetCaptainMask(perks, "_tacticsDecisiveBattle", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_tacticsExtendedSkirmish", TroopUsageFlags.OnFoot);
         }
 
         /// <summary>
@@ -640,30 +634,13 @@ namespace PerkFixesAndRebalance
         }
 
         /// <summary>
-        /// Naval-only captain effects. Weapon bits preserved. All War Sails captain bonuses that only run in naval
-        /// missions (or that Perk Fixes and Rebalance gates to naval) use the Naval bit.
+        /// Formation match for naval captain perks whose vanilla mask is broader than the troops who get the bonus.
+        /// Naval-only is already the effect environment, so this does not add a sea bit.
         /// </summary>
         private static void ApplyNavalCaptainTroopUsageMasks(object perks)
         {
-            SetCaptainMask(perks, "_forceful", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_enemyOfTheWood", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_rallyingCry", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_terrorOfTheSeas", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_wellStocked", TroopUsageBits.Naval | TroopUsageFlags.Ranged);
-            SetCaptainMask(perks, "_shipwrightsInsight", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_homeTurfAdvantage", TroopUsageBits.Naval | TroopUsageFlags.Melee);
-            SetCaptainMask(perks, "_boardingMaster", TroopUsageBits.Naval | TroopUsageFlags.Melee);
-            SetCaptainMask(perks, "_crewOfSpears", TroopUsageBits.Naval | TroopUsageFlags.ThrownUser);
-            SetCaptainMask(perks, "_mightyBlows", TroopUsageBits.Naval | TroopUsageFlags.TwoHandedUser);
-            SetCaptainMask(perks, "_warriorsMight", TroopUsageBits.Naval | TroopUsageFlags.ThrownUser);
-            SetCaptainMask(perks, "_theSkysFury", TroopUsageBits.Naval | TroopUsageFlags.BowUser | TroopUsageFlags.CrossbowUser);
-            SetCaptainMask(perks, "_oldSaltsTouch", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_windRider", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_shockAndAwe", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_windborne", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_chainToOars", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_seaborneFortress", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_specialArrows", TroopUsageBits.Naval);
+            // Both sides are captain when descriptions are clarified. Ammo applies to ranged crew, not every formation.
+            SetCaptainMask(perks, "_wellStocked", TroopUsageFlags.Ranged);
         }
 
         private static void SetCaptainMask(object owner, string field, TroopUsageFlags mask)

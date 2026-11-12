@@ -58,8 +58,7 @@ This mod aims to address all the issues listed above and make perks more consist
 
 **Captain scoring (order-of-battle suggestions)**
 
-- Land-only and naval-only captain perks only score in the matching battle type (for example charge/mount perks on land; Mariner ship perks at sea). This only affects who the UI suggests as captain, not who gets the bonus in a fight.
-- **Flexible Fighter [Throwing, 50]:** Horse-archer formations score this perk by default.
+- **Flexible Fighter [Throwing, 50]:** Horse-archer formations score this perk by default. Land-only and naval-only suggestions are vanilla's.
 
 **Tooltip clarifications (on by default)**
 
