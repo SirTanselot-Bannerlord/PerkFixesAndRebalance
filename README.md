@@ -2,7 +2,7 @@
 
 Mount & Blade II: Bannerlord mod — fixes broken and misleading perks, clarifies tooltips, and rebalances selected effects. Configurable in MCM.
 
-- **Game:** Bannerlord v1.4.8 (War Sails and RBM optional)
+- **Game:** Bannerlord v1.5.7 (War Sails and RBM optional)
 - **Nexus listing copy:** see [NEXUS.md](NEXUS.md)
 
 ## Build

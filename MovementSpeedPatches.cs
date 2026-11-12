@@ -60,38 +60,40 @@ namespace PerkFixesAndRebalance
             Agent captainAgent = agent.Formation?.Captain;
             CharacterObject captain = captainAgent == agent ? null : captainAgent?.Character as CharacterObject;
             bool shielded = HoldsShield(agent);
+            BattleEnvironment environment = agent.CurrentBattleEnvironment;
 
             if (shieldFix && shielded)
             {
-                PerkHelper.AddPerkBonusForCharacter(DefaultPerks.Athletics.MorningExercise, character, true, ref speed, false);
-                PerkHelper.AddPerkBonusForCharacter(DefaultPerks.Medicine.SelfMedication, character, false, ref speed, false);
+                PerkHelper.AddPerkBonusForCharacter(DefaultPerks.Athletics.MorningExercise, character, true, ref speed, environment);
+                PerkHelper.AddPerkBonusForCharacter(DefaultPerks.Medicine.SelfMedication, character, false, ref speed, environment);
                 if (captain != null)
                 {
-                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Athletics.MorningExercise, captain, ref speed);
-                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.OneHanded.ShieldBearer, captain, ref speed);
-                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.OneHanded.FleetOfFoot, captain, ref speed);
-                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.TwoHanded.RecklessCharge, captain, ref speed);
-                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Polearm.Footwork, captain, ref speed);
+                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Athletics.MorningExercise, captain, ref speed, environment);
+                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.OneHanded.ShieldBearer, captain, ref speed, environment);
+                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.OneHanded.FleetOfFoot, captain, ref speed, environment);
+                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.TwoHanded.RecklessCharge, captain, ref speed, environment);
+                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Polearm.Footwork, captain, ref speed, environment);
                     if (!formFittingOnce && character.Tier >= 3)
                     {
-                        PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Athletics.FormFittingArmor, captain, ref speed);
+                        PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Athletics.FormFittingArmor, captain, ref speed, environment);
                     }
 
                     if (character.IsInfantry)
                     {
-                        PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Athletics.Sprint, captain, ref speed);
+                        PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Athletics.Sprint, captain, ref speed, environment);
                     }
                 }
             }
 
             PerkObject formFitting = DefaultPerks.Athletics.FormFittingArmor;
             if (formFittingOnce && captain != null && character.Tier >= 3
-                && formFitting.SecondaryRole == PartyRole.Captain && captain.GetPerkValue(formFitting))
+                && formFitting.SecondaryRole == PartyRole.Captain && captain.GetPerkValue(formFitting)
+                && PerkHelper.TryGetPerkEffectBonus(formFitting, false, out float formBonus, environment))
             {
                 int applied = (shielded ? 0 : 1) + (character.IsInfantry ? 1 : 0);
                 if (applied != 1)
                 {
-                    speed.AddFactor((1 - applied) * formFitting.SecondaryBonus, formFitting.Name);
+                    speed.AddFactor((1 - applied) * formBonus, formFitting.Name);
                 }
             }
         }

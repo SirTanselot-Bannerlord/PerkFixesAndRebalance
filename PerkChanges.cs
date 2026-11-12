@@ -233,21 +233,28 @@ namespace PerkFixesAndRebalance
             _navalPerks = perks;
             PerkFixesAndRebalanceSettings s = Settings.Current;
 
+            // Vanilla now marks both perks NavalOnly. Turning the option off has to put them back to All,
+            // or a 50% "vanilla" setting would still be sea-only.
             SeaOnlyShatteringBlow = null;
             SeaOnlyShatteringVolley = null;
-            if (s.ShatteringNavalOnly || s.ShatteringArmorPenetration != VanillaShatteringPercent)
-            {
-                bool naval = s.ShatteringNavalOnly;
-                float bonus = s.ShatteringArmorPenetration / 100f;
-                PerkObject blow = Edit(perks, "_shatteringBlow", primaryBonus: bonus, secondaryBonus: bonus,
-                    primaryDescription: naval ? "{=PFx_ShatterBlowA}{VALUE}% armor penetration for melee weapons in naval battles." : null,
-                    secondaryDescription: naval ? "{=PFx_ShatterBlowB}{VALUE}% armor penetration for melee weapons wielded by crew in naval battles." : null);
-                PerkObject volley = Edit(perks, "_shatteringVolley", primaryBonus: bonus, secondaryBonus: bonus,
-                    primaryDescription: naval ? "{=PFx_ShatterVolleyA}{VALUE}% armor penetration for ranged weapons in naval battles." : null,
-                    secondaryDescription: naval ? "{=PFx_ShatterVolleyB}{VALUE}% armor penetration for ranged weapons wielded by crew in naval battles." : null);
-                SeaOnlyShatteringBlow = naval ? blow : null;
-                SeaOnlyShatteringVolley = naval ? volley : null;
-            }
+            bool navalShatter = s.ShatteringNavalOnly;
+            bool adjustShatterBonus = navalShatter || s.ShatteringArmorPenetration != VanillaShatteringPercent;
+            float? shatterBonus = adjustShatterBonus ? s.ShatteringArmorPenetration / 100f : (float?)null;
+            PerkObject.EffectEnvironment shatterEnvironment = navalShatter
+                ? PerkObject.EffectEnvironment.NavalOnly
+                : PerkObject.EffectEnvironment.All;
+            PerkObject blow = Edit(perks, "_shatteringBlow",
+                primaryBonus: shatterBonus, secondaryBonus: shatterBonus,
+                primaryDescription: navalShatter ? "{=PFx_ShatterBlowA}{VALUE}% armor penetration for melee weapons in naval battles." : null,
+                secondaryDescription: navalShatter ? "{=PFx_ShatterBlowB}{VALUE}% armor penetration for melee weapons wielded by crew in naval battles." : null,
+                primaryEffectEnvironment: shatterEnvironment, secondaryEffectEnvironment: shatterEnvironment);
+            PerkObject volley = Edit(perks, "_shatteringVolley",
+                primaryBonus: shatterBonus, secondaryBonus: shatterBonus,
+                primaryDescription: navalShatter ? "{=PFx_ShatterVolleyA}{VALUE}% armor penetration for ranged weapons in naval battles." : null,
+                secondaryDescription: navalShatter ? "{=PFx_ShatterVolleyB}{VALUE}% armor penetration for ranged weapons wielded by crew in naval battles." : null,
+                primaryEffectEnvironment: shatterEnvironment, secondaryEffectEnvironment: shatterEnvironment);
+            SeaOnlyShatteringBlow = navalShatter ? blow : null;
+            SeaOnlyShatteringVolley = navalShatter ? volley : null;
 
             ArmyCommanderPerksWhenAlone = s.ArmyCommanderPerksWhenAlone;
             Commodore = Get(perks, "_commodore");
@@ -616,8 +623,8 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_crossbowSheriff", TroopUsageFlags.CrossbowUser);
             SetCaptainMask(perks, "_twoHandedWoodChopper", TroopUsageFlags.TwoHandedUser);
             SetCaptainMask(perks, "_twoHandedShieldBreaker", TroopUsageFlags.TwoHandedUser);
-            SetCaptainMask(perks, "_twoHandedVandal", TroopUsageFlags.None);
-            SetCaptainMask(perks, "_oneHandedBasher", TroopUsageFlags.None);
+            SetCaptainMask(perks, "_twoHandedVandal", TroopUsageFlags.Any);
+            SetCaptainMask(perks, "_oneHandedBasher", TroopUsageFlags.Any);
             SetCaptainMask(perks, "_tacticsSmallUnitTactics", TroopUsageFlags.OnFoot);
             SetCaptainMask(perks, "_bowNockingPoint", TroopUsageFlags.OnFoot | TroopUsageFlags.BowUser);
             SetCaptainMask(perks, "_crossbowLooseAndMove", TroopUsageFlags.OnFoot | TroopUsageFlags.Ranged);
@@ -630,7 +637,7 @@ namespace PerkFixesAndRebalance
             // get vigor skills. Foot = Inf+Archer. Any also scores HA. Cavalry formations are added in
             // FlexibleFighterCavalryScorePatch when the skill option is on and this mask is still Foot.
             SetCaptainMask(perks, "_throwingFlexibleFighter",
-                s.FlexibleFighterScoreHorseArchers ? TroopUsageFlags.None : TroopUsageFlags.OnFoot);
+                s.FlexibleFighterScoreHorseArchers ? TroopUsageFlags.Any : TroopUsageFlags.OnFoot);
 
             // Skill bonuses: OnFoot when vanilla horse-in-equipment skip is on; weapon-user only when all-troops is on.
             SetCaptainMask(perks, "_oneHandedWrappedHandles",
@@ -656,15 +663,13 @@ namespace PerkFixesAndRebalance
         }
 
         /// <summary>
-        /// War Sails role headers that do not match formation-captain GetPerkValue reads in naval combat models.
+        /// Role headers that still do not match the hero the naval combat code actually reads.
+        /// Shipwright's Insight primary is Personal again (the ballista user). Terror of the Seas primary is the party leader.
         /// </summary>
         private static void ApplyNavalRoleLabelFixes(object perks)
         {
-            // Morale-on-hit and secondary boarding mitigation both use the formation captain.
-            Edit(perks, "_terrorOfTheSeas", primaryRole: PartyRole.Captain);
-            // Ammo / ballista hull: labeled First Mate, read from formation captain (like vanilla Special Arrows sail).
+            // Ammo is still captain.GetPerkValue, while both sides are labeled First Mate.
             Edit(perks, "_wellStocked", primaryRole: PartyRole.Captain, secondaryRole: PartyRole.Captain);
-            Edit(perks, "_shipwrightsInsight", primaryRole: PartyRole.Captain, secondaryRole: PartyRole.Captain);
         }
 
         /// <summary>
@@ -680,7 +685,7 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_wellStocked", TroopUsageBits.Naval | TroopUsageFlags.Ranged);
             SetCaptainMask(perks, "_shipwrightsInsight", TroopUsageBits.Naval);
             // When MCM allows shattering on land, omit Naval so they still score there.
-            TroopUsageFlags shatterCtx = SeaOnlyShatteringBlow != null ? TroopUsageBits.Naval : TroopUsageFlags.None;
+            TroopUsageFlags shatterCtx = SeaOnlyShatteringBlow != null ? TroopUsageBits.Naval : TroopUsageFlags.Any;
             SetCaptainMask(perks, "_shatteringBlow", shatterCtx | TroopUsageFlags.Melee);
             SetCaptainMask(perks, "_shatteringVolley", shatterCtx | TroopUsageFlags.Ranged);
             SetCaptainMask(perks, "_homeTurfAdvantage", TroopUsageBits.Naval | TroopUsageFlags.Melee);
@@ -697,9 +702,9 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_seaborneFortress", TroopUsageBits.Naval);
             SetCaptainMask(perks, "_specialArrows", TroopUsageBits.Naval);
             SetCaptainMask(perks, "_pirateHunter",
-                ArrCaptainXp != null || PirateHunterCaptainXp != null ? TroopUsageBits.Naval : TroopUsageFlags.None);
+                ArrCaptainXp != null || PirateHunterCaptainXp != null ? TroopUsageBits.Naval : TroopUsageFlags.Any);
             SetCaptainMask(perks, "_arr",
-                ArrCaptainXp != null || PirateHunterCaptainXp != null ? TroopUsageBits.Naval : TroopUsageFlags.None);
+                ArrCaptainXp != null || PirateHunterCaptainXp != null ? TroopUsageBits.Naval : TroopUsageFlags.Any);
         }
 
         private static void SetCaptainMask(object owner, string field, TroopUsageFlags mask)
@@ -710,26 +715,17 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            // Scoring treats either mask if != Undefined; None (0) always matches. Set every Captain side, and
-            // promote non-Captain None to Undefined so PartyLeader/FirstMate sides do not inflate ratings.
+            // Captain scoring skips Undefined and treats Any as every formation. Only the Captain side is scored.
             TroopUsageFlags? primary = null;
             TroopUsageFlags? secondary = null;
             if (perk.PrimaryRole == PartyRole.Captain)
             {
                 primary = mask;
             }
-            else if (perk.PrimaryTroopUsageMask == TroopUsageFlags.None)
-            {
-                primary = TroopUsageFlags.Undefined;
-            }
 
             if (perk.SecondaryRole == PartyRole.Captain)
             {
                 secondary = mask;
-            }
-            else if (perk.SecondaryTroopUsageMask == TroopUsageFlags.None)
-            {
-                secondary = TroopUsageFlags.Undefined;
             }
 
             if (primary != null || secondary != null)
@@ -772,7 +768,9 @@ namespace PerkFixesAndRebalance
             PartyRole? secondaryRole = null,
             float? secondaryBonus = null,
             TroopUsageFlags? primaryTroopUsageMask = null,
-            TroopUsageFlags? secondaryTroopUsageMask = null)
+            TroopUsageFlags? secondaryTroopUsageMask = null,
+            PerkObject.EffectEnvironment? primaryEffectEnvironment = null,
+            PerkObject.EffectEnvironment? secondaryEffectEnvironment = null)
         {
             try
             {
@@ -798,7 +796,9 @@ namespace PerkFixesAndRebalance
                     secondaryBonus ?? perk.SecondaryBonus,
                     perk.SecondaryIncrementType,
                     primaryTroopUsageMask ?? perk.PrimaryTroopUsageMask,
-                    secondaryTroopUsageMask ?? perk.SecondaryTroopUsageMask);
+                    secondaryTroopUsageMask ?? perk.SecondaryTroopUsageMask,
+                    primaryEffectEnvironment ?? perk.PrimaryEffectEnvironment,
+                    secondaryEffectEnvironment ?? perk.SecondaryEffectEnvironment);
                 return perk;
             }
             catch (Exception e)

@@ -138,6 +138,12 @@ namespace PerkFixesAndRebalance
                 return true;
             }
 
+            // HasPerk now rejects a perk the current battle cannot use, before it looks up the owner.
+            if (!PerkHelper.TryGetPerkEffectBonus(perk, !checkSecondaryRole, out _, __instance.CurrentBattleEnvironment))
+            {
+                return true;
+            }
+
             __result = __instance.LeaderHero?.GetPerkValue(perk) ?? false;
             return false;
         }
@@ -149,7 +155,7 @@ namespace PerkFixesAndRebalance
     [HarmonyPatch(typeof(DefaultCombatSimulationModel), "CalculateSimulationDamagePerkEffects")]
     internal static class TacticalMasteryPartyLeaderSimPatch
     {
-        private static void Postfix(MobileParty strikerParty, ref ExplainedNumber effectiveDamage)
+        private static void Postfix(MobileParty strikerParty, BattleEnvironment battleEnvironment, ref ExplainedNumber effectiveDamage)
         {
             if (!PerkChanges.TacticalMasteryPartyLeader || strikerParty?.LeaderHero == null)
             {
@@ -166,16 +172,16 @@ namespace PerkFixesAndRebalance
                 DefaultPerks.Tactics.TacticalMastery,
                 strikerParty.LeaderHero.CharacterObject,
                 DefaultSkills.Tactics,
-                applyPrimaryBonus: true,
+                isPrimaryBonus: true,
                 ref effectiveDamage,
                 Campaign.Current.Models.CharacterDevelopmentModel.MinSkillRequiredForEpicPerkBonus,
-                strikerParty.IsCurrentlyAtSea);
+                battleEnvironment: battleEnvironment);
         }
     }
 
     /// <summary>
-    /// Great Leader start-of-battle morale reads Army.LeaderParty. When alone, use the party leader (same skip if the
-    /// agent is that leader character).
+    /// Great Leader's troop morale now arrives through GetPerkOwnerHero, including a party with no army. The commander
+    /// themselves is still left out.
     /// </summary>
     [HarmonyPatch(typeof(SandboxBattleMoraleModel), nameof(SandboxBattleMoraleModel.GetEffectiveInitialMorale))]
     internal static class GreatLeaderAloneMoralePatch
@@ -195,77 +201,17 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            if (agent.Character == mobile.LeaderHero.CharacterObject)
+            // Troops already received it: HasPerk / GetPerkOwnerHero treats the lone leader as the army commander.
+            // The commander themselves stays excluded, as before.
+            if (agent.Character != mobile.LeaderHero.CharacterObject)
             {
                 return;
             }
 
-            __result += DefaultPerks.Leadership.GreatLeader.PrimaryBonus;
-        }
-    }
-
-    /// <summary>
-    /// Enemy of the Wood: same lookup as vanilla, but when the enemy party has no army use its party leader.
-    /// </summary>
-    [HarmonyPatch]
-    internal static class EnemyOfTheWoodAlonePatch
-    {
-        private static MethodBase Target =>
-            AccessTools.TypeByName("NavalDLC.GameComponents.NavalBattleMoraleModel") is Type t
-                ? AccessTools.Method(t, "GetEnemyArmyLeaderCharacter")
-                : null;
-
-        private static bool Prepare() => Target != null;
-
-        private static MethodBase TargetMethod() => Target;
-
-        private static bool Prefix(object __instance, object shipOrigin, ref CharacterObject __result)
-        {
-            if (!PerkChanges.ArmyCommanderPerksWhenAlone)
+            if (PerkHelper.TryGetPerkEffectBonus(DefaultPerks.Leadership.GreatLeader, true, out float bonus, agent.CurrentBattleEnvironment))
             {
-                return true;
+                __result -= bonus;
             }
-
-            object logic = Traverse.Create(__instance).Method("GetNavalShipsLogic").GetValue();
-            if (logic == null || shipOrigin == null || Mission.Current == null)
-            {
-                return true;
-            }
-
-            MethodInfo find = AccessTools.Method(logic.GetType(), "FindAssignmentOfShipOrigin");
-            if (find == null)
-            {
-                return true;
-            }
-
-            object[] args = { shipOrigin, null };
-            find.Invoke(logic, args);
-            object assignment = args[1];
-            Formation formation = assignment == null
-                ? null
-                : Traverse.Create(assignment).Property("Formation").GetValue<Formation>();
-            Agent witness = formation?.GetFirstUnit();
-            if (witness?.Team == null)
-            {
-                __result = null;
-                return false;
-            }
-
-            foreach (Team team in Mission.Current.Teams)
-            {
-                if (!team.IsEnemyOf(witness.Team) || team.ActiveAgents.Count <= 0)
-                {
-                    continue;
-                }
-
-                PartyBase enemyParty = team.ActiveAgents[0].Origin?.BattleCombatant as PartyBase;
-                MobileParty mobile = enemyParty != null && enemyParty.IsMobile ? enemyParty.MobileParty : null;
-                __result = ArmyCommander.LeaderCharacter(mobile);
-                return false;
-            }
-
-            __result = null;
-            return false;
         }
     }
 

@@ -101,52 +101,112 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
+            if (!PerkHelper.TryGetPerkEffectBonus(perk, !checkSecondaryRole, out _, __instance.CurrentBattleEnvironment))
+            {
+                return;
+            }
+
             __result = __instance.LeaderHero?.GetPerkValue(perk) == true;
+        }
+    }
+
+    /// <summary>
+    /// AddPerkBonusForParty asks GetPerkOwnerHero, not HasPerk. Same leader fallback, so the bonus still applies.
+    /// </summary>
+    [HarmonyPatch(typeof(MobileParty), "GetPerkOwnerHero")]
+    internal static class PerkOwnerHeroFallbackPatch
+    {
+        private static void Postfix(MobileParty __instance, PerkObject perk, bool checkSecondaryRole, ref Hero __result)
+        {
+            if (__result != null || perk == null || __instance?.LeaderHero == null || !__instance.LeaderHero.GetPerkValue(perk))
+            {
+                return;
+            }
+
+            PartyRole role = checkSecondaryRole ? perk.SecondaryRole : perk.PrimaryRole;
+            if (PerkChanges.ArmyCommanderPerksWhenAlone && role == PartyRole.ArmyCommander && __instance.Army == null)
+            {
+                __result = __instance.LeaderHero;
+                return;
+            }
+
+            if (PerkChanges.LeaderOrRoleHero && RolePerks.IsPartyRole(role))
+            {
+                __result = __instance.LeaderHero;
+            }
         }
     }
 
     /// <summary>
     /// Skill-scaled role capstones (Price of Loyalty, Uncanny Insight) are read from the role hero's character. With the
     /// leader-or-role-hero option, the perk can come from either and the higher of their two skills is used.
+    /// Masterwork's Engineering read moved into this method; the siege model no longer calls GetSkillValue.
     /// </summary>
     [HarmonyPatch(typeof(PerkHelper), nameof(PerkHelper.AddEpicPerkBonusForCharacter))]
     internal static class LeaderOrRoleHeroEpicPerkPatch
     {
-        private static bool Prefix(PerkObject perk, CharacterObject character, SkillObject skillType, bool applyPrimaryBonus,
-            ref ExplainedNumber bonuses, int skillRequired, bool shouldApplyNavalMultiplier)
+        private static bool Prefix(PerkObject perk, CharacterObject character, SkillObject skillType, bool isPrimaryBonus,
+            ref ExplainedNumber bonuses, int skillRequired, int effectiveSkill, BattleEnvironment battleEnvironment)
         {
-            if (!PerkChanges.LeaderOrRoleHero || perk == null)
+            if (perk == null)
             {
                 return true;
             }
 
-            PartyRole role = applyPrimaryBonus ? perk.PrimaryRole : perk.SecondaryRole;
+            bool masterworkSkill = PerkChanges.MasterworkEngineerSkill
+                && perk == DefaultPerks.Engineering.Masterwork
+                && isPrimaryBonus;
+            if (!PerkChanges.LeaderOrRoleHero && !masterworkSkill)
+            {
+                return true;
+            }
+
+            PartyRole role = isPrimaryBonus ? perk.PrimaryRole : perk.SecondaryRole;
             MobileParty party = character?.HeroObject?.PartyBelongedTo;
-            if (!RolePerks.IsPartyRole(role) || party == null)
+            if (masterworkSkill && !PerkChanges.LeaderOrRoleHero)
+            {
+                if (character == null || !character.GetPerkValue(perk) || party == null)
+                {
+                    return true;
+                }
+
+                int engineering = party.GetEffectiveRoleHolder(PartyRole.Engineer)?.GetSkillValue(skillType) ?? 0;
+                ApplyScaled(perk, isPrimaryBonus, ref bonuses, skillRequired, engineering, battleEnvironment);
+                return false;
+            }
+
+            if (!RolePerks.IsPartyRole(role) || party == null || character == null)
             {
                 return true;
             }
 
-            if (party.HasPerk(perk, !applyPrimaryBonus))
+            if (party.HasPerk(perk, !isPrimaryBonus))
             {
-                int skill = Math.Max(character.GetSkillValue(skillType), RolePerks.Skill(party, role, skillType));
-                if (skill > skillRequired)
-                {
-                    float value = (applyPrimaryBonus ? perk.PrimaryBonus : perk.SecondaryBonus) * (skill - skillRequired)
-                        * (shouldApplyNavalMultiplier ? 0.5f : 1f);
-                    EffectIncrementType type = applyPrimaryBonus ? perk.PrimaryIncrementType : perk.SecondaryIncrementType;
-                    if (type == EffectIncrementType.AddFactor)
-                    {
-                        bonuses.AddFactor(value, perk.Name);
-                    }
-                    else
-                    {
-                        bonuses.Add(value, perk.Name);
-                    }
-                }
+                int fromCharacter = effectiveSkill >= 0 ? effectiveSkill : character.GetSkillValue(skillType);
+                int skill = Math.Max(fromCharacter, RolePerks.Skill(party, role, skillType));
+                ApplyScaled(perk, isPrimaryBonus, ref bonuses, skillRequired, skill, battleEnvironment);
             }
 
             return false;
+        }
+
+        private static void ApplyScaled(PerkObject perk, bool isPrimaryBonus, ref ExplainedNumber bonuses, int skillRequired, int skill, BattleEnvironment battleEnvironment)
+        {
+            if (skill <= skillRequired || !PerkHelper.TryGetPerkEffectBonus(perk, isPrimaryBonus, out float perPoint, battleEnvironment))
+            {
+                return;
+            }
+
+            float value = perPoint * (skill - skillRequired);
+            EffectIncrementType type = isPrimaryBonus ? perk.PrimaryIncrementType : perk.SecondaryIncrementType;
+            if (type == EffectIncrementType.AddFactor)
+            {
+                bonuses.AddFactor(value, perk.Name);
+            }
+            else
+            {
+                bonuses.Add(value, perk.Name);
+            }
         }
     }
 
@@ -192,8 +252,8 @@ namespace PerkFixesAndRebalance
     }
 
     /// <summary>
-    /// Rapid Development's buying discount checks the clan leader (primary role) before adding the quartermaster
-    /// (secondary role) bonus, so vanilla needs both to have the perk. This makes the quartermaster enough.
+    /// Rapid Development's buying discount used to check the clan leader before the quartermaster. v1.5.7 applies the
+    /// quartermaster side directly. This still forces that side if a HasPerk check comes back.
     /// </summary>
     [HarmonyPatch(typeof(DefaultTradeItemPriceFactorModel), "GetTradePenalty")]
     internal static class RapidDevelopmentQuartermasterPatch
@@ -215,8 +275,8 @@ namespace PerkFixesAndRebalance
     }
 
     /// <summary>
-    /// Masterwork is an engineer perk, but vanilla scales it with the party leader's Engineering. This is the only skill
-    /// read in GetSiegeEngineDamage.
+    /// GetSiegeEngineDamage no longer reads Hero.GetSkillValue. Masterwork's engineer skill is applied in
+    /// <see cref="LeaderOrRoleHeroEpicPerkPatch"/>. This stays in case that skill read comes back.
     /// </summary>
     [HarmonyPatch(typeof(DefaultSiegeEventModel), nameof(DefaultSiegeEventModel.GetSiegeEngineDamage))]
     internal static class MasterworkEngineerSkillPatch
@@ -258,7 +318,7 @@ namespace PerkFixesAndRebalance
                 AccessTools.Method(typeof(PerkHelper), nameof(PerkHelper.AddPerkBonusForParty)),
                 AccessTools.Method(typeof(ShipLimitPairPatch), nameof(AddPerkBonusForParty)));
 
-        private static void AddPerkBonusForParty(PerkObject perk, MobileParty party, bool isPrimaryBonus, ref ExplainedNumber stat, bool shouldApplyNavalMultiplier)
+        private static void AddPerkBonusForParty(PerkObject perk, MobileParty party, bool isPrimaryBonus, ref ExplainedNumber stat, BattleEnvironment battleEnvironment)
         {
             if (Paired(perk, PerkChanges.PortAuthority, PerkChanges.BlessingsOfTheSea, party, isPrimaryBonus)
                 || Paired(perk, PerkChanges.Stormrider, PerkChanges.MasterAndCommander, party, isPrimaryBonus))
@@ -266,7 +326,7 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            PerkHelper.AddPerkBonusForParty(perk, party, isPrimaryBonus, ref stat, shouldApplyNavalMultiplier);
+            PerkHelper.AddPerkBonusForParty(perk, party, isPrimaryBonus, ref stat, battleEnvironment);
         }
 
         private static bool Paired(PerkObject perk, PerkObject first, PerkObject second, MobileParty party, bool isPrimaryBonus) =>
@@ -274,10 +334,9 @@ namespace PerkFixesAndRebalance
     }
 
     /// <summary>
-    /// War Sails reads four first-mate effects through PerkHelper.AddPerkBonusFromCaptain, which only accepts captain
-    /// perks: Streamlined Operations, Smooth Operator and Accuracy Training never apply, and Special Arrows (a captain
-    /// perk whose secondary effect is first mate) adds its captain value (+5) to sail fire damage instead of +40%.
-    /// These patches read the first mate of the acting agent's party instead.
+    /// Special Arrows' sail damage is still the first-mate half, while the sail-fire call applies the captain half.
+    /// Streamlined Operations, Smooth Operator and Accuracy Training are captain effects now, and the game applies them.
+    /// These postfixes still require a first-mate role, so they do not add that captain bonus a second time.
     /// </summary>
     internal static class FirstMate
     {
@@ -456,14 +515,14 @@ namespace PerkFixesAndRebalance
             }
         }
 
-        private static void AddPerkBonusFromCaptain(PerkObject perk, CharacterObject captainCharacter, ref ExplainedNumber bonuses)
+        private static void AddPerkBonusFromCaptain(PerkObject perk, CharacterObject captainCharacter, ref ExplainedNumber bonuses, BattleEnvironment battleEnvironment)
         {
             if (perk != null && perk == PerkChanges.FirstMateSpecialArrows)
             {
                 return;
             }
 
-            PerkHelper.AddPerkBonusFromCaptain(perk, captainCharacter, ref bonuses);
+            PerkHelper.AddPerkBonusFromCaptain(perk, captainCharacter, ref bonuses, battleEnvironment);
         }
 
         private static void Postfix(object __instance, Agent agent, object shipOrigin, float baseDamage, bool damageFromShipMachine, ref float __result)

@@ -35,22 +35,22 @@ namespace PerkFixesAndRebalance
             ExplainedNumber bonus = new ExplainedNumber(0f);
             if (skill == DefaultSkills.OneHanded && PerkChanges.WrappedHandlesAllTroops)
             {
-                PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.OneHanded.WrappedHandles, captain, ref bonus);
+                PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.OneHanded.WrappedHandles, captain, ref bonus, agent.CurrentBattleEnvironment);
             }
             else if (skill == DefaultSkills.TwoHanded && PerkChanges.StrongGripAllTroops)
             {
-                PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.TwoHanded.StrongGrip, captain, ref bonus);
+                PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.TwoHanded.StrongGrip, captain, ref bonus, agent.CurrentBattleEnvironment);
             }
             else if (skill == DefaultSkills.Polearm)
             {
                 if (PerkChanges.CleanThrustAllTroops)
                 {
-                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Polearm.CleanThrust, captain, ref bonus);
+                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Polearm.CleanThrust, captain, ref bonus, agent.CurrentBattleEnvironment);
                 }
 
                 if (PerkChanges.CounterweightAllTroops)
                 {
-                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Polearm.CounterWeight, captain, ref bonus);
+                    PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Polearm.CounterWeight, captain, ref bonus, agent.CurrentBattleEnvironment);
                 }
             }
             else
@@ -80,7 +80,7 @@ namespace PerkFixesAndRebalance
             }
 
             CharacterObject captain = agent.Formation?.Captain?.Character as CharacterObject;
-            __result += FlexibleFighterCavalryBonus.For(character, captain, skill);
+            __result += FlexibleFighterCavalryBonus.For(character, captain, skill, agent.CurrentBattleEnvironment);
         }
     }
 
@@ -92,14 +92,14 @@ namespace PerkFixesAndRebalance
     {
         private static MethodBase TargetMethod()
         {
-            return AccessTools.Method(AccessTools.TypeByName("RBMCampaign.SimulationPerks"), "SkillOf");
+            return AccessTools.Method(AccessTools.TypeByName("RBMAutoResolve.SimulationPerks"), "SkillOf");
         }
 
         private static bool Prepare() => TargetMethod() != null;
 
-        private static void Postfix(CharacterObject __0, SkillObject __1, CharacterObject __2, ref int __result)
+        private static void Postfix(CharacterObject __0, SkillObject __1, CharacterObject __2, BattleEnvironment environment, ref int __result)
         {
-            __result += FlexibleFighterCavalryBonus.For(__0, __2, __1);
+            __result += FlexibleFighterCavalryBonus.For(__0, __2, __1, environment);
         }
     }
 
@@ -146,7 +146,7 @@ namespace PerkFixesAndRebalance
 
     internal static class FlexibleFighterCavalryBonus
     {
-        public static int For(BasicCharacterObject character, CharacterObject captain, SkillObject skill)
+        public static int For(BasicCharacterObject character, CharacterObject captain, SkillObject skill, BattleEnvironment environment)
         {
             if (!PerkChanges.FlexibleFighterCavalry || character == null || captain == null || captain == character)
             {
@@ -164,7 +164,7 @@ namespace PerkFixesAndRebalance
             }
 
             ExplainedNumber bonus = new ExplainedNumber(0f);
-            PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Throwing.FlexibleFighter, captain, ref bonus);
+            PerkHelper.AddPerkBonusFromCaptain(DefaultPerks.Throwing.FlexibleFighter, captain, ref bonus, environment);
             return (int)bonus.ResultNumber;
         }
     }

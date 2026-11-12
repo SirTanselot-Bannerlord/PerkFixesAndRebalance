@@ -42,13 +42,18 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
+            if (!PerkHelper.TryGetPerkEffectBonus(perk, true, out float bonus, party.CurrentBattleEnvironment))
+            {
+                return;
+            }
+
             if (hero == party.LeaderHero)
             {
-                __result.Add(perk.PrimaryBonus, perk.Name);
+                __result.Add(bonus, perk.Name);
             }
             else if (hero == surgeon)
             {
-                __result.Add(-perk.PrimaryBonus, perk.Name);
+                __result.Add(-bonus, perk.Name);
             }
         }
     }
@@ -81,22 +86,31 @@ namespace PerkFixesAndRebalance
             }
 
             // Undo what vanilla already added from the leader, then add the surgeon's share.
-            __result += SurgeonBonus(party, perk) - Bonus(leader.GetPerkValue(perk), leader.GetSkillValue(DefaultSkills.Medicine), perk);
+            // Mission HP is scaled by the battle; RBM's simulation add is the raw per-point rate, so that caller omits the environment.
+            BattleEnvironment environment = agent.CurrentBattleEnvironment;
+            __result += SurgeonBonus(party, perk, environment)
+                - Bonus(leader.GetPerkValue(perk), leader.GetSkillValue(DefaultSkills.Medicine), perk, environment);
         }
 
         /// <summary>From the surgeon, or with the leader-or-role-hero option either one at the higher Medicine.</summary>
-        internal static int SurgeonBonus(MobileParty party, PerkObject perk) =>
-            Bonus(party.HasPerk(perk), RolePerks.Skill(party, PartyRole.Surgeon, DefaultSkills.Medicine), perk);
+        internal static int SurgeonBonus(MobileParty party, PerkObject perk, BattleEnvironment? environment = null) =>
+            Bonus(party.HasPerk(perk), RolePerks.Skill(party, PartyRole.Surgeon, DefaultSkills.Medicine), perk, environment);
 
-        internal static int Bonus(bool hasPerk, int medicine, PerkObject perk)
+        internal static int Bonus(bool hasPerk, int medicine, PerkObject perk, BattleEnvironment? environment = null)
         {
             if (!hasPerk)
             {
                 return 0;
             }
 
+            float perPoint = perk.PrimaryBonus;
+            if (environment.HasValue && !PerkHelper.TryGetPerkEffectBonus(perk, true, out perPoint, environment.Value))
+            {
+                return 0;
+            }
+
             int above = MathF.Max(medicine - Campaign.Current.Models.CharacterDevelopmentModel.MaxSkillRequiredForEpicPerkBonus, 0);
-            int bonus = (int)(above * perk.PrimaryBonus);
+            int bonus = (int)(above * perPoint);
             return bonus > 0 ? bonus : 0;
         }
     }
@@ -141,12 +155,9 @@ namespace PerkFixesAndRebalance
     }
 
     /// <summary>
-    /// Fought battles award Doctor's Oath surgery XP inside GetSurvivalChance, called from
-    /// SandboxAgentDecideKilledOrUnconsciousModel when a troop is downed. RBM's prefix replaces that
-    /// method and drops OnSurgeryApplied. Earlier hit and removal hooks never saw the striker: the blow
-    /// is not fatal yet, and siege OnAgentRemoved often has a null affector. This model method is the
-    /// one that runs for every downed troop. Mounted killers are resolved here; the model itself only
-    /// passes a party when the affector is already human, so cavalry downs never reached GetSurvivalChance's XP.
+    /// A human killer already reaches GetSurvivalChance, which awards Doctor's Oath XP (vanilla and RBM).
+    /// A mount does not: the model passes a null enemy party unless the affector is human, so the rider's
+    /// party never gets OnSurgeryApplied. This covers that gap while RBM is active.
     /// </summary>
     [HarmonyPatch(typeof(SandboxAgentDecideKilledOrUnconsciousModel), nameof(SandboxAgentDecideKilledOrUnconsciousModel.GetAgentStateProbability))]
     internal static class DoctorsOathCombatSurgeryXpPatch
@@ -154,17 +165,14 @@ namespace PerkFixesAndRebalance
         private static void Postfix(Agent affectorAgent, Agent effectedAgent)
         {
             if (!DoctorsOathRbmSkillPatch.RbmActive() || Campaign.Current == null
+                || affectorAgent == null || affectorAgent.IsHuman
                 || effectedAgent == null || !effectedAgent.IsHuman
                 || !(effectedAgent.Character is CharacterObject troop) || troop.IsHero)
             {
                 return;
             }
 
-            Agent killer = affectorAgent;
-            if (killer != null && !killer.IsHuman)
-            {
-                killer = killer.RiderAgent;
-            }
+            Agent killer = affectorAgent.RiderAgent;
 
             if (killer == null || !killer.IsHuman || killer.Team == null || effectedAgent.Team == null
                 || killer.Team.Side == effectedAgent.Team.Side
@@ -185,9 +193,8 @@ namespace PerkFixesAndRebalance
     }
 
     /// <summary>
-    /// RBM replaces GetSurvivalChance and keeps the Doctor's Oath survival bonus but drops OnSurgeryApplied.
-    /// Fought battles are paid from <see cref="DoctorsOathCombatSurgeryXpPatch"/>. Auto-resolve never calls that
-    /// model, so restore the side-effect here only while no mission is running.
+    /// RBM's GetSurvivalChance prefix now calls OnSurgeryApplied itself. This only swaps the Medicine skill for
+    /// the higher of the surgeon and the leader when that option is on.
     /// </summary>
     [HarmonyPatch]
     internal static class DoctorsOathRbmSkillPatch
@@ -271,19 +278,6 @@ namespace PerkFixesAndRebalance
 
             explainedNumber.Add(effect.GetSkillEffectValue(medicine), DoctorsOath.RoleText(ref explainedNumber));
         }
-
-        private static void Postfix(CharacterObject character, PartyBase enemyParty)
-        {
-            // Fought battles pay from GetAgentStateProbability. This covers auto-resolve, where that model is not used.
-            if (Mission.Current != null || character == null
-                || enemyParty?.MobileParty == null
-                || !enemyParty.MobileParty.HasPerk(DefaultPerks.Medicine.DoctorsOath))
-            {
-                return;
-            }
-
-            SkillLevelingManager.OnSurgeryApplied(enemyParty.MobileParty, surgerySuccess: false, character.Tier);
-        }
     }
 
     /// <summary>
@@ -299,7 +293,7 @@ namespace PerkFixesAndRebalance
         {
             get
             {
-                Type type = AccessTools.TypeByName("RBMCampaign.SimulationTroopHitPoints");
+                Type type = AccessTools.TypeByName("RBMAutoResolve.SimulationTroopHitPoints");
                 return type == null ? null : AccessTools.Method(type, "BuildCommandedHealth");
             }
         }
@@ -311,7 +305,7 @@ namespace PerkFixesAndRebalance
                 return false;
             }
 
-            MethodInfo getter = AccessTools.PropertyGetter(AccessTools.TypeByName("RBMCampaign.SimulationPerks"), "Enabled");
+            MethodInfo getter = AccessTools.PropertyGetter(AccessTools.TypeByName("RBMAutoResolve.SimulationPerks"), "Enabled");
             if (getter == null)
             {
                 return false;

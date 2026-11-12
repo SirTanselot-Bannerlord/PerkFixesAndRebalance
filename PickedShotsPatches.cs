@@ -120,7 +120,7 @@ namespace PerkFixesAndRebalance
         {
             get
             {
-                Type type = AccessTools.TypeByName("RBMCampaign.SimulationTroopHitPoints");
+                Type type = AccessTools.TypeByName("RBMAutoResolve.SimulationTroopHitPoints");
                 return type == null ? null : AccessTools.Method(type, "BuildCommandedHealth");
             }
         }
@@ -150,7 +150,7 @@ namespace PerkFixesAndRebalance
             MobileParty party,
             bool isPrimaryBonus,
             ref ExplainedNumber stat,
-            bool shouldApplyNavalMultiplier)
+            BattleEnvironment battleEnvironment)
         {
             if (perk == null || perk != PerkChanges.RestrictedPickedShots)
             {
@@ -174,11 +174,15 @@ namespace PerkFixesAndRebalance
                 return false;
             }
 
-            float share = PickedShotsWageScopePatch.CrossbowShare(roster);
-            if (share > 0f)
+            if (battleEnvironment == BattleEnvironment.Any)
             {
-                float bonus = perk.PrimaryBonus * share * (shouldApplyNavalMultiplier ? 0.5f : 1f);
-                stat.AddFactor(bonus, perk.Name);
+                battleEnvironment = party.CurrentBattleEnvironment;
+            }
+
+            float share = PickedShotsWageScopePatch.CrossbowShare(roster);
+            if (share > 0f && PerkHelper.TryGetPerkEffectBonus(perk, true, out float bonus, battleEnvironment))
+            {
+                stat.AddFactor(bonus * share, perk.Name);
             }
 
             return false;
