@@ -295,15 +295,15 @@ namespace PerkFixesAndRebalance
                 AccessTools.Method(typeof(PerkHelper), nameof(PerkHelper.AddPerkBonusForParty)),
                 AccessTools.Method(typeof(ShipLimitPairPatch), nameof(AddPerkBonusForParty)));
 
-        private static void AddPerkBonusForParty(PerkObject perk, MobileParty party, bool isPrimaryBonus, ref ExplainedNumber stat, BattleEnvironment battleEnvironment)
+        private static bool AddPerkBonusForParty(PerkObject perk, MobileParty party, bool isPrimaryBonus, ref ExplainedNumber stat, BattleEnvironment battleEnvironment)
         {
             if (Paired(perk, PerkChanges.PortAuthority, PerkChanges.BlessingsOfTheSea, party, isPrimaryBonus)
                 || Paired(perk, PerkChanges.Stormrider, PerkChanges.MasterAndCommander, party, isPrimaryBonus))
             {
-                return;
+                return false;
             }
 
-            PerkHelper.AddPerkBonusForParty(perk, party, isPrimaryBonus, ref stat, battleEnvironment);
+            return PerkHelper.AddPerkBonusForParty(perk, party, isPrimaryBonus, ref stat, battleEnvironment);
         }
 
         private static bool Paired(PerkObject perk, PerkObject first, PerkObject second, MobileParty party, bool isPrimaryBonus) =>
@@ -399,14 +399,14 @@ namespace PerkFixesAndRebalance
             }
         }
 
-        private static void AddPerkBonusFromCaptain(PerkObject perk, CharacterObject captainCharacter, ref ExplainedNumber bonuses, BattleEnvironment battleEnvironment)
+        private static bool AddPerkBonusFromCaptain(PerkObject perk, CharacterObject captainCharacter, ref ExplainedNumber bonuses, BattleEnvironment battleEnvironment)
         {
             if (perk != null && perk == PerkChanges.FirstMateSpecialArrows)
             {
-                return;
+                return false;
             }
 
-            PerkHelper.AddPerkBonusFromCaptain(perk, captainCharacter, ref bonuses, battleEnvironment);
+            return PerkHelper.AddPerkBonusFromCaptain(perk, captainCharacter, ref bonuses, battleEnvironment);
         }
 
         private static void Postfix(object __instance, Agent agent, object shipOrigin, float baseDamage, bool damageFromShipMachine, ref float __result)
