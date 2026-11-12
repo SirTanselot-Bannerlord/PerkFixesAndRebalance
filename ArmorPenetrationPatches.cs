@@ -11,15 +11,13 @@ using TaleWorlds.MountAndBlade;
 namespace PerkFixesAndRebalance
 {
     /// <summary>
-    /// Vandal only counts for two-handed weapons, and Shattering Blow/Volley only in naval battles. Both the Sandbox and
-    /// the War Sails strike models read these through PerkHelper inside CalculateAdjustedArmorForBlow, and War Sails calls
-    /// the Sandbox model as its base, so the scope is saved and restored for nesting.
+    /// Vandal only counts for two-handed weapons. Both strike models apply it inside CalculateAdjustedArmorForBlow,
+    /// and the naval model calls the Sandbox model first, so the flag is saved and restored for nesting.
     /// </summary>
     [HarmonyPatch]
     internal static class ArmorPenetrationScopePatch
     {
         [ThreadStatic] internal static bool SuppressVandal;
-        [ThreadStatic] internal static bool SuppressShattering;
 
         private static IEnumerable<MethodBase> TargetMethods()
         {
@@ -33,32 +31,20 @@ namespace PerkFixesAndRebalance
             }
         }
 
-        private static void Prefix(WeaponComponentData weaponComponent, out (bool, bool) __state)
+        private static void Prefix(WeaponComponentData weaponComponent, out bool __state)
         {
-            __state = (SuppressVandal, SuppressShattering);
+            __state = SuppressVandal;
             SuppressVandal = PerkChanges.RestrictedVandal != null && weaponComponent?.RelevantSkill != DefaultSkills.TwoHanded;
-            SuppressShattering = (PerkChanges.SeaOnlyShatteringBlow != null || PerkChanges.SeaOnlyShatteringVolley != null)
-                && Mission.Current?.IsNavalBattle != true;
         }
 
-        private static void Finalizer((bool, bool) __state)
+        private static void Finalizer(bool __state)
         {
-            (SuppressVandal, SuppressShattering) = __state;
+            SuppressVandal = __state;
         }
 
         internal static bool IsSuppressed(PerkObject perk)
         {
-            if (perk == null)
-            {
-                return false;
-            }
-
-            if (SuppressVandal && perk == PerkChanges.RestrictedVandal)
-            {
-                return true;
-            }
-
-            return SuppressShattering && (perk == PerkChanges.SeaOnlyShatteringBlow || perk == PerkChanges.SeaOnlyShatteringVolley);
+            return SuppressVandal && perk != null && perk == PerkChanges.RestrictedVandal;
         }
     }
 

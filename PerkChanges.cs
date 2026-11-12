@@ -26,8 +26,6 @@ namespace PerkFixesAndRebalance
         // Set at load (null when the change is off) so combat and wage code match the descriptions if MCM is toggled mid-game.
         public static PerkObject RestrictedVandal { get; private set; }
         public static PerkObject RestrictedPickedShots { get; private set; }
-        public static PerkObject SeaOnlyShatteringBlow { get; private set; }
-        public static PerkObject SeaOnlyShatteringVolley { get; private set; }
         public static bool ShieldMovementSpeedFix { get; private set; }
         public static bool FormFittingArmorOnce { get; private set; }
         public static bool WrappedHandlesAllTroops { get; private set; }
@@ -40,7 +38,6 @@ namespace PerkFixesAndRebalance
         public static bool TacticalMasteryPartyLeader { get; private set; }
         public static bool ArmyCommanderPerksWhenAlone { get; private set; }
         public static bool ArtisanCommunityQuartermaster { get; private set; }
-        public static bool RapidDevelopmentQuartermaster { get; private set; }
         public static bool MasterworkEngineerSkill { get; private set; }
         public static PerkObject Commodore { get; private set; }
         public static PerkObject EnemyOfTheWood { get; private set; }
@@ -48,12 +45,7 @@ namespace PerkFixesAndRebalance
         public static PerkObject BlessingsOfTheSea { get; private set; }
         public static PerkObject Stormrider { get; private set; }
         public static PerkObject MasterAndCommander { get; private set; }
-        public static PerkObject FirstMateStreamlinedOperations { get; private set; }
         public static PerkObject FirstMateSpecialArrows { get; private set; }
-        public static PerkObject FirstMateSmoothOperator { get; private set; }
-        public static PerkObject FirstMateAccuracyTraining { get; private set; }
-        public static PerkObject ArrCaptainXp { get; private set; }
-        public static PerkObject PirateHunterCaptainXp { get; private set; }
 
         public static void ApplyVanilla(DefaultPerks perks)
         {
@@ -155,7 +147,6 @@ namespace PerkFixesAndRebalance
             }
 
             ArtisanCommunityQuartermaster = s.ArtisanCommunityQuartermaster;
-            RapidDevelopmentQuartermaster = s.RapidDevelopmentQuartermaster;
             MasterworkEngineerSkill = s.MasterworkEngineerSkill;
 
             if (s.FortitudeTonicSurgeon)
@@ -193,10 +184,12 @@ namespace PerkFixesAndRebalance
             if (clarify)
             {
                 ApplyVanillaRoleLabelFixes(perks);
-                Edit(perks, "_rogueryWhiteLies",
-                    secondaryDescription: "{=PFx_WhiteLiesGov}{VALUE}% chance per day for +1 relation with a random notable in the governed settlement.");
                 Edit(perks, "_rogueryScarface",
                     secondaryDescription: "{=PFx_ScarfaceGov}{VALUE}% chance per day for +1 relation with a random gang leader in the governed settlement.");
+                Edit(perks, "_tradeRapidDevelopment",
+                    secondaryDescription: "{=PFx_RapidDevelopment}{VALUE}% price penalty while buying clay, iron, silver and cotton.");
+                Edit(perks, "_tradeTradeyardForeman",
+                    primaryDescription: "{=PFx_TradeyardForeman}{VALUE}% price penalty while selling pottery, tools, jewelry and cotton.");
             }
 
             RestrictedPickedShots = s.PickedShotsCrossbowOnly
@@ -219,13 +212,11 @@ namespace PerkFixesAndRebalance
             // Disorganized-morale check uses LeaderHero, not any party member.
             Edit(perks, "_tacticsImproviser", primaryRole: PartyRole.PartyLeader);
 
-            // Battle/siege rewards and party trade: Personal label, but code reads the party leader.
+            // Battle and siege rewards: Personal label, but the code reads the party leader.
             Edit(perks, "_charmWarlord", primaryRole: PartyRole.PartyLeader);
-            Edit(perks, "_leadershipFamousCommander",
-                primaryRole: PartyRole.PartyLeader, secondaryRole: PartyRole.PartyLeader);
+            // Renown uses the winning party's leader. Recruitment XP checks the hero who recruits, so that side stays Personal.
+            Edit(perks, "_leadershipFamousCommander", primaryRole: PartyRole.PartyLeader);
             Edit(perks, "_tacticsBesieged", secondaryRole: PartyRole.PartyLeader);
-            Edit(perks, "_tradeGranaryAccountant", primaryRole: PartyRole.PartyLeader);
-            Edit(perks, "_tradeTradeyardForeman", primaryRole: PartyRole.PartyLeader);
         }
 
         public static void ApplyNaval(object perks)
@@ -233,28 +224,13 @@ namespace PerkFixesAndRebalance
             _navalPerks = perks;
             PerkFixesAndRebalanceSettings s = Settings.Current;
 
-            // Vanilla now marks both perks NavalOnly. Turning the option off has to put them back to All,
-            // or a 50% "vanilla" setting would still be sea-only.
-            SeaOnlyShatteringBlow = null;
-            SeaOnlyShatteringVolley = null;
-            bool navalShatter = s.ShatteringNavalOnly;
-            bool adjustShatterBonus = navalShatter || s.ShatteringArmorPenetration != VanillaShatteringPercent;
-            float? shatterBonus = adjustShatterBonus ? s.ShatteringArmorPenetration / 100f : (float?)null;
-            PerkObject.EffectEnvironment shatterEnvironment = navalShatter
-                ? PerkObject.EffectEnvironment.NavalOnly
-                : PerkObject.EffectEnvironment.All;
-            PerkObject blow = Edit(perks, "_shatteringBlow",
-                primaryBonus: shatterBonus, secondaryBonus: shatterBonus,
-                primaryDescription: navalShatter ? "{=PFx_ShatterBlowA}{VALUE}% armor penetration for melee weapons in naval battles." : null,
-                secondaryDescription: navalShatter ? "{=PFx_ShatterBlowB}{VALUE}% armor penetration for melee weapons wielded by crew in naval battles." : null,
-                primaryEffectEnvironment: shatterEnvironment, secondaryEffectEnvironment: shatterEnvironment);
-            PerkObject volley = Edit(perks, "_shatteringVolley",
-                primaryBonus: shatterBonus, secondaryBonus: shatterBonus,
-                primaryDescription: navalShatter ? "{=PFx_ShatterVolleyA}{VALUE}% armor penetration for ranged weapons in naval battles." : null,
-                secondaryDescription: navalShatter ? "{=PFx_ShatterVolleyB}{VALUE}% armor penetration for ranged weapons wielded by crew in naval battles." : null,
-                primaryEffectEnvironment: shatterEnvironment, secondaryEffectEnvironment: shatterEnvironment);
-            SeaOnlyShatteringBlow = navalShatter ? blow : null;
-            SeaOnlyShatteringVolley = navalShatter ? volley : null;
+            // Vanilla is already naval-only. The slider only changes the percent and leaves that flag alone.
+            if (s.ShatteringArmorPenetration != VanillaShatteringPercent)
+            {
+                float shatterBonus = s.ShatteringArmorPenetration / 100f;
+                Edit(perks, "_shatteringBlow", primaryBonus: shatterBonus, secondaryBonus: shatterBonus);
+                Edit(perks, "_shatteringVolley", primaryBonus: shatterBonus, secondaryBonus: shatterBonus);
+            }
 
             ArmyCommanderPerksWhenAlone = s.ArmyCommanderPerksWhenAlone;
             Commodore = Get(perks, "_commodore");
@@ -264,7 +240,15 @@ namespace PerkFixesAndRebalance
             if (clarify)
             {
                 Edit(perks, "_bruteForce",
-                    primaryDescription: "{=PFx_BruteForce}{VALUE}% kicking and bashing damage, on land and at sea.");
+                    primaryDescription: "{=PFx_BruteForce}{VALUE}% kicking and bashing damage in naval battles.");
+                Edit(perks, "_shatteringBlow",
+                    primaryDescription: "{=PFx_ShatterBlowA}{VALUE}% armor penetration for melee weapons in naval battles.",
+                    secondaryDescription: "{=PFx_ShatterBlowB}{VALUE}% armor penetration for melee weapons wielded by crew in naval battles.");
+                Edit(perks, "_shatteringVolley",
+                    primaryDescription: "{=PFx_ShatterVolleyA}{VALUE}% armor penetration for ranged weapons in naval battles.",
+                    secondaryDescription: "{=PFx_ShatterVolleyB}{VALUE}% armor penetration for ranged weapons wielded by crew in naval battles.");
+                Edit(perks, "_streamlinedOperations",
+                    primaryDescription: "{=PFx_StreamlinedOps}{VALUE}% ballista reload speed.");
                 Edit(perks, "_navalBombardment",
                     primaryDescription: "{=PFx_NavalBombardment}Shipboard ballistas fire during sieges. Not implemented in War Sails: has no effect.");
                 Edit(perks, "_commodore",
@@ -273,24 +257,7 @@ namespace PerkFixesAndRebalance
                         : "{=PFx_Commodore}In an army you lead, each party's flagship figurehead bonus applies to that party's troops on all of its ships.");
             }
 
-            FirstMateStreamlinedOperations = s.StreamlinedOperationsFirstMate
-                ? Edit(perks, "_streamlinedOperations", primaryDescription: "{=PFx_StreamlinedOps}{VALUE}% ballista reload speed.")
-                : null;
             FirstMateSpecialArrows = s.SpecialArrowsFirstMate ? Get(perks, "_specialArrows") : null;
-            FirstMateSmoothOperator = s.SmoothOperatorFirstMate ? Get(perks, "_smoothOperator") : null;
-            FirstMateAccuracyTraining = s.AccuracyTrainingFirstMate ? Get(perks, "_accuracyTraining") : null;
-
-            ArrCaptainXp = null;
-            PirateHunterCaptainXp = null;
-            if (s.ArrPirateHunterCaptainXp)
-            {
-                EditCaptain(perks, "_arr",
-                    "{=PFx_Arr}{VALUE}% xp gain after each naval battle for mariner troops under character's command.");
-                EditCaptain(perks, "_pirateHunter",
-                    "{=PFx_PirateHunter}{VALUE}% xp gain after each naval battle for regular troops under character's command.");
-                ArrCaptainXp = Get(perks, "_arr");
-                PirateHunterCaptainXp = Get(perks, "_pirateHunter");
-            }
 
             PortAuthority = Get(perks, "_portAuthority");
             BlessingsOfTheSea = Get(perks, "_blessingsOfTheSea");
@@ -684,10 +651,6 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_terrorOfTheSeas", TroopUsageBits.Naval);
             SetCaptainMask(perks, "_wellStocked", TroopUsageBits.Naval | TroopUsageFlags.Ranged);
             SetCaptainMask(perks, "_shipwrightsInsight", TroopUsageBits.Naval);
-            // When MCM allows shattering on land, omit Naval so they still score there.
-            TroopUsageFlags shatterCtx = SeaOnlyShatteringBlow != null ? TroopUsageBits.Naval : TroopUsageFlags.Any;
-            SetCaptainMask(perks, "_shatteringBlow", shatterCtx | TroopUsageFlags.Melee);
-            SetCaptainMask(perks, "_shatteringVolley", shatterCtx | TroopUsageFlags.Ranged);
             SetCaptainMask(perks, "_homeTurfAdvantage", TroopUsageBits.Naval | TroopUsageFlags.Melee);
             SetCaptainMask(perks, "_boardingMaster", TroopUsageBits.Naval | TroopUsageFlags.Melee);
             SetCaptainMask(perks, "_crewOfSpears", TroopUsageBits.Naval | TroopUsageFlags.ThrownUser);
@@ -701,10 +664,6 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_chainToOars", TroopUsageBits.Naval);
             SetCaptainMask(perks, "_seaborneFortress", TroopUsageBits.Naval);
             SetCaptainMask(perks, "_specialArrows", TroopUsageBits.Naval);
-            SetCaptainMask(perks, "_pirateHunter",
-                ArrCaptainXp != null || PirateHunterCaptainXp != null ? TroopUsageBits.Naval : TroopUsageFlags.Any);
-            SetCaptainMask(perks, "_arr",
-                ArrCaptainXp != null || PirateHunterCaptainXp != null ? TroopUsageBits.Naval : TroopUsageFlags.Any);
         }
 
         private static void SetCaptainMask(object owner, string field, TroopUsageFlags mask)

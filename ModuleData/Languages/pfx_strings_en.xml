@@ -61,7 +61,6 @@
     <string id="PFx4_MasteryPL" text="{VALUE}% damage for every Tactics point above 200 when auto-resolving.&#10;Half as effective at sea." />
     <string id="PFx4_MasteryPLBat" text="{VALUE}% damage for every Tactics point above 200 when auto-resolving.&#10;+0.05% more damage dealt and less damage taken per point above 200 in land battles you fight.&#10;Either effect is half as effective at sea." />
     <string id="PFx_Minister" text="+{HP_PER_POINT} hit points to troops for every point of Medicine above 250." />
-    <string id="PFx_WhiteLiesGov" text="{VALUE}% chance per day for +1 relation with a random notable in the governed settlement." />
     <string id="PFx_ScarfaceGov" text="{VALUE}% chance per day for +1 relation with a random gang leader in the governed settlement." />
     <string id="PFx_PickedShotsA" text="{VALUE}% wages of tier 4+ crossbow troops." />
     <string id="PFx_PickedShotsB" text="{VALUE} hit points to crossbow troops in your party." />
@@ -69,13 +68,13 @@
     <string id="PFx_ShatterBlowB" text="{VALUE}% armor penetration for melee weapons wielded by crew in naval battles." />
     <string id="PFx_ShatterVolleyA" text="{VALUE}% armor penetration for ranged weapons in naval battles." />
     <string id="PFx_ShatterVolleyB" text="{VALUE}% armor penetration for ranged weapons wielded by crew in naval battles." />
-    <string id="PFx_BruteForce" text="{VALUE}% kicking and bashing damage, on land and at sea." />
+    <string id="PFx_BruteForce" text="{VALUE}% kicking and bashing damage in naval battles." />
     <string id="PFx_NavalBombardment" text="Shipboard ballistas fire during sieges. Not implemented in War Sails: has no effect." />
     <string id="PFx_CommodoreAlone" text="Your flagship figurehead bonus applies to all of your ships' crews. In an army you lead, each party gets the same from its own flagship." />
     <string id="PFx_Commodore" text="In an army you lead, each party's flagship figurehead bonus applies to that party's troops on all of its ships." />
     <string id="PFx_StreamlinedOps" text="{VALUE}% ballista reload speed." />
-    <string id="PFx_Arr" text="{VALUE}% xp gain after each naval battle for mariner troops under character's command." />
-    <string id="PFx_PirateHunter" text="{VALUE}% xp gain after each naval battle for regular troops under character's command." />
+    <string id="PFx_RapidDevelopment" text="{VALUE}% price penalty while buying clay, iron, silver and cotton." />
+    <string id="PFx_TradeyardForeman" text="{VALUE}% price penalty while selling pottery, tools, jewelry and cotton." />
     <string id="PFx_ShipLimit" text="{VALUE} ship to command limit in naval battles." />
     <string id="PFx4_TightSim" text="{VALUE}% damage by your infantry against cavalry when auto-resolving land battles." />
     <string id="PFx4_LooseSim" text="{VALUE}% damage taken by your infantry from ranged troops when auto-resolving land battles." />
@@ -144,7 +143,6 @@
     <string id="PFx_McmGroup_Vandal" text="Vandal (Two-Handed, 225)" />
     <string id="PFx_McmGroup_MovementSpeed" text="Movement speed" />
     <string id="PFx_McmGroup_SkillBonuses" text="Captain skill bonuses for all troops" />
-    <string id="PFx_McmGroup_Mariner" text="Mariner (War Sails)" />
     <string id="PFx_McmGroup_Campaign" text="Campaign" />
     <string id="PFx_McmGroup_Crossbow" text="Crossbow" />
     <string id="PFx_McmGroup_Steward" text="Steward" />
@@ -159,8 +157,6 @@
     <string id="PFx_McmGroup_Descriptions" text="Description fixes" />
     <string id="PFx_McmGroup_Experimental" text="Experimental" />
     <string id="PFx_Mcm_ModName" text="Perk Fixes and Rebalance" />
-    <string id="PFx_Mcm_ShatteringNavalOnly" text="Naval battles only" />
-    <string id="PFx_Mcm_ShatteringNavalOnly_Hint" text="The melee (Blow) and ranged (Volley) armor penetration, personal and captain, only applies in naval battles. Vanilla applies it in every battle. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_ShatteringArmorPenetration" text="Armor penetration %" />
     <string id="PFx_Mcm_ShatteringArmorPenetration_Hint" text="Armor penetration from each perk, personal and captain. Vanilla is 50. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_VandalTwoHandedOnly" text="Two-handed weapons only" />
@@ -189,8 +185,6 @@
     <string id="PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint_Hint" text="Percentage points for both effects (quartermaster food, wages and combat morale loss per Steward above 250; governor tax per Steward above 200). 0.5 is vanilla 0.5% per point. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_ArtisanCommunityQuartermaster" text="Artisan Community (125): recruit slot from quartermaster" />
     <string id="PFx_Mcm_ArtisanCommunityQuartermaster_Hint" text="The +1 recruitment slot with merchant notables comes from the quartermaster of the recruiting hero's party, as described. Vanilla reads the recruiting hero (usually the party leader). Applies when you click Done, or when a game is loaded." />
-    <string id="PFx_Mcm_RapidDevelopmentQuartermaster" text="Rapid Development (175): price discount from quartermaster" />
-    <string id="PFx_Mcm_RapidDevelopmentQuartermaster_Hint" text="The -25% price when buying clay, iron, raw silk and silver only needs the quartermaster to have the perk, as described. Vanilla also needs the clan leader to have it. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_SledgesSurgeon" text="Sledges (75): mount HP from surgeon" />
     <string id="PFx_Mcm_SledgesSurgeon_Hint" text="The +15 mount HP comes from the party surgeon instead of the party leader. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_FortitudeTonicSurgeon" text="Fortitude Tonic (225): hero HP from surgeon" />
@@ -207,18 +201,10 @@
     <string id="PFx_Mcm_TacticalMasteryPartyLeader_Hint" text="Vanilla labels Mastery as army commander but only ever buffs the army leader's own party, and only while an army exists. This makes it a party leader perk so any party (including a lone one) gets it from its leader. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_ArmyCommanderPerksWhenAlone" text="Army commander perks apply without an army" />
     <string id="PFx_Mcm_ArmyCommanderPerksWhenAlone_Hint" text="On The March, Great Leader (battle-start morale), Enemy of the Wood, and Commodore also work for a party that is not in an army, using that party's leader. Does not invent a commander for ad-hoc multi-party battles. Encirclement combat is already party leader; its cohesion discount still needs a real army. Applies when you click Done, or when a game is loaded." />
-    <string id="PFx_Mcm_StreamlinedOperationsFirstMate" text="Streamlined Operations (50): ballista reload from first mate" />
-    <string id="PFx_Mcm_StreamlinedOperationsFirstMate_Hint" text="The +10% ballista reload speed in naval battles comes from the first mate, as described. Vanilla reads it from the formation captain, where it never applies. Also says reload speed instead of reload time. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_GildedPurseFirstMate" text="Gilded Purse (100): ship capture from first mate" />
     <string id="PFx_Mcm_GildedPurseFirstMate_Hint" text="The ship capture chance comes from the first mate instead of the party leader. Applies when you click Done, or when a game is loaded." />
-    <string id="PFx_Mcm_ArrPirateHunterCaptainXp" text="Arr! / Pirate Hunter (175): captain battle XP" />
-    <string id="PFx_Mcm_ArrPirateHunterCaptainXp_Hint" text="Captain XP after naval battles works from the formation captain (like Inspiring Leader). Vanilla never applies it: it uses party HasPerk for the Captain role, which always fails. Naval battles only; descriptions and captain scoring match. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_SpecialArrowsFirstMate" text="Special Arrows (125): sail damage from first mate" />
     <string id="PFx_Mcm_SpecialArrowsFirstMate_Hint" text="The +40% damage to enemy sails from troops' fire arrows comes from the first mate, as described. Vanilla reads it from the formation captain and adds the captain value instead (+5 flat damage). Captain +5 armor for tier 1-3 troops stays with the captain and only applies in naval battles. Applies when you click Done, or when a game is loaded." />
-    <string id="PFx_Mcm_SmoothOperatorFirstMate" text="Smooth Operator (150): ballista ammo from first mate" />
-    <string id="PFx_Mcm_SmoothOperatorFirstMate_Hint" text="The +5 ballista ammo comes from the ship owner's first mate, as described. Vanilla reads it from the ship's captain, where it never applies. Applies when you click Done, or when a game is loaded." />
-    <string id="PFx_Mcm_AccuracyTrainingFirstMate" text="Accuracy Training (150): ranged shield damage from first mate" />
-    <string id="PFx_Mcm_AccuracyTrainingFirstMate_Hint" text="The +30% ranged damage to shields in naval battles comes from the first mate, as described. Vanilla reads it from the formation captain, where it never applies. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_PopularCaptainFirstMate" text="Popular Captain (175): deck size from first mate" />
     <string id="PFx_Mcm_PopularCaptainFirstMate_Hint" text="The deck size bonus comes from the first mate instead of the party leader. The mariner recruitment discount stays with the leader. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_PortAuthorityFirstMate" text="Port Authority (200): ship limit from first mate" />

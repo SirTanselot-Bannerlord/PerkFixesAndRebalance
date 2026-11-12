@@ -22,7 +22,6 @@ namespace PerkFixesAndRebalance
         private const string MovementSpeed = Battle + "|{=PFx_McmGroup_MovementSpeed}Movement speed";
         private const string SkillBonuses = Battle + "|{=PFx_McmGroup_SkillBonuses}Captain skill bonuses for all troops";
         private const string Athletics = Battle + "|{=PFx_McmGroup_Athletics}Athletics";
-        private const string Mariner = Battle + "|{=PFx_McmGroup_Mariner}Mariner (War Sails)";
         private const string VanillaNoHorse = " Vanilla skips any troop with a horse in its equipment, so cavalry and horse archers never get it, even on foot.";
         private const string Campaign = "{=PFx_McmGroup_Campaign}Campaign";
         private const string Crossbow = Campaign + "|{=PFx_McmGroup_Crossbow}Crossbow";
@@ -57,14 +56,9 @@ namespace PerkFixesAndRebalance
             }
         }
 
-        [SettingPropertyBool("{=PFx_Mcm_ShatteringNavalOnly}Naval battles only", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_ShatteringNavalOnly_Hint}The melee (Blow) and ranged (Volley) armor penetration, personal and captain, only applies in naval battles. Vanilla applies it in every battle." + LoadNote)]
-        [SettingPropertyGroup(Shattering, GroupOrder = 0)]
-        public bool ShatteringNavalOnly { get; set; } = true;
-
-        [SettingPropertyInteger("{=PFx_Mcm_ShatteringArmorPenetration}Armor penetration %", 0, 100, "0", Order = 1, RequireRestart = false,
+        [SettingPropertyInteger("{=PFx_Mcm_ShatteringArmorPenetration}Armor penetration %", 0, 100, "0", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_ShatteringArmorPenetration_Hint}Armor penetration from each perk, personal and captain. Vanilla is 50." + LoadNote)]
-        [SettingPropertyGroup(Shattering)]
+        [SettingPropertyGroup(Shattering, GroupOrder = 0)]
         public int ShatteringArmorPenetration { get; set; } = 25;
 
         [SettingPropertyBool("{=PFx_Mcm_VandalTwoHandedOnly}Two-handed weapons only", Order = 0, RequireRestart = false,
@@ -137,11 +131,6 @@ namespace PerkFixesAndRebalance
         [SettingPropertyGroup(Trade, GroupOrder = 2)]
         public bool ArtisanCommunityQuartermaster { get; set; } = true;
 
-        [SettingPropertyBool("{=PFx_Mcm_RapidDevelopmentQuartermaster}Rapid Development (175): price discount from quartermaster", Order = 1, RequireRestart = false,
-            HintText = "{=PFx_Mcm_RapidDevelopmentQuartermaster_Hint}The -25% price when buying clay, iron, raw silk and silver only needs the quartermaster to have the perk, as described. Vanilla also needs the clan leader to have it." + LoadNote)]
-        [SettingPropertyGroup(Trade)]
-        public bool RapidDevelopmentQuartermaster { get; set; } = true;
-
         [SettingPropertyBool("{=PFx_Mcm_SledgesSurgeon}Sledges (75): mount HP from surgeon", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_SledgesSurgeon_Hint}The +15 mount HP comes from the party surgeon instead of the party leader." + LoadNote)]
         [SettingPropertyGroup(Medicine, GroupOrder = 3)]
@@ -177,37 +166,17 @@ namespace PerkFixesAndRebalance
         [SettingPropertyGroup(ArmyCommander, GroupOrder = 6)]
         public bool ArmyCommanderPerksWhenAlone { get; set; } = true;
 
-        [SettingPropertyBool("{=PFx_Mcm_StreamlinedOperationsFirstMate}Streamlined Operations (50): ballista reload from first mate", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_StreamlinedOperationsFirstMate_Hint}The +10% ballista reload speed in naval battles comes from the first mate, as described. Vanilla reads it from the formation captain, where it never applies. Also says reload speed instead of reload time." + LoadNote)]
-        [SettingPropertyGroup(Boatswain, GroupOrder = 7)]
-        public bool StreamlinedOperationsFirstMate { get; set; } = true;
-
-        [SettingPropertyBool("{=PFx_Mcm_GildedPurseFirstMate}Gilded Purse (100): ship capture from first mate", Order = 1, RequireRestart = false,
+        [SettingPropertyBool("{=PFx_Mcm_GildedPurseFirstMate}Gilded Purse (100): ship capture from first mate", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_GildedPurseFirstMate_Hint}The ship capture chance comes from the first mate instead of the party leader." + LoadNote)]
-        [SettingPropertyGroup(Boatswain)]
+        [SettingPropertyGroup(Boatswain, GroupOrder = 7)]
         public bool GildedPurseFirstMate { get; set; } = true;
-
-        [SettingPropertyBool("{=PFx_Mcm_ArrPirateHunterCaptainXp}Arr! / Pirate Hunter (175): captain battle XP", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_ArrPirateHunterCaptainXp_Hint}Captain XP after naval battles works from the formation captain (like Inspiring Leader). Vanilla never applies it: it uses party HasPerk for the Captain role, which always fails. Naval battles only; descriptions and captain scoring match." + LoadNote)]
-        [SettingPropertyGroup(Mariner, GroupOrder = 1)]
-        public bool ArrPirateHunterCaptainXp { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_SpecialArrowsFirstMate}Special Arrows (125): sail damage from first mate", Order = 2, RequireRestart = false,
             HintText = "{=PFx_Mcm_SpecialArrowsFirstMate_Hint}The +40% damage to enemy sails from troops' fire arrows comes from the first mate, as described. Vanilla reads it from the formation captain and adds the captain value instead (+5 flat damage). Captain +5 armor for tier 1-3 troops stays with the captain and only applies in naval battles." + LoadNote)]
         [SettingPropertyGroup(Boatswain)]
         public bool SpecialArrowsFirstMate { get; set; } = true;
 
-        [SettingPropertyBool("{=PFx_Mcm_SmoothOperatorFirstMate}Smooth Operator (150): ballista ammo from first mate", Order = 3, RequireRestart = false,
-            HintText = "{=PFx_Mcm_SmoothOperatorFirstMate_Hint}The +5 ballista ammo comes from the ship owner's first mate, as described. Vanilla reads it from the ship's captain, where it never applies." + LoadNote)]
-        [SettingPropertyGroup(Boatswain)]
-        public bool SmoothOperatorFirstMate { get; set; } = true;
-
-        [SettingPropertyBool("{=PFx_Mcm_AccuracyTrainingFirstMate}Accuracy Training (150): ranged shield damage from first mate", Order = 4, RequireRestart = false,
-            HintText = "{=PFx_Mcm_AccuracyTrainingFirstMate_Hint}The +30% ranged damage to shields in naval battles comes from the first mate, as described. Vanilla reads it from the formation captain, where it never applies." + LoadNote)]
-        [SettingPropertyGroup(Boatswain)]
-        public bool AccuracyTrainingFirstMate { get; set; } = true;
-
-        [SettingPropertyBool("{=PFx_Mcm_PopularCaptainFirstMate}Popular Captain (175): deck size from first mate", Order = 5, RequireRestart = false,
+        [SettingPropertyBool("{=PFx_Mcm_PopularCaptainFirstMate}Popular Captain (175): deck size from first mate", Order = 3, RequireRestart = false,
             HintText = "{=PFx_Mcm_PopularCaptainFirstMate_Hint}The deck size bonus comes from the first mate instead of the party leader. The mariner recruitment discount stays with the leader." + LoadNote)]
         [SettingPropertyGroup(Boatswain)]
         public bool PopularCaptainFirstMate { get; set; } = true;

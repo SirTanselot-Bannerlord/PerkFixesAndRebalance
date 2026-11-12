@@ -252,29 +252,6 @@ namespace PerkFixesAndRebalance
     }
 
     /// <summary>
-    /// Rapid Development's buying discount used to check the clan leader before the quartermaster. v1.5.7 applies the
-    /// quartermaster side directly. This still forces that side if a HasPerk check comes back.
-    /// </summary>
-    [HarmonyPatch(typeof(DefaultTradeItemPriceFactorModel), "GetTradePenalty")]
-    internal static class RapidDevelopmentQuartermasterPatch
-    {
-        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) =>
-            RolePerks.ReplaceCalls(instructions,
-                AccessTools.Method(typeof(MobileParty), nameof(MobileParty.HasPerk)),
-                AccessTools.Method(typeof(RapidDevelopmentQuartermasterPatch), nameof(HasPerk)));
-
-        private static bool HasPerk(MobileParty party, PerkObject perk, bool checkSecondaryRole)
-        {
-            if (PerkChanges.RapidDevelopmentQuartermaster && perk == DefaultPerks.Trade.RapidDevelopment)
-            {
-                checkSecondaryRole = true;
-            }
-
-            return party.HasPerk(perk, checkSecondaryRole);
-        }
-    }
-
-    /// <summary>
     /// GetSiegeEngineDamage no longer reads Hero.GetSkillValue. Masterwork's engineer skill is applied in
     /// <see cref="LeaderOrRoleHeroEpicPerkPatch"/>. This stays in case that skill read comes back.
     /// </summary>
@@ -334,9 +311,7 @@ namespace PerkFixesAndRebalance
     }
 
     /// <summary>
-    /// Special Arrows' sail damage is still the first-mate half, while the sail-fire call applies the captain half.
-    /// Streamlined Operations, Smooth Operator and Accuracy Training are captain effects now, and the game applies them.
-    /// These postfixes still require a first-mate role, so they do not add that captain bonus a second time.
+    /// Special Arrows' sail damage is the first-mate half. The sail-fire call applies the captain half (+5) instead.
     /// </summary>
     internal static class FirstMate
     {
@@ -398,97 +373,6 @@ namespace PerkFixesAndRebalance
             AccessTools.MethodDelegate<Func<MBGameModel<T>, T>>(AccessTools.PropertyGetter(typeof(MBGameModel<T>), "BaseModel"));
 
         internal static T Get(object model) => model is MBGameModel<T> m ? Getter(m) : null;
-    }
-
-    [HarmonyPatch]
-    internal static class StreamlinedOperationsFirstMatePatch
-    {
-        private static MethodBase Target => FirstMate.NavalMethod("NavalDLC.GameComponents.NavalMissionSiegeEngineCalculationModel", "CalculateReloadSpeed");
-
-        private static bool Prepare() => Target != null;
-
-        private static MethodBase TargetMethod() => Target;
-
-        private static void Postfix(object __instance, Agent userAgent, float baseSpeed, ref float __result)
-        {
-            if (Mission.Current?.IsNavalBattle != true
-                || !FirstMate.TryGetBonus(FirstMate.PartyOf(userAgent), PerkChanges.FirstMateStreamlinedOperations, out float bonus, out EffectIncrementType type))
-            {
-                return;
-            }
-
-            MissionSiegeEngineCalculationModel baseModel = BaseModelOf<MissionSiegeEngineCalculationModel>.Get(__instance);
-            if (baseModel != null)
-            {
-                __result = FirstMate.Apply(__result, baseModel.CalculateReloadSpeed(userAgent, baseSpeed), bonus, type);
-            }
-        }
-    }
-
-    [HarmonyPatch]
-    internal static class SmoothOperatorFirstMatePatch
-    {
-        private static MethodBase Target => FirstMate.NavalMethod("NavalDLC.GameComponents.NavalMissionSiegeEngineCalculationModel", "CalculateShipSiegeWeaponAmmoCount");
-
-        private static bool Prepare() => Target != null;
-
-        private static MethodBase TargetMethod() => Target;
-
-        private static void Postfix(object shipOrigin, Agent captain, RangedSiegeWeapon weapon, ref int __result)
-        {
-            if (!(weapon is Ballista))
-            {
-                return;
-            }
-
-            MobileParty party = FirstMate.PartyOf(captain)
-                ?? (Traverse.Create(shipOrigin).Property("Owner").GetValue() as PartyBase)?.MobileParty;
-            if (FirstMate.TryGetBonus(party, PerkChanges.FirstMateSmoothOperator, out float bonus, out EffectIncrementType type))
-            {
-                __result = MathF.Ceiling(FirstMate.Apply(__result, weapon.AmmoCount, bonus, type));
-            }
-        }
-    }
-
-    [HarmonyPatch]
-    internal static class AccuracyTrainingFirstMatePatch
-    {
-        private static MethodBase Target => FirstMate.NavalMethod("NavalDLC.GameComponents.NavalAgentApplyDamageModel", "ApplyDamageAmplifications");
-
-        private static bool Prepare() => Target != null;
-
-        private static MethodBase TargetMethod() => Target;
-
-        private static void Postfix(object __instance, ref AttackInformation attackInformation, ref AttackCollisionData collisionData, float baseDamage, ref float __result)
-        {
-            PerkObject perk = PerkChanges.FirstMateAccuracyTraining;
-            if (perk == null || Mission.Current?.IsNavalBattle != true
-                || !(collisionData.AttackBlockedWithShield || collisionData.CollidedWithShieldOnBack))
-            {
-                return;
-            }
-
-            WeaponComponentData weapon = attackInformation.AttackerWeapon.CurrentUsageItem;
-            SkillObject skill = weapon?.RelevantSkill;
-            if (weapon == null || !weapon.IsConsumable
-                || (skill != DefaultSkills.Bow && skill != DefaultSkills.Crossbow && skill != DefaultSkills.Throwing))
-            {
-                return;
-            }
-
-            Agent attacker = attackInformation.IsAttackerAgentMount ? attackInformation.AttackerAgent?.RiderAgent : attackInformation.AttackerAgent;
-            if (!(attacker?.Character is CharacterObject)
-                || !FirstMate.TryGetBonus(FirstMate.PartyOf(attacker), perk, out float bonus, out EffectIncrementType type))
-            {
-                return;
-            }
-
-            AgentApplyDamageModel baseModel = BaseModelOf<AgentApplyDamageModel>.Get(__instance);
-            if (baseModel != null)
-            {
-                __result = FirstMate.Apply(__result, baseModel.ApplyDamageAmplifications(in attackInformation, in collisionData, baseDamage), bonus, type);
-            }
-        }
     }
 
     [HarmonyPatch]

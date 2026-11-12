@@ -9,10 +9,10 @@ Fixes broken and misleading perks, clarifies tooltips to match the real code, an
 The vanilla perk system has a lot of inconsistencies / bugs:
 
 - A number of perk effects don't match their descriptions. (Example: Form Fitting Armor is described as +4% combat movement speed to tier 3+ troops on foot, but vanilla can give +8%, +4%, or nothing depending on troop class and whether they hold a shield.)
-- Some perk descriptions don't accurately describe when they apply — or whether they apply at all. (Example: Shattering Blow/Volley read like Mariner naval perks but give 50% armor penetration in every land battle too.)
+- Some perk descriptions don't accurately describe when they apply — or whether they apply at all. (Example: Scarface says it raises relation with a notable, but the daily roll picks a gang leader. Streamlined Operations says "reload time" for a bonus that speeds reloading.)
 - Some skills don't gain XP like they are supposed to. (Example: fought battles grant almost no Tactics XP from troop kills compared to auto-resolve; Doctor's Oath surgery Medicine XP is missing or weaker in combat, worse with RBM.)
 - Some Party Leader effects are labeled Personal and vice versa.
-- Captain suggestions ignore whether a captain perk is land-only or naval-only, and some formation matches are wrong. (Example: charge and mount perks score at sea; Mariner ship perks score on land; Flexible Fighter never scores for horse archers.)
+- Some captain suggestions match the wrong troop type. (Example: Flexible Fighter never scores for horse archers.)
 
 The vanilla perk system also has some problems / imbalances:
 
@@ -26,10 +26,6 @@ This mod aims to address all the issues listed above and make perks more consist
 
 **Broken perks that start working (on by default)**
 
-- **Arr! / Pirate Hunter [Mariner, 175]:** Captain XP after naval battles now applies correctly from the captain.
-- **Streamlined Operations [Boatswain, 50]:** +10% ballista reload in naval battles comes from the first mate (instead of the captain).
-- **Smooth Operator [Boatswain, 150]:** Extra ballista ammo comes from the ship owner's first mate (instead of the captain).
-- **Accuracy Training [Boatswain, 150]:** +30% ranged damage to shields in naval battles comes from the first mate (instead of the captain).
 - **Special Arrows [Boatswain, 125]:** +40% fire-arrow damage to enemy sails (instead of a flat +5) and comes from the first mate (instead of the captain).
 
 **Role and ownership fixes (on by default)**
@@ -38,7 +34,6 @@ This mod aims to address all the issues listed above and make perks more consist
 - **Fortitude Tonic [Medicine, 225]:** Party hero HP bonus comes from the surgeon; every hero except the surgeon gets it.
 - **Minister of Health [Medicine, 275]:** Troop HP bonus uses the surgeon's perk and Medicine skill (instead of the party leader's).
 - **Artisan Community [Trade, 125]:** Extra merchant recruit slot comes from the quartermaster, not the recruiting hero.
-- **Rapid Development [Trade, 175]:** Trade-good price discount only needs the quartermaster (not the clan leader as well).
 - **Masterwork [Engineering, 275]:** Siege-engine damage scales with the engineer's Engineering, not the party leader's.
 - **Tactical Mastery [Tactics, 275]:** Party-leader perk: any party gets it from its leader, including when not in an army.
 - **On The March [Engineering, 150], Great Leader [Leadership, 225], Enemy of the Wood [Mariner, 100], Commodore [Shipmaster, 275]:** Also work for a party that is not in an army, using that party's leader.
@@ -53,7 +48,7 @@ This mod aims to address all the issues listed above and make perks more consist
 
 **Battle fixes (on by default)**
 
-- **Shattering Blow / Shattering Volley [Mariner, 150]:** Armor penetration only in naval battles, default 25% (vanilla 50% in every battle).
+- **Shattering Blow / Shattering Volley [Mariner, 150]:** Armor penetration default 25% (vanilla 50%, already naval battles only).
 - **Vandal [Two-Handed, 225]:** Armor penetration only with two-handed weapons (vanilla: all weapons).
 - **Movement speed while holding a shield:** Captain and personal movement-speed perks that skipped a shield in hand now apply with a shield too (including Morning Exercise, Shield Bearer, Fleet of Foot, Reckless Charge, Footwork, Form Fitting Armor, Sprint, Self Medication).
 - **Form Fitting Armor [Athletics, 50]:** Always +4% to tier 3+ troops on foot, as described.
