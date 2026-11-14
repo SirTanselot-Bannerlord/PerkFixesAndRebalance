@@ -350,10 +350,17 @@ namespace PerkFixesAndRebalance
         /// </summary>
         private static void ApplyTacticsBattleDescriptions(DefaultPerks perks)
         {
+            // Battle mirror checks IsInfantry. Tight: your infantry hit mounted enemies. Loose: your infantry take the ranged hits.
+            TroopUsageFlags infantry =
+                TroopUsageFlags.OnFoot | TroopUsageFlags.Melee | TroopUsageFlags.OneHandedUser
+                | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser;
+
             Edit(perks, "_tacticsTightFormations",
-                primaryDescription: "{=PFx4_TightBat}{VALUE}% damage by your infantry against cavalry when auto-resolving.\n+5% damage by your infantry against cavalry in battles you fight.");
+                primaryDescription: "{=PFx4_TightBat}{VALUE}% damage by your infantry against cavalry when auto-resolving.\n+5% damage by your infantry against cavalry in battles you fight.",
+                primaryTroopUsageMask: infantry);
             Edit(perks, "_tacticsLooseFormations",
-                primaryDescription: "{=PFx4_LooseBat}{VALUE}% damage taken by your infantry from ranged troops when auto-resolving.\n-5% damage taken by your infantry from ranged troops in battles you fight.");
+                primaryDescription: "{=PFx4_LooseBat}{VALUE}% damage taken by your infantry from ranged troops when auto-resolving.\n-5% damage taken by your infantry from ranged troops in battles you fight.",
+                primaryTroopUsageMask: infantry);
             Edit(perks, "_tacticsExtendedSkirmish",
                 primaryDescription: "{=PFx4_ExtSkirmBat}{VALUE}% damage in snowy and forest terrain when auto-resolving.\n+5% damage in snowy and forest terrain in battles you fight.");
             Edit(perks, "_tacticsDecisiveBattle",
