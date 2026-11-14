@@ -269,6 +269,11 @@ namespace PerkFixesAndRebalance
             ApplyNavalCaptainTroopUsageMasks(perks);
             // Wage cut scales with mounted troops' wages, horse archers included. Cargo weight stays untagged.
             Edit(perks, "_navalHorde", primaryTroopUsageMask: TroopUsageFlags.Mounted);
+            // Axes only, and swords only. No axe or sword flag exists, so the Melee tag is empty.
+            Edit(perks, "_axeOfTheNorthwind", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            Edit(perks, "_sunnyDisposition", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            // Kick, shield bash, and weapon bash are on-foot actions. Same mask as Dirty Fighting.
+            Edit(perks, "_bruteForce", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
 
             if (s.PortAuthorityFirstMate) Edit(perks, "_portAuthority", primaryRole: PartyRole.FirstMate);
             if (s.BlessingsOfTheSeaFirstMate) Edit(perks, "_blessingsOfTheSea", primaryRole: PartyRole.FirstMate);
