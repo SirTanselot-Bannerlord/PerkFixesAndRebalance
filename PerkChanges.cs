@@ -682,6 +682,8 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_bowHunterClan", secondaryTroopUsageMask: TroopUsageFlags.Any);
             Edit(perks, "_scoutingForcedMarch", secondaryTroopUsageMask: TroopUsageFlags.Any);
             Edit(perks, "_scoutingUnburdened", secondaryTroopUsageMask: TroopUsageFlags.Any);
+            // Siege ammo for bows, crossbows, and thrown weapons. Castle project speed stays untagged.
+            Edit(perks, "_engineeringMilitaryPlanner", primaryTroopUsageMask: TroopUsageFlags.Any);
         }
 
         /// <summary>
