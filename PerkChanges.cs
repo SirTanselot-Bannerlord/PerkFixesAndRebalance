@@ -682,6 +682,8 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_athleticsAGoodDaysRest", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
             // Party speed scales with men who have no horse. Personal vigor stays untagged.
             Edit(perks, "_athleticsStrong", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // Extra speed from spare horses given to men who have none. Men who already have a horse are a different term. Captain side stays mounted melee.
+            Edit(perks, "_ridingNomadicTraditions", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             // Forest penalty drops when 75% of the party has no horse. The sentence says infantry. Archers count.
             Edit(perks, "_scoutingForestKin", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             // Sight when half the party is the cavalry formation. Horse archers are not counted. Party size stays untagged.
