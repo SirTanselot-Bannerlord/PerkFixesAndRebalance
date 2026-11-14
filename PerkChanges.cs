@@ -625,6 +625,8 @@ namespace PerkFixesAndRebalance
                 primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.TwoHandedUser);
             // Party bonus is one-handed, two-handed, and polearm while in shield wall. Captain side stays Polearm.
             Edit(perks, "_polearmPhalanx", primaryTroopUsageMask: TroopUsageFlags.Melee);
+            // The block only happens when a projectile hits the shield on the back. Governor ballistas stay untagged.
+            Edit(perks, "_crossbowPavise", primaryTroopUsageMask: TroopUsageFlags.ShieldUser);
         }
 
         /// <summary>

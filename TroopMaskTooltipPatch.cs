@@ -99,9 +99,15 @@ namespace PerkFixesAndRebalance
                 return null;
             }
 
-            TextObject phrase = new TextObject("{=PFx_Tag_Only}{ITEMS} only");
-            phrase.SetTextVariable("ITEMS", string.Join(", ", words));
-            return phrase.ToString();
+            var parts = new List<string>(words.Count);
+            foreach (string word in words)
+            {
+                TextObject part = new TextObject("{=PFx_Tag_Only}{ITEMS} only");
+                part.SetTextVariable("ITEMS", word);
+                parts.Add(part.ToString());
+            }
+
+            return string.Join(". ", parts);
         }
 
         private static List<string> WordsFor(TroopUsageFlags mask)
