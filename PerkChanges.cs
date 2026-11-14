@@ -621,6 +621,9 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_crossbowPavise", primaryTroopUsageMask: TroopUsageFlags.ShieldUser);
             // Accuracy loss while moving is applied only when the equipped weapon is a crossbow.
             Edit(perks, "_crossbowDonkeysSwiftness", primaryTroopUsageMask: TroopUsageFlags.CrossbowUser);
+            // Crafted swing and thrust damage. The bonus does not check a troop class, including thrown crafted weapons.
+            Edit(perks, "_craftingSharpenedEdge", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            Edit(perks, "_craftingSharpenedTip", primaryTroopUsageMask: TroopUsageFlags.Undefined);
 
             // Troop effects whose code checks a class. IsInfantry is the infantry set. IsRanged is the Ranged bit,
             // so horse archers are included. !IsRanged is Melee. !IsMounted is On foot.
