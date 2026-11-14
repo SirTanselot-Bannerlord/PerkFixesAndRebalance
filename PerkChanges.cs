@@ -57,7 +57,8 @@ namespace PerkFixesAndRebalance
             if (s.VandalTwoHandedOnly || s.VandalArmorPenetration != VanillaVandalPercent)
             {
                 PerkObject vandal = Edit(perks, "_twoHandedVandal", primaryBonus: s.VandalArmorPenetration / 100f,
-                    primaryDescription: s.VandalTwoHandedOnly ? "{=PFx_Vandal}{VALUE}% armor penetration with two handed weapons." : null);
+                    primaryDescription: s.VandalTwoHandedOnly ? "{=PFx_Vandal}{VALUE}% armor penetration with two handed weapons." : null,
+                    primaryTroopUsageMask: s.VandalTwoHandedOnly ? TroopUsageFlags.TwoHandedUser : (TroopUsageFlags?)null);
                 RestrictedVandal = s.VandalTwoHandedOnly ? vandal : null;
             }
 
@@ -111,6 +112,7 @@ namespace PerkFixesAndRebalance
                 EditCaptain(perks, "_polearmCounterweight", "{=PFx_Counterweight}{VALUE} Polearm" + noHorse);
 
             ApplyCaptainTroopUsageMasks(perks, s);
+            ApplyEffectTroopUsageMasks(perks);
 
             ShieldMovementSpeedFix = s.ShieldMovementSpeedFix;
             FormFittingArmorOnce = s.FormFittingArmorOnce;
@@ -189,11 +191,20 @@ namespace PerkFixesAndRebalance
                     primaryDescription: "{=PFx_TradeyardForeman}{VALUE}% price penalty while selling pottery, tools, jewelry and cotton.");
             }
 
-            RestrictedPickedShots = s.PickedShotsCrossbowOnly
-                ? Edit(perks, "_crossbowPickedShots",
+            if (s.PickedShotsCrossbowOnly)
+            {
+                RestrictedPickedShots = Edit(perks, "_crossbowPickedShots",
                     primaryDescription: "{=PFx_PickedShotsA}{VALUE}% wages of tier 4+ crossbow troops.",
-                    secondaryDescription: "{=PFx_PickedShotsB}{VALUE} hit points to crossbow troops in your party.")
-                : null;
+                    secondaryDescription: "{=PFx_PickedShotsB}{VALUE} hit points to crossbow troops in your party.",
+                    primaryTroopUsageMask: TroopUsageFlags.CrossbowUser,
+                    secondaryTroopUsageMask: TroopUsageFlags.CrossbowUser);
+            }
+            else
+            {
+                RestrictedPickedShots = null;
+                // Vanilla leaves the wage side empty while the sentence says ranged troops. Hit points are already Ranged.
+                Edit(perks, "_crossbowPickedShots", primaryTroopUsageMask: TroopUsageFlags.Ranged);
+            }
         }
 
         /// <summary>
@@ -605,6 +616,18 @@ namespace PerkFixesAndRebalance
         }
 
         /// <summary>
+        /// Masks the character tooltip and PerkQOL read on every role. These sides are not captain-scored.
+        /// </summary>
+        private static void ApplyEffectTroopUsageMasks(DefaultPerks perks)
+        {
+            // Speed bonus requires a two-handed weapon and no mount. Captain side stays OnFoot.
+            Edit(perks, "_twoHandedRecklessCharge",
+                primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.TwoHandedUser);
+            // Party bonus is one-handed, two-handed, and polearm while in shield wall. Captain side stays Polearm.
+            Edit(perks, "_polearmPhalanx", primaryTroopUsageMask: TroopUsageFlags.Melee);
+        }
+
+        /// <summary>
         /// Role headers that still do not match the hero the naval combat code actually reads.
         /// Shipwright's Insight primary is Personal again (the ballista user). Terror of the Seas primary is the party leader.
         /// </summary>
@@ -620,8 +643,8 @@ namespace PerkFixesAndRebalance
         /// </summary>
         private static void ApplyNavalCaptainTroopUsageMasks(object perks)
         {
-            // Both sides are captain when descriptions are clarified. Ammo applies to ranged crew, not every formation.
-            SetCaptainMask(perks, "_wellStocked", TroopUsageFlags.Ranged);
+            // Both sides are captain when descriptions are clarified. Bows, crossbows, and thrown weapons, including infantry javelins.
+            SetCaptainMask(perks, "_wellStocked", TroopUsageFlags.Any);
         }
 
         private static void SetCaptainMask(object owner, string field, TroopUsageFlags mask)
