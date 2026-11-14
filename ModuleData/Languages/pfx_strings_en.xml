@@ -127,7 +127,7 @@
     <string id="PFx_FormFittingShield" text="{VALUE}% combat movement speed to tier 3+ troops on foot in your formation, doubled for infantry." />
     <string id="PFx_FormFitting" text="{VALUE}% combat movement speed to tier 3+ infantry in your formation, and again to tier 3+ troops on foot not holding a shield." />
     <string id="PFx_NockingPoint" text="{VALUE}% movement speed to troops on foot in your formation wielding a bow." />
-    <string id="PFx_LooseAndMove" text="{VALUE}% movement speed to troops on foot in your formation wielding a ranged weapon." />
+    <string id="PFx_LooseAndMove" text="{VALUE}% movement speed to troops in your formation wielding a ranged weapon." />
     <string id="PFx_DecisiveBattle" text="{VALUE}% movement speed to troops on foot in your formation in plains, steppes and deserts." />
     <string id="PFx_ExtendedSkirmish" text="{VALUE}% movement speed to troops on foot in your formation in snowy and forest terrains." />
     <string id="PFx_SmallUnitTactics" text="{VALUE}% movement speed to troops on foot in your formation when it has 15 or fewer soldiers." />
