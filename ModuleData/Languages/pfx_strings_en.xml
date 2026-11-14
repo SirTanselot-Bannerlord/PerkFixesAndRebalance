@@ -228,6 +228,7 @@
     <string id="PFx5_TacticsFightDealt" text="Damage dealt by troops in land battles you fight: +{a0}%" />
     <string id="PFx5_TacticsFightTaken" text="Damage taken by troops in land battles you fight: -{a0}%" />
     <string id="PFx_Tag_Only" text="{ITEMS} only" />
+    <string id="PFx_Tag_Line" text="{RESTRICTION}." />
     <string id="PFx_Tag_WithEnvironment" text="{ENVIRONMENT}. {RESTRICTION}" />
     <string id="PFx_Word_Infantry" text="Infantry" />
     <string id="PFx_Word_Ranged" text="Ranged" />

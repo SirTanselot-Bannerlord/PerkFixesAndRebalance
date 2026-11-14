@@ -107,7 +107,9 @@ namespace PerkFixesAndRebalance
                 parts.Add(part.ToString());
             }
 
-            return string.Join(". ", parts);
+            TextObject line = new TextObject("{=PFx_Tag_Line}{RESTRICTION}.");
+            line.SetTextVariable("RESTRICTION", string.Join(". ", parts));
+            return line.ToString();
         }
 
         private static List<string> WordsFor(TroopUsageFlags mask)
