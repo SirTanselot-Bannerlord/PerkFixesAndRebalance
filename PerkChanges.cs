@@ -627,6 +627,61 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_polearmPhalanx", primaryTroopUsageMask: TroopUsageFlags.Melee);
             // The block only happens when a projectile hits the shield on the back. Governor ballistas stay untagged.
             Edit(perks, "_crossbowPavise", primaryTroopUsageMask: TroopUsageFlags.ShieldUser);
+
+            // Troop effects whose code checks a class. IsInfantry is the infantry set. IsRanged is the Ranged bit,
+            // so horse archers are included. !IsRanged is Melee. !IsMounted is On foot.
+            TroopUsageFlags infantry =
+                TroopUsageFlags.OnFoot | TroopUsageFlags.Melee | TroopUsageFlags.OneHandedUser
+                | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser;
+
+            Edit(perks, "_oneHandedMilitaryTradition", primaryTroopUsageMask: infantry, secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_oneHandedCorpsACorps", primaryTroopUsageMask: infantry);
+            Edit(perks, "_oneHandedChinkInTheArmor", secondaryTroopUsageMask: infantry);
+            Edit(perks, "_twoHandedShowOfStrength", secondaryTroopUsageMask: infantry);
+            Edit(perks, "_polearmHardyFrontline", secondaryTroopUsageMask: infantry);
+            Edit(perks, "_polearmStandardBearer", secondaryTroopUsageMask: infantry);
+            Edit(perks, "_throwingSaddlebags", secondaryTroopUsageMask: infantry);
+
+            Edit(perks, "_oneHandedTrainer", secondaryTroopUsageMask: TroopUsageFlags.Melee);
+            Edit(perks, "_twoHandedBaptisedInBlood", secondaryTroopUsageMask: TroopUsageFlags.Melee);
+
+            Edit(perks, "_bowTrainer", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
+            Edit(perks, "_bowBullsEye", primaryTroopUsageMask: TroopUsageFlags.Ranged, secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_bowRenownedArcher", primaryTroopUsageMask: TroopUsageFlags.Ranged, secondaryTroopUsageMask: TroopUsageFlags.Ranged);
+            Edit(perks, "_crossbowPiercer", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
+            Edit(perks, "_crossbowMarksmen", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
+            Edit(perks, "_crossbowPeasantLeader", primaryTroopUsageMask: TroopUsageFlags.Any, secondaryTroopUsageMask: TroopUsageFlags.Ranged);
+            Edit(perks, "_crossbowRenownMarksmen", primaryTroopUsageMask: TroopUsageFlags.Ranged);
+            Edit(perks, "_crossbowMountedCrossbowman", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
+            Edit(perks, "_leadershipMakeADifference", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
+
+            Edit(perks, "_athleticsWalkItOff", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            Edit(perks, "_athleticsAGoodDaysRest", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // Sentence says infantry. The hit points apply to every troop without a mount.
+            Edit(perks, "_polearmHardKnock", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+
+            Edit(perks, "_polearmGuards", secondaryTroopUsageMask: TroopUsageFlags.Mounted);
+            Edit(perks, "_ridingCavalryTactics", primaryTroopUsageMask: TroopUsageFlags.Mounted, secondaryTroopUsageMask: TroopUsageFlags.Mounted);
+            Edit(perks, "_leadershipLeadByExample", secondaryTroopUsageMask: TroopUsageFlags.Mounted);
+
+            Edit(perks, "_throwingResourceful", secondaryTroopUsageMask: TroopUsageFlags.ThrownUser);
+
+            Edit(perks, "_oneHandedLeadByExample", primaryTroopUsageMask: TroopUsageFlags.Any, secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_oneHandedStandUnited", primaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_twoHandedBerserker", secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_twoHandedProjectileDeflection", secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_polearmDrills", secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_throwingLastHit", secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_throwingHeadHunter", secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_leadershipCombatTips", primaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_leadershipRaiseTheMeek", primaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_leadershipGreatLeader", primaryTroopUsageMask: TroopUsageFlags.Any, secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_stewardSevenVeterans", primaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_stewardDrillSergant", primaryTroopUsageMask: TroopUsageFlags.Any, secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_stewardStiffUpperLip", secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_bowHunterClan", secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_scoutingForcedMarch", secondaryTroopUsageMask: TroopUsageFlags.Any);
+            Edit(perks, "_scoutingUnburdened", secondaryTroopUsageMask: TroopUsageFlags.Any);
         }
 
         /// <summary>
