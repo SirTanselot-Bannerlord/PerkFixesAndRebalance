@@ -425,4 +425,59 @@ namespace PerkFixesAndRebalance
             }
         }
     }
+
+    /// <summary>
+    /// AddPerkBonusForCharacter pays a bonus only when that side's role is still Personal. These four were relabeled
+    /// Party Leader because the caller already passes the leader. Apply that hero's bonus and skip the role gate.
+    /// </summary>
+    [HarmonyPatch(typeof(PerkHelper), nameof(PerkHelper.AddPerkBonusForCharacter))]
+    internal static class RelabeledLeaderBonusPatch
+    {
+        private static bool Prefix(PerkObject perk, CharacterObject character, bool isPrimaryBonus, ref ExplainedNumber bonuses, BattleEnvironment battleEnvironment, ref bool __result)
+        {
+            if (!IsRelabeledLeaderSide(perk, isPrimaryBonus))
+            {
+                return true;
+            }
+
+            __result = false;
+            if (character != null && character.GetPerkValue(perk)
+                && PerkHelper.TryGetPerkEffectBonus(perk, isPrimaryBonus, out float bonus, battleEnvironment))
+            {
+                EffectIncrementType type = isPrimaryBonus ? perk.PrimaryIncrementType : perk.SecondaryIncrementType;
+                if (type == EffectIncrementType.AddFactor)
+                {
+                    bonuses.AddFactor(bonus, perk.Name);
+                }
+                else
+                {
+                    bonuses.Add(bonus, perk.Name);
+                }
+
+                __result = true;
+            }
+
+            return false;
+        }
+
+        private static bool IsRelabeledLeaderSide(PerkObject perk, bool isPrimaryBonus)
+        {
+            if (perk == null)
+            {
+                return false;
+            }
+
+            if (perk == DefaultPerks.Tactics.Besieged)
+            {
+                return !isPrimaryBonus;
+            }
+
+            if (perk == DefaultPerks.Charm.Warlord || perk == DefaultPerks.Leadership.FamousCommander)
+            {
+                return isPrimaryBonus;
+            }
+
+            return perk == DefaultPerks.Roguery.DeepPockets && !isPrimaryBonus;
+        }
+    }
 }

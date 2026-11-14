@@ -199,8 +199,9 @@ namespace PerkFixesAndRebalance
         }
 
         /// <summary>
-        /// Role headers that do not match how the game reads the perk. Label-only; application sites use LeaderHero /
-        /// clan.Leader / captain GetPerkValue directly.
+        /// Role headers that do not match how the game reads the perk. Sites that call GetPerkValue on the leader
+        /// ignore the role. Besieged, Warlord, Famous Commander and Deep Pockets are paid by AddPerkBonusForCharacter,
+        /// which only runs while the role is Personal. <see cref="RelabeledLeaderBonusPatch"/> keeps those payouts.
         /// </summary>
         private static void ApplyVanillaRoleLabelFixes(DefaultPerks perks)
         {
@@ -211,7 +212,7 @@ namespace PerkFixesAndRebalance
             // Disorganized-morale check uses LeaderHero, not any party member.
             Edit(perks, "_tacticsImproviser", primaryRole: PartyRole.PartyLeader);
 
-            // Battle and siege rewards: Personal label, but the code reads the party leader.
+            // Battle and siege rewards: Personal label, but the caller already passes the party leader.
             Edit(perks, "_charmWarlord", primaryRole: PartyRole.PartyLeader);
             // Renown uses the winning party's leader. Recruitment XP checks the hero who recruits, so that side stays Personal.
             Edit(perks, "_leadershipFamousCommander", primaryRole: PartyRole.PartyLeader);
