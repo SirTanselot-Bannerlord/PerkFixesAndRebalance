@@ -275,6 +275,8 @@ namespace PerkFixesAndRebalance
             }
 
             ApplyNavalCaptainTroopUsageMasks(perks);
+            // Wage cut scales with mounted troops' wages, horse archers included. Cargo weight stays untagged.
+            Edit(perks, "_navalHorde", primaryTroopUsageMask: TroopUsageFlags.Mounted);
 
             if (s.PortAuthorityFirstMate) Edit(perks, "_portAuthority", primaryRole: PartyRole.FirstMate);
             if (s.BlessingsOfTheSeaFirstMate) Edit(perks, "_blessingsOfTheSea", primaryRole: PartyRole.FirstMate);
@@ -678,6 +680,14 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_polearmFootwork", primaryTroopUsageMask: TroopUsageFlags.PolearmUser);
             Edit(perks, "_athleticsWalkItOff", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_athleticsAGoodDaysRest", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // Party speed scales with men who have no horse. Personal vigor stays untagged.
+            Edit(perks, "_athleticsStrong", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // Forest penalty drops when 75% of the party has no horse. The sentence says infantry. Archers count.
+            Edit(perks, "_scoutingForestKin", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // Sight when half the party is the cavalry formation. Horse archers are not counted. Party size stays untagged.
+            Edit(perks, "_scoutingMountedScouts",
+                primaryTroopUsageMask: TroopUsageFlags.Mounted | TroopUsageFlags.Melee | TroopUsageFlags.OneHandedUser
+                    | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser);
             // Sentence says infantry. The hit points apply to every troop without a mount.
             Edit(perks, "_polearmHardKnock", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
 
