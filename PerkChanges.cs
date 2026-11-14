@@ -627,6 +627,8 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_polearmPhalanx", primaryTroopUsageMask: TroopUsageFlags.Melee);
             // The block only happens when a projectile hits the shield on the back. Governor ballistas stay untagged.
             Edit(perks, "_crossbowPavise", primaryTroopUsageMask: TroopUsageFlags.ShieldUser);
+            // Accuracy loss while moving is applied only when the equipped weapon is a crossbow.
+            Edit(perks, "_crossbowDonkeysSwiftness", primaryTroopUsageMask: TroopUsageFlags.CrossbowUser);
 
             // Troop effects whose code checks a class. IsInfantry is the infantry set. IsRanged is the Ranged bit,
             // so horse archers are included. !IsRanged is Melee. !IsMounted is On foot.
