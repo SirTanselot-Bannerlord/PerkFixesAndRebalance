@@ -5,45 +5,37 @@
   </tags>
   <strings>
     <string id="PFx_Basher" text="{VALUE}% melee damage taken by troops in your formation while it is in shield wall." />
-    <string id="PFx_Cavalry1H" text="{VALUE}% melee damage by mounted troops in your formation." />
-    <string id="PFx_SteelCore" text="{VALUE}% damage to shields of troops on foot in your formation." />
-    <string id="PFx_DeadlyPurpose" text="{VALUE}% melee damage by troops on foot in your formation." />
-    <string id="PFx_WoodChopper" text="{VALUE}% damage against shields with two handed weapons by troops in your formation." />
-    <string id="PFx_HeadBasher" text="{VALUE}% damage with any attack by troops on foot in your formation." />
-    <string id="PFx_OnTheEdge" text="{VALUE}% melee swing speed to troops on foot in your formation." />
-    <string id="PFx_ShieldBreaker2H" text="{VALUE}% damage against shields with two handed weapons by troops in your formation." />
-    <string id="PFx_BeastSlayer" text="{VALUE}% damage to mounts with two handed weapons by troops in your formation." />
-    <string id="PFx_BladeMaster" text="{VALUE}% melee attack speed to troops on foot in your formation." />
-    <string id="PFx_CavalryPolearm" text="{VALUE}% damage with any attack, including horse charges, by mounted troops in your formation." />
-    <string id="PFx_Pikeman" text="{VALUE}% damage with any attack by troops on foot in your formation." />
-    <string id="PFx_BracedPolearm" text="{VALUE}% damage with any attack against mounted troops and their mounts by troops on foot in your formation." />
-    <string id="PFx_SwiftSwing" text="{VALUE}% melee swing speed to troops on foot in your formation." />
-    <string id="PFx_SteedKiller" text="{VALUE}% damage to mounts with polearms by troops on foot in your formation." />
-    <string id="PFx_UnstoppableForce" text="{VALUE}% damage bonus from speed with polearms to mounted troops in your formation." />
-    <string id="PFx_SharpenTheTip" text="{VALUE}% thrust damage with melee weapons by troops on foot in your formation." />
-    <string id="PFx_BowControl" text="{VALUE}% damage with bows by troops in your formation. Doesn't apply to shields." />
-    <string id="PFx_QuickAdjustments" text="{VALUE}% accuracy penalty with bows to troops in your formation." />
-    <string id="PFx_RapidFire" text="{VALUE}% bow reload speed to troops in your formation." />
-    <string id="PFx_StrongBows" text="{VALUE}% damage with bows by tier 3+ troops in your formation. Doesn't apply to shields." />
-    <string id="PFx_SkirmishPhaseMaster" text="{VALUE}% damage taken from projectiles by archers and horse archers in your formation." />
-    <string id="PFx_Unhorser" text="{VALUE}% crossbow damage against mounts by troops in your formation." />
-    <string id="PFx_Sheriff" text="{VALUE}% crossbow damage against troops on foot by troops in your formation." />
-    <string id="PFx_CounterFire" text="{VALUE}% damage taken from projectiles by troops in your formation wielding a crossbow." />
-    <string id="PFx_HammerBolts" text="{VALUE}% damage with crossbows by troops in your formation. Doesn't apply to shields." />
-    <string id="PFx_KnockOff" text="{VALUE}% throwing damage against mounted troops and their mounts by troops in your formation." />
-    <string id="PFx_NimbleSteed" text="{VALUE} Riding skill to cavalry and horse archers in your formation." />
-    <string id="PFx_HorseArcher" text="{VALUE}% ranged damage by mounted troops in your formation." />
-    <string id="PFx_ThunderousCharge" text="{VALUE}% battle morale penalty to enemies from weapon kills by mounted troops in your formation. Horse charge kills don't count." />
-    <string id="PFx_Fury" text="{VALUE}% melee weapon handling to troops on foot in your formation." />
-    <string id="PFx_SurgingBlow" text="{VALUE}% damage bonus from speed to troops on foot in your formation." />
-    <string id="PFx_IgnorePain" text="{VALUE} armor to all equipped armor pieces of troops on foot in your formation." />
-    <string id="PFx_Gensdarmes" text="{VALUE}% damage with any attack, including horse charges, against troops on foot by mounted troops in your formation." />
-    <string id="PFx_Carver" text="{VALUE}% one handed damage by troops in your formation." />
-    <string id="PFx_DreadfulBesieger" text="{VALUE}% damage with crossbows by troops in your formation. Doesn't apply to shields." />
+    <string id="PFx_Cavalry1H" text="{VALUE}% melee damage by troops in your formation." />
+    <string id="PFx_SteelCore" text="{VALUE}% damage to shields of troops in your formation." />
+    <string id="PFx_DeadlyPurpose" text="{VALUE}% melee damage by troops in your formation." />
+    <string id="PFx_HeadBasher" text="{VALUE}% damage with any attack by troops in your formation." />
+    <string id="PFx_OnTheEdge" text="{VALUE}% swing speed to troops in your formation." />
+    <string id="PFx_BladeMaster" text="{VALUE}% attack speed to troops in your formation." />
+    <string id="PFx_CavalryPolearm" text="{VALUE}% damage with any attack, including horse charges, by troops in your formation." />
+    <string id="PFx_Pikeman" text="{VALUE}% damage with any attack by troops in your formation." />
+    <string id="PFx_BracedPolearm" text="{VALUE}% damage with any attack against mounted troops and their mounts by troops in your formation." />
+    <string id="PFx_SwiftSwing" text="{VALUE}% swing speed to troops in your formation." />
+    <string id="PFx_SteedKiller" text="{VALUE}% damage to mounts by troops in your formation." />
+    <string id="PFx_UnstoppableForce" text="{VALUE}% damage bonus from speed to troops in your formation." />
+    <string id="PFx_SharpenTheTip" text="{VALUE}% thrust damage by troops in your formation." />
+    <string id="PFx_BowControl" text="{VALUE}% damage by troops in your formation. Doesn't apply to shields." />
+    <string id="PFx_QuickAdjustments" text="{VALUE}% accuracy penalty to troops in your formation." />
+    <string id="PFx_StrongBows" text="{VALUE}% damage by tier 3+ troops in your formation. Doesn't apply to shields." />
+    <string id="PFx_SkirmishPhaseMaster" text="{VALUE}% damage taken from projectiles by troops in your formation." />
+    <string id="PFx_Unhorser" text="{VALUE}% damage against mounts by troops in your formation." />
+    <string id="PFx_Sheriff" text="{VALUE}% damage against troops on foot by troops in your formation." />
+    <string id="PFx_HammerBolts" text="{VALUE}% damage by troops in your formation. Doesn't apply to shields." />
+    <string id="PFx_KnockOff" text="{VALUE}% damage against mounted troops and their mounts by troops in your formation." />
+    <string id="PFx_HorseArcher" text="{VALUE}% ranged damage by troops in your formation." />
+    <string id="PFx_ThunderousCharge" text="{VALUE}% battle morale penalty to enemies from weapon kills by troops in your formation. Horse charge kills don't count." />
+    <string id="PFx_Fury" text="{VALUE}% weapon handling to troops in your formation." />
+    <string id="PFx_IgnorePain" text="{VALUE} armor to all equipped armor pieces of troops in your formation." />
+    <string id="PFx_Gensdarmes" text="{VALUE}% damage with any attack, including horse charges, against troops on foot by troops in your formation." />
+    <string id="PFx_Carver" text="{VALUE}% damage by troops in your formation." />
+    <string id="PFx_DreadfulBesieger" text="{VALUE}% damage by troops in your formation. Doesn't apply to shields." />
     <string id="PFx_SkysFury" text="{VALUE}% to bow and crossbow damage dealt by crew. Doesn't apply to shields." />
     <string id="PFx_SpecialArrows" text="{VALUE} armor to tier 1-3 troops in your formation." />
-    <string id="PFx_Vandal" text="{VALUE}% armor penetration with two handed weapons." />
-    <string id="PFx_Chink" text="{VALUE}% armor penetration with one handed weapons." />
+    <string id="PFx_Chink" text="{VALUE}% armor penetration." />
     <string id="PFx_HorseMaster" text="{VALUE} Bow skill to cavalry and horse archers in your formation, mounted or on foot." />
     <string id="PFx_FletcherA" text="{VALUE} bolts per crossbow quiver." />
     <string id="PFx_FletcherB" text="{VALUE} bolts per crossbow quiver to troops in your party." />
@@ -52,18 +44,14 @@
     <string id="PFx_FlexibleFighterCav" text="{VALUE} Bow, Crossbow and Throwing skill to infantry and cavalry, and {VALUE} One Handed, Two Handed and Polearm skill to archers and horse archers in your formation." />
     <string id="PFx_FlexibleFighter" text="{VALUE} Bow, Crossbow and Throwing skill to infantry, and {VALUE} One Handed, Two Handed and Polearm skill to archers and horse archers in your formation." />
     <string id="PFx_WrappedHandlesAll" text="{VALUE} One Handed skill to troops in your formation." />
-    <string id="PFx_WrappedHandles" text="{VALUE} One Handed skill to infantry and archers in your formation." />
     <string id="PFx_StrongGripAll" text="{VALUE} Two Handed skill to troops in your formation." />
-    <string id="PFx_StrongGrip" text="{VALUE} Two Handed skill to infantry and archers in your formation." />
     <string id="PFx_CleanThrustAll" text="{VALUE} Polearm skill to troops in your formation." />
-    <string id="PFx_CleanThrust" text="{VALUE} Polearm skill to infantry and archers in your formation." />
-    <string id="PFx_Counterweight" text="{VALUE} Polearm skill to infantry and archers in your formation." />
     <string id="PFx4_MasteryPL" text="{VALUE}% damage for every Tactics point above 200 when auto-resolving." />
     <string id="PFx4_MasteryPLBat" text="{VALUE}% damage for every Tactics point above 200 when auto-resolving.&#10;+0.05% more damage dealt and less damage taken per point above 200 in battles you fight." />
     <string id="PFx_Minister" text="+{HP_PER_POINT} hit points to troops for every point of Medicine above 250." />
     <string id="PFx_ScarfaceGov" text="{VALUE}% chance per day for +1 relation with a random gang leader in the governed settlement." />
-    <string id="PFx_PickedShotsA" text="{VALUE}% wages of tier 4+ crossbow troops." />
-    <string id="PFx_PickedShotsB" text="{VALUE} hit points to crossbow troops in your party." />
+    <string id="PFx_PickedShotsA" text="{VALUE}% wages of tier 4+ troops." />
+    <string id="PFx_PickedShotsB" text="{VALUE} hit points to troops in your party." />
     <string id="PFx_NavalBombardment" text="Shipboard ballistas fire during sieges. Not implemented in War Sails: has no effect." />
     <string id="PFx_CommodoreAlone" text="Your flagship figurehead bonus applies to all of your ships' crews. In an army you lead, each party gets the same from its own flagship." />
     <string id="PFx_Commodore" text="In an army you lead, each party's flagship figurehead bonus applies to that party's troops on all of its ships." />
@@ -89,8 +77,8 @@
     <string id="PFx4_BesiegedSim" text="{VALUE}% damage when auto-resolving as the attacker in a siege. Needs the perk on any hero in this party." />
     <string id="PFx4_OnTheMarchSim" text="{VALUE}% fortification bonus to the enemy when auto-resolving a siege." />
     <string id="PFx4_MasterySim" text="{VALUE}% damage for every Tactics point above 200 when auto-resolving. Only the army leader's own party." />
-    <string id="PFx4_TightBat" text="{VALUE}% damage by your infantry against cavalry when auto-resolving.&#10;+5% damage by your infantry against cavalry in battles you fight." />
-    <string id="PFx4_LooseBat" text="{VALUE}% damage taken by your infantry from ranged troops when auto-resolving.&#10;-5% damage taken by your infantry from ranged troops in battles you fight." />
+    <string id="PFx4_TightBat" text="{VALUE}% damage against cavalry when auto-resolving.&#10;+5% damage against cavalry in battles you fight." />
+    <string id="PFx4_LooseBat" text="{VALUE}% damage taken from ranged troops when auto-resolving.&#10;-5% damage taken from ranged troops in battles you fight." />
     <string id="PFx4_ExtSkirmBat" text="{VALUE}% damage in snowy and forest terrain when auto-resolving.&#10;+5% damage in snowy and forest terrain in battles you fight." />
     <string id="PFx4_DecBattleBat" text="{VALUE}% damage in plains, steppes and deserts when auto-resolving.&#10;+2.5% damage in plains, steppes and deserts in battles you fight." />
     <string id="PFx4_LawKeeperBat" text="{VALUE}% damage against bandits when auto-resolving.&#10;+5% damage against bandits in battles you fight." />
@@ -112,25 +100,22 @@
     <string id="PFx5_TacticsAdv" text="Battle advantage when auto-resolving land battles: +{a0}%" />
     <string id="PFx5_LeadMorale" text="Party morale: +{a0}" />
     <string id="PFx5_LeadGarrison" text="Garrison size: +{a0}" />
-    <string id="PFx_MorningExercise" text="{VALUE}% combat movement speed to troops on foot in your formation." />
-    <string id="PFx_MorningExerciseNoShield" text="{VALUE}% combat movement speed to troops on foot in your formation not holding a shield." />
-    <string id="PFx_ShieldBearer" text="{VALUE}% movement speed to troops on foot in your formation." />
-    <string id="PFx_ShieldBearerNoShield" text="{VALUE}% movement speed to troops on foot in your formation not holding a shield." />
-    <string id="PFx_FleetOfFoot" text="{VALUE}% movement speed to troops on foot in your formation." />
-    <string id="PFx_FleetOfFootNoShield" text="{VALUE}% movement speed to troops on foot in your formation not holding a shield." />
-    <string id="PFx_Footwork" text="{VALUE}% movement speed to troops on foot in your formation." />
-    <string id="PFx_FootworkNoShield" text="{VALUE}% movement speed to troops on foot in your formation not holding a shield." />
-    <string id="PFx_RecklessCharge" text="{VALUE}% damage with any attack and movement speed to troops on foot in your formation." />
-    <string id="PFx_RecklessChargeShield" text="{VALUE}% damage with any attack and movement speed to troops on foot in your formation. No movement speed while holding a shield." />
-    <string id="PFx_Sprint" text="{VALUE}% combat movement speed to infantry in your formation not holding a shield." />
-    <string id="PFx_FormFittingOnce" text="{VALUE}% combat movement speed to tier 3+ troops on foot in your formation." />
-    <string id="PFx_FormFittingShield" text="{VALUE}% combat movement speed to tier 3+ troops on foot in your formation, doubled for infantry." />
-    <string id="PFx_FormFitting" text="{VALUE}% combat movement speed to tier 3+ infantry in your formation, and again to tier 3+ troops on foot not holding a shield." />
-    <string id="PFx_NockingPoint" text="{VALUE}% movement speed to troops on foot in your formation wielding a bow." />
-    <string id="PFx_LooseAndMove" text="{VALUE}% movement speed to troops in your formation wielding a ranged weapon." />
-    <string id="PFx_DecisiveBattle" text="{VALUE}% movement speed to troops on foot in your formation in plains, steppes and deserts." />
-    <string id="PFx_ExtendedSkirmish" text="{VALUE}% movement speed to troops on foot in your formation in snowy and forest terrains." />
-    <string id="PFx_SmallUnitTactics" text="{VALUE}% movement speed to troops on foot in your formation when it has 15 or fewer soldiers." />
+    <string id="PFx_MorningExerciseNoShield" text="{VALUE}% combat movement speed to troops in your formation not holding a shield." />
+    <string id="PFx_ShieldBearer" text="{VALUE}% movement speed to troops in your formation." />
+    <string id="PFx_ShieldBearerNoShield" text="{VALUE}% movement speed to troops in your formation not holding a shield." />
+    <string id="PFx_FleetOfFoot" text="{VALUE}% movement speed to troops in your formation." />
+    <string id="PFx_FleetOfFootNoShield" text="{VALUE}% movement speed to troops in your formation not holding a shield." />
+    <string id="PFx_Footwork" text="{VALUE}% movement speed to troops in your formation." />
+    <string id="PFx_FootworkNoShield" text="{VALUE}% movement speed to troops in your formation not holding a shield." />
+    <string id="PFx_RecklessCharge" text="{VALUE}% damage with any attack and movement speed to troops in your formation." />
+    <string id="PFx_RecklessChargeShield" text="{VALUE}% damage with any attack and movement speed to troops in your formation. No movement speed while holding a shield." />
+    <string id="PFx_Sprint" text="{VALUE}% combat movement speed to troops in your formation not holding a shield." />
+    <string id="PFx_FormFittingOnce" text="{VALUE}% combat movement speed to tier 3+ troops in your formation." />
+    <string id="PFx_FormFittingShield" text="{VALUE}% combat movement speed to tier 3+ troops in your formation, doubled for infantry." />
+    <string id="PFx_FormFitting" text="{VALUE}% combat movement speed to tier 3+ infantry in your formation, and again to tier 3+ troops not holding a shield." />
+    <string id="PFx_NockingPoint" text="{VALUE}% movement speed to troops in your formation." />
+    <string id="PFx_LooseAndMove" text="{VALUE}% movement speed to troops in your formation." />
+    <string id="PFx_SmallUnitTactics" text="{VALUE}% movement speed to troops in your formation when it has 15 or fewer soldiers." />
     <string id="PFx_McmGroup_Battle" text="Battle" />
     <string id="PFx_McmGroup_ArmorPenetration" text="Armor penetration" />
     <string id="PFx_McmGroup_Shattering" text="Shattering Blow/Volley (Mariner, 150)" />

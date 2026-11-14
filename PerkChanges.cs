@@ -57,7 +57,6 @@ namespace PerkFixesAndRebalance
             if (s.VandalTwoHandedOnly || s.VandalArmorPenetration != VanillaVandalPercent)
             {
                 PerkObject vandal = Edit(perks, "_twoHandedVandal", primaryBonus: s.VandalArmorPenetration / 100f,
-                    primaryDescription: s.VandalTwoHandedOnly ? "{=PFx_Vandal}{VALUE}% armor penetration with two handed weapons." : null,
                     primaryTroopUsageMask: s.VandalTwoHandedOnly ? TroopUsageFlags.TwoHandedUser : (TroopUsageFlags?)null);
                 RestrictedVandal = s.VandalTwoHandedOnly ? vandal : null;
             }
@@ -67,7 +66,7 @@ namespace PerkFixesAndRebalance
             if (clarify)
             {
                 Edit(perks, "_oneHandedChinkInTheArmor",
-                    primaryDescription: "{=PFx_Chink}{VALUE}% armor penetration with one handed weapons.");
+                    primaryDescription: "{=PFx_Chink}{VALUE}% armor penetration.");
                 Edit(perks, "_bowHorseMaster",
                     secondaryDescription: "{=PFx_HorseMaster}{VALUE} Bow skill to cavalry and horse archers in your formation, mounted or on foot.");
                 Edit(perks, "_crossbowFletcher",
@@ -95,21 +94,13 @@ namespace PerkFixesAndRebalance
             {
                 EditCaptain(perks, "_throwingFlexibleFighter", "{=PFx_FlexibleFighter}{VALUE} Bow, Crossbow and Throwing skill to infantry, and {VALUE} One Handed, Two Handed and Polearm skill to archers and horse archers in your formation.");
             }
-            const string noHorse = " skill to infantry and archers in your formation.";
-            if (WrappedHandlesAllTroops)
+            // On foot is the tag when the all-troops option is off. The sentence stays the same either way.
+            if (WrappedHandlesAllTroops || clarify)
                 EditCaptain(perks, "_oneHandedWrappedHandles", "{=PFx_WrappedHandlesAll}{VALUE} One Handed skill to troops in your formation.");
-            else if (clarify)
-                EditCaptain(perks, "_oneHandedWrappedHandles", "{=PFx_WrappedHandles}{VALUE} One Handed" + noHorse);
-            if (StrongGripAllTroops)
+            if (StrongGripAllTroops || clarify)
                 EditCaptain(perks, "_twoHandedStrongGrip", "{=PFx_StrongGripAll}{VALUE} Two Handed skill to troops in your formation.");
-            else if (clarify)
-                EditCaptain(perks, "_twoHandedStrongGrip", "{=PFx_StrongGrip}{VALUE} Two Handed" + noHorse);
-            if (CleanThrustAllTroops)
+            if (CleanThrustAllTroops || clarify)
                 EditCaptain(perks, "_polearmCleanThrust", "{=PFx_CleanThrustAll}{VALUE} Polearm skill to troops in your formation.");
-            else if (clarify)
-                EditCaptain(perks, "_polearmCleanThrust", "{=PFx_CleanThrust}{VALUE} Polearm" + noHorse);
-            if (!CounterweightAllTroops && clarify)
-                EditCaptain(perks, "_polearmCounterweight", "{=PFx_Counterweight}{VALUE} Polearm" + noHorse);
 
             ApplyCaptainTroopUsageMasks(perks, s);
             ApplyEffectTroopUsageMasks(perks);
@@ -194,8 +185,8 @@ namespace PerkFixesAndRebalance
             if (s.PickedShotsCrossbowOnly)
             {
                 RestrictedPickedShots = Edit(perks, "_crossbowPickedShots",
-                    primaryDescription: "{=PFx_PickedShotsA}{VALUE}% wages of tier 4+ crossbow troops.",
-                    secondaryDescription: "{=PFx_PickedShotsB}{VALUE} hit points to crossbow troops in your party.",
+                    primaryDescription: "{=PFx_PickedShotsA}{VALUE}% wages of tier 4+ troops.",
+                    secondaryDescription: "{=PFx_PickedShotsB}{VALUE} hit points to troops in your party.",
                     primaryTroopUsageMask: TroopUsageFlags.CrossbowUser,
                     secondaryTroopUsageMask: TroopUsageFlags.CrossbowUser);
             }
@@ -356,10 +347,10 @@ namespace PerkFixesAndRebalance
                 | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser;
 
             Edit(perks, "_tacticsTightFormations",
-                primaryDescription: "{=PFx4_TightBat}{VALUE}% damage by your infantry against cavalry when auto-resolving.\n+5% damage by your infantry against cavalry in battles you fight.",
+                primaryDescription: "{=PFx4_TightBat}{VALUE}% damage against cavalry when auto-resolving.\n+5% damage against cavalry in battles you fight.",
                 primaryTroopUsageMask: infantry);
             Edit(perks, "_tacticsLooseFormations",
-                primaryDescription: "{=PFx4_LooseBat}{VALUE}% damage taken by your infantry from ranged troops when auto-resolving.\n-5% damage taken by your infantry from ranged troops in battles you fight.",
+                primaryDescription: "{=PFx4_LooseBat}{VALUE}% damage taken from ranged troops when auto-resolving.\n-5% damage taken from ranged troops in battles you fight.",
                 primaryTroopUsageMask: infantry);
             Edit(perks, "_tacticsExtendedSkirmish",
                 primaryDescription: "{=PFx4_ExtSkirmBat}{VALUE}% damage in snowy and forest terrain when auto-resolving.\n+5% damage in snowy and forest terrain in battles you fight.");
@@ -497,80 +488,68 @@ namespace PerkFixesAndRebalance
         /// </summary>
         private static void ApplyMovementSpeedDescriptions(DefaultPerks perks, bool shieldFix, bool formFittingOnce)
         {
-            // Whole sentences per variant: a localized string can't be spliced from English fragments.
-            Edit(perks, "_athleticsMorningExercise", secondaryDescription: shieldFix
-                ? "{=PFx_MorningExercise}{VALUE}% combat movement speed to troops on foot in your formation."
-                : "{=PFx_MorningExerciseNoShield}{VALUE}% combat movement speed to troops on foot in your formation not holding a shield.");
-            Edit(perks, "_oneHandedShieldBearer", secondaryDescription: shieldFix
-                ? "{=PFx_ShieldBearer}{VALUE}% movement speed to troops on foot in your formation."
-                : "{=PFx_ShieldBearerNoShield}{VALUE}% movement speed to troops on foot in your formation not holding a shield.");
-            Edit(perks, "_oneHandedFleetOfFoot", secondaryDescription: shieldFix
-                ? "{=PFx_FleetOfFoot}{VALUE}% movement speed to troops on foot in your formation."
-                : "{=PFx_FleetOfFootNoShield}{VALUE}% movement speed to troops on foot in your formation not holding a shield.");
-            Edit(perks, "_polearmFootwork", secondaryDescription: shieldFix
-                ? "{=PFx_Footwork}{VALUE}% movement speed to troops on foot in your formation."
-                : "{=PFx_FootworkNoShield}{VALUE}% movement speed to troops on foot in your formation not holding a shield.");
-            Edit(perks, "_twoHandedRecklessCharge", secondaryDescription: shieldFix
-                ? "{=PFx_RecklessCharge}{VALUE}% damage with any attack and movement speed to troops on foot in your formation."
-                : "{=PFx_RecklessChargeShield}{VALUE}% damage with any attack and movement speed to troops on foot in your formation. No movement speed while holding a shield.");
             if (!shieldFix)
             {
-                Edit(perks, "_athleticsSprint", secondaryDescription: "{=PFx_Sprint}{VALUE}% combat movement speed to infantry in your formation not holding a shield.");
+                Edit(perks, "_athleticsMorningExercise", secondaryDescription: "{=PFx_MorningExerciseNoShield}{VALUE}% combat movement speed to troops in your formation not holding a shield.");
+                Edit(perks, "_athleticsSprint", secondaryDescription: "{=PFx_Sprint}{VALUE}% combat movement speed to troops in your formation not holding a shield.");
             }
 
-            Edit(perks, "_athleticsFormFittingArmor", secondaryDescription: formFittingOnce
-                ? "{=PFx_FormFittingOnce}{VALUE}% combat movement speed to tier 3+ troops on foot in your formation."
-                : shieldFix
-                    ? "{=PFx_FormFittingShield}{VALUE}% combat movement speed to tier 3+ troops on foot in your formation, doubled for infantry."
-                    : "{=PFx_FormFitting}{VALUE}% combat movement speed to tier 3+ infantry in your formation, and again to tier 3+ troops on foot not holding a shield.");
+            Edit(perks, "_oneHandedShieldBearer", secondaryDescription: shieldFix
+                ? "{=PFx_ShieldBearer}{VALUE}% movement speed to troops in your formation."
+                : "{=PFx_ShieldBearerNoShield}{VALUE}% movement speed to troops in your formation not holding a shield.");
+            Edit(perks, "_oneHandedFleetOfFoot", secondaryDescription: shieldFix
+                ? "{=PFx_FleetOfFoot}{VALUE}% movement speed to troops in your formation."
+                : "{=PFx_FleetOfFootNoShield}{VALUE}% movement speed to troops in your formation not holding a shield.");
+            Edit(perks, "_polearmFootwork", secondaryDescription: shieldFix
+                ? "{=PFx_Footwork}{VALUE}% movement speed to troops in your formation."
+                : "{=PFx_FootworkNoShield}{VALUE}% movement speed to troops in your formation not holding a shield.");
+            Edit(perks, "_twoHandedRecklessCharge", secondaryDescription: shieldFix
+                ? "{=PFx_RecklessCharge}{VALUE}% damage with any attack and movement speed to troops in your formation."
+                : "{=PFx_RecklessChargeShield}{VALUE}% damage with any attack and movement speed to troops in your formation. No movement speed while holding a shield.");
 
-            Edit(perks, "_bowNockingPoint", secondaryDescription: "{=PFx_NockingPoint}{VALUE}% movement speed to troops on foot in your formation wielding a bow.");
-            Edit(perks, "_crossbowLooseAndMove", secondaryDescription: "{=PFx_LooseAndMove}{VALUE}% movement speed to troops in your formation wielding a ranged weapon.");
-            Edit(perks, "_tacticsDecisiveBattle", secondaryDescription: "{=PFx_DecisiveBattle}{VALUE}% movement speed to troops on foot in your formation in plains, steppes and deserts.");
-            Edit(perks, "_tacticsExtendedSkirmish", secondaryDescription: "{=PFx_ExtendedSkirmish}{VALUE}% movement speed to troops on foot in your formation in snowy and forest terrains.");
-            Edit(perks, "_tacticsSmallUnitTactics", secondaryDescription: "{=PFx_SmallUnitTactics}{VALUE}% movement speed to troops on foot in your formation when it has 15 or fewer soldiers.");
+            Edit(perks, "_athleticsFormFittingArmor", secondaryDescription: formFittingOnce
+                ? "{=PFx_FormFittingOnce}{VALUE}% combat movement speed to tier 3+ troops in your formation."
+                : shieldFix
+                    ? "{=PFx_FormFittingShield}{VALUE}% combat movement speed to tier 3+ troops in your formation, doubled for infantry."
+                    : "{=PFx_FormFitting}{VALUE}% combat movement speed to tier 3+ infantry in your formation, and again to tier 3+ troops not holding a shield.");
+
+            Edit(perks, "_bowNockingPoint", secondaryDescription: "{=PFx_NockingPoint}{VALUE}% movement speed to troops in your formation.");
+            Edit(perks, "_crossbowLooseAndMove", secondaryDescription: "{=PFx_LooseAndMove}{VALUE}% movement speed to troops in your formation.");
+            Edit(perks, "_tacticsSmallUnitTactics", secondaryDescription: "{=PFx_SmallUnitTactics}{VALUE}% movement speed to troops in your formation when it has 15 or fewer soldiers.");
         }
 
-        // Captain texts that match the code. Wording: "troops" is any unit; infantry, archers, cavalry and horse archers
-        // are troop classes from the loadout; "on foot" and "mounted" are the troop's state at that moment.
+        // Captain texts that still say something the troop tag does not: damage type, target, shield, tier, horse charges.
         private static readonly (string Field, string Text)[] CaptainTexts =
         {
             ("_oneHandedBasher", "{=PFx_Basher}{VALUE}% melee damage taken by troops in your formation while it is in shield wall."),
-            ("_oneHandedCavalry", "{=PFx_Cavalry1H}{VALUE}% melee damage by mounted troops in your formation."),
-            ("_oneHandedSteelCoreShields", "{=PFx_SteelCore}{VALUE}% damage to shields of troops on foot in your formation."),
-            ("_oneHandedDeadlyPurpose", "{=PFx_DeadlyPurpose}{VALUE}% melee damage by troops on foot in your formation."),
-            ("_twoHandedWoodChopper", "{=PFx_WoodChopper}{VALUE}% damage against shields with two handed weapons by troops in your formation."),
-            ("_twoHandedHeadBasher", "{=PFx_HeadBasher}{VALUE}% damage with any attack by troops on foot in your formation."),
-            ("_twoHandedOnTheEdge", "{=PFx_OnTheEdge}{VALUE}% melee swing speed to troops on foot in your formation."),
-            ("_twoHandedShieldBreaker", "{=PFx_ShieldBreaker2H}{VALUE}% damage against shields with two handed weapons by troops in your formation."),
-            ("_twoHandedBeastSlayer", "{=PFx_BeastSlayer}{VALUE}% damage to mounts with two handed weapons by troops in your formation."),
-            ("_twoHandedBladeMaster", "{=PFx_BladeMaster}{VALUE}% melee attack speed to troops on foot in your formation."),
-            ("_polearmCavalry", "{=PFx_CavalryPolearm}{VALUE}% damage with any attack, including horse charges, by mounted troops in your formation."),
-            ("_polearmPikeman", "{=PFx_Pikeman}{VALUE}% damage with any attack by troops on foot in your formation."),
-            ("_polearmBraced", "{=PFx_BracedPolearm}{VALUE}% damage with any attack against mounted troops and their mounts by troops on foot in your formation."),
-            ("_polearmSwiftSwing", "{=PFx_SwiftSwing}{VALUE}% melee swing speed to troops on foot in your formation."),
-            ("_polearmSteedKiller", "{=PFx_SteedKiller}{VALUE}% damage to mounts with polearms by troops on foot in your formation."),
-            ("_polearmUnstoppableForce", "{=PFx_UnstoppableForce}{VALUE}% damage bonus from speed with polearms to mounted troops in your formation."),
-            ("_polearmSharpenTheTip", "{=PFx_SharpenTheTip}{VALUE}% thrust damage with melee weapons by troops on foot in your formation."),
-            ("_bowBowControl", "{=PFx_BowControl}{VALUE}% damage with bows by troops in your formation. Doesn't apply to shields."),
-            ("_bowQuickAdjustments", "{=PFx_QuickAdjustments}{VALUE}% accuracy penalty with bows to troops in your formation."),
-            ("_bowRapidFire", "{=PFx_RapidFire}{VALUE}% bow reload speed to troops in your formation."),
-            ("_bowStrongBows", "{=PFx_StrongBows}{VALUE}% damage with bows by tier 3+ troops in your formation. Doesn't apply to shields."),
-            ("_bowSkirmishPhaseMaster", "{=PFx_SkirmishPhaseMaster}{VALUE}% damage taken from projectiles by archers and horse archers in your formation."),
-            ("_crossbowUnhorser", "{=PFx_Unhorser}{VALUE}% crossbow damage against mounts by troops in your formation."),
-            ("_crossbowSheriff", "{=PFx_Sheriff}{VALUE}% crossbow damage against troops on foot by troops in your formation."),
-            ("_crossbowCounterFire", "{=PFx_CounterFire}{VALUE}% damage taken from projectiles by troops in your formation wielding a crossbow."),
-            ("_crossbowHammerBolts", "{=PFx_HammerBolts}{VALUE}% damage with crossbows by troops in your formation. Doesn't apply to shields."),
-            ("_throwingKnockOff", "{=PFx_KnockOff}{VALUE}% throwing damage against mounted troops and their mounts by troops in your formation."),
-            ("_ridingNimbleSteed", "{=PFx_NimbleSteed}{VALUE} Riding skill to cavalry and horse archers in your formation."),
-            ("_ridingHorseArcher", "{=PFx_HorseArcher}{VALUE}% ranged damage by mounted troops in your formation."),
-            ("_ridingThunderousCharge", "{=PFx_ThunderousCharge}{VALUE}% battle morale penalty to enemies from weapon kills by mounted troops in your formation. Horse charge kills don't count."),
-            ("_athleticsFury", "{=PFx_Fury}{VALUE}% melee weapon handling to troops on foot in your formation."),
-            ("_athleticsSurgingBlow", "{=PFx_SurgingBlow}{VALUE}% damage bonus from speed to troops on foot in your formation."),
-            ("_athleticsIgnorePain", "{=PFx_IgnorePain}{VALUE} armor to all equipped armor pieces of troops on foot in your formation."),
-            ("_tacticsGensdarmes", "{=PFx_Gensdarmes}{VALUE}% damage with any attack, including horse charges, against troops on foot by mounted troops in your formation."),
-            ("_rogueryCarver", "{=PFx_Carver}{VALUE}% one handed damage by troops in your formation."),
-            ("_engineeringDreadfulSieger", "{=PFx_DreadfulBesieger}{VALUE}% damage with crossbows by troops in your formation. Doesn't apply to shields."),
+            ("_oneHandedCavalry", "{=PFx_Cavalry1H}{VALUE}% melee damage by troops in your formation."),
+            ("_oneHandedSteelCoreShields", "{=PFx_SteelCore}{VALUE}% damage to shields of troops in your formation."),
+            ("_oneHandedDeadlyPurpose", "{=PFx_DeadlyPurpose}{VALUE}% melee damage by troops in your formation."),
+            ("_twoHandedHeadBasher", "{=PFx_HeadBasher}{VALUE}% damage with any attack by troops in your formation."),
+            ("_twoHandedOnTheEdge", "{=PFx_OnTheEdge}{VALUE}% swing speed to troops in your formation."),
+            ("_twoHandedBladeMaster", "{=PFx_BladeMaster}{VALUE}% attack speed to troops in your formation."),
+            ("_polearmCavalry", "{=PFx_CavalryPolearm}{VALUE}% damage with any attack, including horse charges, by troops in your formation."),
+            ("_polearmPikeman", "{=PFx_Pikeman}{VALUE}% damage with any attack by troops in your formation."),
+            ("_polearmBraced", "{=PFx_BracedPolearm}{VALUE}% damage with any attack against mounted troops and their mounts by troops in your formation."),
+            ("_polearmSwiftSwing", "{=PFx_SwiftSwing}{VALUE}% swing speed to troops in your formation."),
+            ("_polearmSteedKiller", "{=PFx_SteedKiller}{VALUE}% damage to mounts by troops in your formation."),
+            ("_polearmUnstoppableForce", "{=PFx_UnstoppableForce}{VALUE}% damage bonus from speed to troops in your formation."),
+            ("_polearmSharpenTheTip", "{=PFx_SharpenTheTip}{VALUE}% thrust damage by troops in your formation."),
+            ("_bowBowControl", "{=PFx_BowControl}{VALUE}% damage by troops in your formation. Doesn't apply to shields."),
+            ("_bowQuickAdjustments", "{=PFx_QuickAdjustments}{VALUE}% accuracy penalty to troops in your formation."),
+            ("_bowStrongBows", "{=PFx_StrongBows}{VALUE}% damage by tier 3+ troops in your formation. Doesn't apply to shields."),
+            ("_bowSkirmishPhaseMaster", "{=PFx_SkirmishPhaseMaster}{VALUE}% damage taken from projectiles by troops in your formation."),
+            ("_crossbowUnhorser", "{=PFx_Unhorser}{VALUE}% damage against mounts by troops in your formation."),
+            ("_crossbowSheriff", "{=PFx_Sheriff}{VALUE}% damage against troops on foot by troops in your formation."),
+            ("_crossbowHammerBolts", "{=PFx_HammerBolts}{VALUE}% damage by troops in your formation. Doesn't apply to shields."),
+            ("_throwingKnockOff", "{=PFx_KnockOff}{VALUE}% damage against mounted troops and their mounts by troops in your formation."),
+            ("_ridingHorseArcher", "{=PFx_HorseArcher}{VALUE}% ranged damage by troops in your formation."),
+            ("_ridingThunderousCharge", "{=PFx_ThunderousCharge}{VALUE}% battle morale penalty to enemies from weapon kills by troops in your formation. Horse charge kills don't count."),
+            ("_athleticsFury", "{=PFx_Fury}{VALUE}% weapon handling to troops in your formation."),
+            ("_athleticsIgnorePain", "{=PFx_IgnorePain}{VALUE} armor to all equipped armor pieces of troops in your formation."),
+            ("_tacticsGensdarmes", "{=PFx_Gensdarmes}{VALUE}% damage with any attack, including horse charges, against troops on foot by troops in your formation."),
+            ("_rogueryCarver", "{=PFx_Carver}{VALUE}% damage by troops in your formation."),
+            ("_engineeringDreadfulSieger", "{=PFx_DreadfulBesieger}{VALUE}% damage by troops in your formation. Doesn't apply to shields."),
         };
 
         private static readonly (string Field, string Text)[] NavalCaptainTexts =
