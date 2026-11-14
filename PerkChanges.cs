@@ -136,11 +136,8 @@ namespace PerkFixesAndRebalance
 
             if (TacticalMasteryPartyLeader)
             {
-                const string sea = "\nEither effect is half as effective at sea.";
-                string masterySim = "{=PFx4_MasteryPL}{VALUE}% damage for every Tactics point above 200 when auto-resolving.\nHalf as effective at sea.";
-                string masteryBat = "{=PFx4_MasteryPLBat}{VALUE}% damage for every Tactics point above 200 when auto-resolving.\n"
-                    + "+0.05% more damage dealt and less damage taken per point above 200 in land battles you fight."
-                    + sea;
+                string masterySim = "{=PFx4_MasteryPL}{VALUE}% damage for every Tactics point above 200 when auto-resolving.";
+                string masteryBat = "{=PFx4_MasteryPLBat}{VALUE}% damage for every Tactics point above 200 when auto-resolving.\n+0.05% more damage dealt and less damage taken per point above 200 in battles you fight.";
                 Edit(perks, "_tacticsTacticalMastery",
                     primaryRole: PartyRole.PartyLeader,
                     primaryDescription: TacticsBattleEffects ? masteryBat : (clarify ? masterySim : null));
@@ -239,14 +236,6 @@ namespace PerkFixesAndRebalance
             bool clarify = s.ClarifyPerkDescriptions;
             if (clarify)
             {
-                Edit(perks, "_bruteForce",
-                    primaryDescription: "{=PFx_BruteForce}{VALUE}% kicking and bashing damage in naval battles.");
-                Edit(perks, "_shatteringBlow",
-                    primaryDescription: "{=PFx_ShatterBlowA}{VALUE}% armor penetration for melee weapons in naval battles.",
-                    secondaryDescription: "{=PFx_ShatterBlowB}{VALUE}% armor penetration for melee weapons wielded by crew in naval battles.");
-                Edit(perks, "_shatteringVolley",
-                    primaryDescription: "{=PFx_ShatterVolleyA}{VALUE}% armor penetration for ranged weapons in naval battles.",
-                    secondaryDescription: "{=PFx_ShatterVolleyB}{VALUE}% armor penetration for ranged weapons wielded by crew in naval battles.");
                 Edit(perks, "_streamlinedOperations",
                     primaryDescription: "{=PFx_StreamlinedOps}{VALUE}% ballista reload speed.");
                 Edit(perks, "_navalBombardment",
@@ -266,12 +255,6 @@ namespace PerkFixesAndRebalance
 
             if (clarify)
             {
-                const string shipLimit = "{=PFx_ShipLimit}{VALUE} ship to command limit in naval battles.";
-                Edit(perks, "_portAuthority", primaryDescription: shipLimit);
-                Edit(perks, "_blessingsOfTheSea", primaryDescription: shipLimit);
-                Edit(perks, "_merchantFleet", primaryDescription: shipLimit);
-                Edit(perks, "_stormrider", secondaryDescription: shipLimit);
-                Edit(perks, "_masterAndCommander", secondaryDescription: shipLimit);
                 foreach ((string field, string text) in NavalCaptainTexts)
                 {
                     EditCaptain(perks, field, text);
@@ -307,45 +290,45 @@ namespace PerkFixesAndRebalance
         private static void ApplyTacticsAutoresolveDescriptions(DefaultPerks perks)
         {
             Edit(perks, "_tacticsTightFormations",
-                primaryDescription: "{=PFx4_TightSim}{VALUE}% damage by your infantry against cavalry when auto-resolving land battles.");
+                primaryDescription: "{=PFx4_TightSim}{VALUE}% damage by your infantry against cavalry when auto-resolving.");
             Edit(perks, "_tacticsLooseFormations",
-                primaryDescription: "{=PFx4_LooseSim}{VALUE}% damage taken by your infantry from ranged troops when auto-resolving land battles.");
+                primaryDescription: "{=PFx4_LooseSim}{VALUE}% damage taken by your infantry from ranged troops when auto-resolving.");
             Edit(perks, "_tacticsExtendedSkirmish",
-                primaryDescription: "{=PFx4_ExtSkirmSim}{VALUE}% damage in snowy and forest terrain when auto-resolving land battles.");
+                primaryDescription: "{=PFx4_ExtSkirmSim}{VALUE}% damage in snowy and forest terrain when auto-resolving.");
             Edit(perks, "_tacticsDecisiveBattle",
-                primaryDescription: "{=PFx4_DecBattleSim}{VALUE}% damage in plains, steppes and deserts when auto-resolving land battles.");
+                primaryDescription: "{=PFx4_DecBattleSim}{VALUE}% damage in plains, steppes and deserts when auto-resolving.");
             Edit(perks, "_tacticsLawKeeper",
-                primaryDescription: "{=PFx4_LawKeeperSim}{VALUE}% damage against bandits when auto-resolving land battles.");
+                primaryDescription: "{=PFx4_LawKeeperSim}{VALUE}% damage against bandits when auto-resolving.");
             Edit(perks, "_tacticsCoaching",
-                primaryDescription: "{=PFx4_CoachingSim}{VALUE}% damage when auto-resolving land battles.");
+                primaryDescription: "{=PFx4_CoachingSim}{VALUE}% damage when auto-resolving.");
             Edit(perks, "_tacticsEliteReserves",
-                primaryDescription: "{=PFx4_EliteSim}{VALUE}% damage taken by tier 3+ troops when auto-resolving land battles.");
+                primaryDescription: "{=PFx4_EliteSim}{VALUE}% damage taken by tier 3+ troops when auto-resolving.");
             Edit(perks, "_tacticsEncirclement",
-                primaryDescription: "{=PFx4_EncircleSim}{VALUE}% damage when auto-resolving land battles while you outnumber the enemy.");
+                primaryDescription: "{=PFx4_EncircleSim}{VALUE}% damage when auto-resolving while you outnumber the enemy.");
             Edit(perks, "_tacticsCounteroffensive",
-                primaryDescription: "{=PFx4_CounterOffASim}{VALUE}% damage when auto-resolving as the attacker in a land field battle.",
-                secondaryDescription: "{=PFx4_CounterOffBSim}{VALUE}% damage when auto-resolving land battles while outnumbered.");
+                primaryDescription: "{=PFx4_CounterOffASim}{VALUE}% damage when auto-resolving as the attacker in a field battle.",
+                secondaryDescription: "{=PFx4_CounterOffBSim}{VALUE}% damage when auto-resolving while outnumbered.");
             Edit(perks, "_scoutingVanguard",
-                primaryDescription: "{=PFx4_VanguardASim}{VALUE}% damage when auto-resolving land battles as the attacker.",
-                secondaryDescription: "{=PFx4_VanguardBSim}{VALUE}% damage when auto-resolving a land sally out.");
+                primaryDescription: "{=PFx4_VanguardASim}{VALUE}% damage when auto-resolving as the attacker.",
+                secondaryDescription: "{=PFx4_VanguardBSim}{VALUE}% damage when auto-resolving a sally out.");
             Edit(perks, "_scoutingRearguard",
-                secondaryDescription: "{=PFx4_RearguardSim}{VALUE}% damage when auto-resolving land battles while defending your siege camp.");
+                secondaryDescription: "{=PFx4_RearguardSim}{VALUE}% damage when auto-resolving while defending your siege camp.");
             Edit(perks, "_leadershipTrustedCommander",
-                secondaryDescription: "{=PFx4_TrustedSim}{VALUE}% experience for troops when auto-resolving land battles.");
+                secondaryDescription: "{=PFx4_TrustedSim}{VALUE}% experience for troops when auto-resolving.");
 
             Edit(perks, "_tacticsPreBattleManeuvers",
-                secondaryDescription: "{=PFx4_PreBattleSim}{VALUE}% battle advantage for every 100 Tactics your side's commander has over the enemy commander when auto-resolving land battles.");
+                secondaryDescription: "{=PFx4_PreBattleSim}{VALUE}% battle advantage for every 100 Tactics your side's commander has over the enemy commander when auto-resolving.");
             Edit(perks, "_scoutingPatrols",
-                secondaryDescription: "{=PFx4_PatrolsSim}{VALUE}% battle advantage against bandits when auto-resolving land battles. Uses your side's commander.");
+                secondaryDescription: "{=PFx4_PatrolsSim}{VALUE}% battle advantage against bandits when auto-resolving. Uses your side's commander.");
 
             Edit(perks, "_tacticsBesieged",
                 primaryDescription: "{=PFx4_BesiegedSim}{VALUE}% damage when auto-resolving as the attacker in a siege. Needs the perk on any hero in this party.");
             Edit(perks, "_tacticsOnTheMarch",
-                primaryDescription: "{=PFx4_OnTheMarchSim}{VALUE}% fortification bonus to the enemy when auto-resolving a land siege.");
+                primaryDescription: "{=PFx4_OnTheMarchSim}{VALUE}% fortification bonus to the enemy when auto-resolving a siege.");
             if (!TacticalMasteryPartyLeader)
             {
                 Edit(perks, "_tacticsTacticalMastery",
-                    primaryDescription: "{=PFx4_MasterySim}{VALUE}% damage for every Tactics point above 200 when auto-resolving. Only the army leader's own party.\nHalf as effective at sea.");
+                    primaryDescription: "{=PFx4_MasterySim}{VALUE}% damage for every Tactics point above 200 when auto-resolving. Only the army leader's own party.");
             }
         }
 
@@ -355,47 +338,45 @@ namespace PerkFixesAndRebalance
         private static void ApplyTacticsBattleDescriptions(DefaultPerks perks)
         {
             Edit(perks, "_tacticsTightFormations",
-                primaryDescription: "{=PFx4_TightBat}{VALUE}% damage by your infantry against cavalry when auto-resolving land battles.\n+5% damage by your infantry against cavalry in land battles you fight.");
+                primaryDescription: "{=PFx4_TightBat}{VALUE}% damage by your infantry against cavalry when auto-resolving.\n+5% damage by your infantry against cavalry in battles you fight.");
             Edit(perks, "_tacticsLooseFormations",
-                primaryDescription: "{=PFx4_LooseBat}{VALUE}% damage taken by your infantry from ranged troops when auto-resolving land battles.\n-5% damage taken by your infantry from ranged troops in land battles you fight.");
+                primaryDescription: "{=PFx4_LooseBat}{VALUE}% damage taken by your infantry from ranged troops when auto-resolving.\n-5% damage taken by your infantry from ranged troops in battles you fight.");
             Edit(perks, "_tacticsExtendedSkirmish",
-                primaryDescription: "{=PFx4_ExtSkirmBat}{VALUE}% damage in snowy and forest terrain when auto-resolving land battles.\n+5% damage in snowy and forest terrain in land battles you fight.");
+                primaryDescription: "{=PFx4_ExtSkirmBat}{VALUE}% damage in snowy and forest terrain when auto-resolving.\n+5% damage in snowy and forest terrain in battles you fight.");
             Edit(perks, "_tacticsDecisiveBattle",
-                primaryDescription: "{=PFx4_DecBattleBat}{VALUE}% damage in plains, steppes and deserts when auto-resolving land battles.\n+2.5% damage in plains, steppes and deserts in land battles you fight.");
+                primaryDescription: "{=PFx4_DecBattleBat}{VALUE}% damage in plains, steppes and deserts when auto-resolving.\n+2.5% damage in plains, steppes and deserts in battles you fight.");
             Edit(perks, "_tacticsLawKeeper",
-                primaryDescription: "{=PFx4_LawKeeperBat}{VALUE}% damage against bandits when auto-resolving land battles.\n+5% damage against bandits in land battles you fight.");
+                primaryDescription: "{=PFx4_LawKeeperBat}{VALUE}% damage against bandits when auto-resolving.\n+5% damage against bandits in battles you fight.");
             Edit(perks, "_tacticsCoaching",
-                primaryDescription: "{=PFx4_CoachingBat}{VALUE}% damage when auto-resolving land battles.\n+1% damage in land battles you fight.");
+                primaryDescription: "{=PFx4_CoachingBat}{VALUE}% damage when auto-resolving.\n+1% damage in battles you fight.");
             Edit(perks, "_tacticsEliteReserves",
-                primaryDescription: "{=PFx4_EliteBat}{VALUE}% damage taken by tier 3+ troops when auto-resolving land battles.\n-4% damage taken by tier 3+ troops in land battles you fight.");
+                primaryDescription: "{=PFx4_EliteBat}{VALUE}% damage taken by tier 3+ troops when auto-resolving.\n-4% damage taken by tier 3+ troops in battles you fight.");
             Edit(perks, "_tacticsEncirclement",
-                primaryDescription: "{=PFx4_EncircleBat}{VALUE}% damage when auto-resolving land battles while you outnumber the enemy.\n+2.5% damage while you outnumber the enemy in land battles you fight.");
+                primaryDescription: "{=PFx4_EncircleBat}{VALUE}% damage when auto-resolving while you outnumber the enemy.\n+2.5% damage while you outnumber the enemy in battles you fight.");
             Edit(perks, "_tacticsCounteroffensive",
-                primaryDescription: "{=PFx4_CounterOffABat}{VALUE}% damage when auto-resolving as the attacker in a land field battle.\n+2% damage as the attacker in land field battles you fight.",
-                secondaryDescription: "{=PFx4_CounterOffBBat}{VALUE}% damage when auto-resolving land battles while outnumbered.\n+2% damage while outnumbered in land battles you fight.");
+                primaryDescription: "{=PFx4_CounterOffABat}{VALUE}% damage when auto-resolving as the attacker in a field battle.\n+2% damage as the attacker in field battles you fight.",
+                secondaryDescription: "{=PFx4_CounterOffBBat}{VALUE}% damage when auto-resolving while outnumbered.\n+2% damage while outnumbered in battles you fight.");
             Edit(perks, "_scoutingVanguard",
-                primaryDescription: "{=PFx4_VanguardABat}{VALUE}% damage when auto-resolving land battles as the attacker.\n+2.5% damage as the attacker in land battles you fight.",
-                secondaryDescription: "{=PFx4_VanguardBBat}{VALUE}% damage when auto-resolving a land sally out.\n+5% damage in land sally outs you fight.");
+                primaryDescription: "{=PFx4_VanguardABat}{VALUE}% damage when auto-resolving as the attacker.\n+2.5% damage as the attacker in battles you fight.",
+                secondaryDescription: "{=PFx4_VanguardBBat}{VALUE}% damage when auto-resolving a sally out.\n+5% damage in sally outs you fight.");
             Edit(perks, "_scoutingRearguard",
-                secondaryDescription: "{=PFx4_RearguardBat}{VALUE}% damage when auto-resolving land battles while defending your siege camp.\n+5% damage while defending your siege camp in land battles you fight.");
+                secondaryDescription: "{=PFx4_RearguardBat}{VALUE}% damage when auto-resolving while defending your siege camp.\n+5% damage while defending your siege camp in battles you fight.");
             Edit(perks, "_leadershipTrustedCommander",
-                secondaryDescription: "{=PFx4_TrustedBat}{VALUE}% experience for troops when auto-resolving land battles.\n+4% experience for troops in land battles you fight.");
+                secondaryDescription: "{=PFx4_TrustedBat}{VALUE}% experience for troops when auto-resolving.\n+4% experience for troops in battles you fight.");
 
             Edit(perks, "_tacticsPreBattleManeuvers",
-                secondaryDescription: "{=PFx4_PreBattleBat}{VALUE}% damage for every 100 Tactics your side's commander has over the enemy commander when auto-resolving land battles.\nSame damage bonus in land battles you fight.");
+                secondaryDescription: "{=PFx4_PreBattleBat}{VALUE}% damage for every 100 Tactics your side's commander has over the enemy commander when auto-resolving.\nSame damage bonus in battles you fight.");
             Edit(perks, "_scoutingPatrols",
-                secondaryDescription: "{=PFx4_PatrolsBat}{VALUE}% battle advantage against bandits when auto-resolving land battles.\n+5% damage against bandits in land battles you fight. Uses your side's commander.");
+                secondaryDescription: "{=PFx4_PatrolsBat}{VALUE}% battle advantage against bandits when auto-resolving.\n+5% damage against bandits in battles you fight. Uses your side's commander.");
 
             Edit(perks, "_tacticsBesieged",
                 primaryDescription: "{=PFx4_BesiegedBat}{VALUE}% damage when auto-resolving as the attacker in a siege.\n+5% damage as the attacker in sieges you fight. Needs the perk on any hero in this party.");
             Edit(perks, "_tacticsOnTheMarch",
-                primaryDescription: "{=PFx4_OnTheMarchBat}{VALUE}% fortification bonus to the enemy when auto-resolving a land siege.\n+2% damage when attacking in sieges you fight.");
+                primaryDescription: "{=PFx4_OnTheMarchBat}{VALUE}% fortification bonus to the enemy when auto-resolving a siege.\n+2% damage when attacking in sieges you fight.");
             if (!TacticalMasteryPartyLeader)
             {
                 Edit(perks, "_tacticsTacticalMastery",
-                    primaryDescription: "{=PFx4_MasteryBat}{VALUE}% damage for every Tactics point above 200 when auto-resolving. Only the army leader's own party.\n"
-                        + "+0.05% more damage dealt and less damage taken per point above 200 in land battles you fight.\n"
-                        + "Either effect is half as effective at sea.");
+                    primaryDescription: "{=PFx4_MasteryBat}{VALUE}% damage for every Tactics point above 200 when auto-resolving. Only the army leader's own party.\n+0.05% more damage dealt and less damage taken per point above 200 in battles you fight.");
             }
         }
 
@@ -575,7 +556,7 @@ namespace PerkFixesAndRebalance
         private static readonly (string Field, string Text)[] NavalCaptainTexts =
         {
             ("_theSkysFury", "{=PFx_SkysFury}{VALUE}% to bow and crossbow damage dealt by crew. Doesn't apply to shields."),
-            ("_specialArrows", "{=PFx_SpecialArrows}{VALUE} armor to tier 1-3 troops in your formation in naval battles."),
+            ("_specialArrows", "{=PFx_SpecialArrows}{VALUE} armor to tier 1-3 troops in your formation."),
         };
 
         /// <summary>
