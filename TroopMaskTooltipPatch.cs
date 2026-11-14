@@ -60,8 +60,8 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            List<string> lines = LinesFor(mask);
-            if (lines.Count == 0)
+            string phrase = PhraseFor(mask);
+            if (phrase == null)
             {
                 return;
             }
@@ -74,53 +74,66 @@ namespace PerkFixesAndRebalance
                     continue;
                 }
 
-                int insertAt = i + 1;
-                if (insertAt < rows.Count && rows[insertAt].TextHeight < 0 && !string.IsNullOrEmpty(rows[insertAt].ValueLabel))
+                int next = i + 1;
+                if (next < rows.Count && rows[next].TextHeight < 0 && !string.IsNullOrEmpty(rows[next].ValueLabel))
                 {
-                    insertAt++;
+                    TextObject joined = new TextObject("{=PFx_Tag_WithEnvironment}{ENVIRONMENT}. {RESTRICTION}");
+                    joined.SetTextVariable("ENVIRONMENT", rows[next].ValueLabel);
+                    joined.SetTextVariable("RESTRICTION", phrase);
+                    rows[next].ValueLabel = joined.ToString();
+                    searchFrom = next + 1;
+                    return;
                 }
 
-                foreach (string line in lines)
-                {
-                    rows.Insert(insertAt, new TooltipProperty("", line, -1));
-                    insertAt++;
-                }
-
-                searchFrom = insertAt;
+                rows.Insert(next, new TooltipProperty("", phrase, -1));
+                searchFrom = next + 1;
                 return;
             }
         }
 
-        private static List<string> LinesFor(TroopUsageFlags mask)
+        private static string PhraseFor(TroopUsageFlags mask)
         {
-            var lines = new List<string>();
+            List<string> words = WordsFor(mask);
+            if (words.Count == 0)
+            {
+                return null;
+            }
+
+            TextObject phrase = new TextObject("{=PFx_Tag_Only}{ITEMS} only");
+            phrase.SetTextVariable("ITEMS", string.Join(", ", words));
+            return phrase.ToString();
+        }
+
+        private static List<string> WordsFor(TroopUsageFlags mask)
+        {
+            var words = new List<string>();
             if (mask == TroopUsageFlags.Undefined || mask == TroopUsageFlags.Any)
             {
-                return lines;
+                return words;
             }
 
             if (mask == Infantry)
             {
-                lines.Add(new TextObject("{=PFx_Tag_Infantry}Infantry only").ToString());
-                return lines;
+                words.Add(new TextObject("{=PFx_Word_Infantry}Infantry").ToString());
+                return words;
             }
 
             if (mask == RangedFormation)
             {
-                lines.Add(new TextObject("{=PFx_Tag_Ranged}Ranged only").ToString());
-                return lines;
+                words.Add(new TextObject("{=PFx_Word_Ranged}Ranged").ToString());
+                return words;
             }
 
             if (mask == Cavalry)
             {
-                lines.Add(new TextObject("{=PFx_Tag_Cavalry}Cavalry only").ToString());
-                return lines;
+                words.Add(new TextObject("{=PFx_Word_Cavalry}Cavalry").ToString());
+                return words;
             }
 
             if (mask == HorseArchers)
             {
-                lines.Add(new TextObject("{=PFx_Tag_HorseArchers}Horse archers only").ToString());
-                return lines;
+                words.Add(new TextObject("{=PFx_Word_HorseArchers}Horse archers").ToString());
+                return words;
             }
 
             bool onFoot = Has(mask, TroopUsageFlags.OnFoot);
@@ -132,57 +145,57 @@ namespace PerkFixesAndRebalance
 
             if (mounted && !onFoot && melee && !ranged)
             {
-                lines.Add(new TextObject("{=PFx_Tag_Cavalry}Cavalry only").ToString());
+                words.Add(new TextObject("{=PFx_Word_Cavalry}Cavalry").ToString());
                 impliedWeapons = CavalryWeapons;
                 stance = true;
             }
             else if (mounted && !onFoot && ranged && !melee)
             {
-                lines.Add(new TextObject("{=PFx_Tag_HorseArchers}Horse archers only").ToString());
+                words.Add(new TextObject("{=PFx_Word_HorseArchers}Horse archers").ToString());
                 impliedWeapons = HorseArcherWeapons;
                 stance = true;
             }
             else if (mounted && !onFoot)
             {
-                lines.Add(new TextObject("{=PFx_Tag_Mounted}Mounted only").ToString());
+                words.Add(new TextObject("{=PFx_Word_Mounted}Mounted").ToString());
                 stance = true;
             }
             else if (onFoot && !mounted)
             {
-                lines.Add(new TextObject("{=PFx_Tag_OnFoot}On foot only").ToString());
+                words.Add(new TextObject("{=PFx_Word_OnFoot}On foot").ToString());
                 stance = true;
             }
 
             if (!stance && melee && !ranged)
             {
-                lines.Add(new TextObject("{=PFx_Tag_Melee}Melee only").ToString());
+                words.Add(new TextObject("{=PFx_Word_Melee}Melee").ToString());
             }
             else if (!stance && ranged && !melee)
             {
-                lines.Add(new TextObject("{=PFx_Tag_Ranged}Ranged only").ToString());
+                words.Add(new TextObject("{=PFx_Word_Ranged}Ranged").ToString());
             }
 
             TroopUsageFlags weapons = mask & WeaponBits;
             if (weapons == 0 || (impliedWeapons != 0 && weapons == impliedWeapons))
             {
-                return lines;
+                return words;
             }
 
-            AddWeapon(lines, weapons, TroopUsageFlags.OneHandedUser, "{=PFx_Tag_OneHanded}1-Handed only");
-            AddWeapon(lines, weapons, TroopUsageFlags.TwoHandedUser, "{=PFx_Tag_TwoHanded}2-Handed only");
-            AddWeapon(lines, weapons, TroopUsageFlags.PolearmUser, "{=PFx_Tag_Polearm}Polearm only");
-            AddWeapon(lines, weapons, TroopUsageFlags.BowUser, "{=PFx_Tag_Bow}Bow only");
-            AddWeapon(lines, weapons, TroopUsageFlags.ThrownUser, "{=PFx_Tag_Thrown}Thrown only");
-            AddWeapon(lines, weapons, TroopUsageFlags.CrossbowUser, "{=PFx_Tag_Crossbow}Crossbow only");
-            AddWeapon(lines, weapons, TroopUsageFlags.ShieldUser, "{=PFx_Tag_Shield}Shield only");
-            return lines;
+            AddWord(words, weapons, TroopUsageFlags.OneHandedUser, "{=PFx_Word_OneHanded}1-Handed");
+            AddWord(words, weapons, TroopUsageFlags.TwoHandedUser, "{=PFx_Word_TwoHanded}2-Handed");
+            AddWord(words, weapons, TroopUsageFlags.PolearmUser, "{=PFx_Word_Polearm}Polearm");
+            AddWord(words, weapons, TroopUsageFlags.BowUser, "{=PFx_Word_Bow}Bow");
+            AddWord(words, weapons, TroopUsageFlags.ThrownUser, "{=PFx_Word_Thrown}Thrown");
+            AddWord(words, weapons, TroopUsageFlags.CrossbowUser, "{=PFx_Word_Crossbow}Crossbow");
+            AddWord(words, weapons, TroopUsageFlags.ShieldUser, "{=PFx_Word_Shield}Shield");
+            return words;
         }
 
-        private static void AddWeapon(List<string> lines, TroopUsageFlags weapons, TroopUsageFlags bit, string text)
+        private static void AddWord(List<string> words, TroopUsageFlags weapons, TroopUsageFlags bit, string text)
         {
             if (Has(weapons, bit))
             {
-                lines.Add(new TextObject(text).ToString());
+                words.Add(new TextObject(text).ToString());
             }
         }
 

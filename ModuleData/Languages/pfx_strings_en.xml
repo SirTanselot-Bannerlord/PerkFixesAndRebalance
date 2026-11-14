@@ -227,19 +227,21 @@
     <string id="PFx_Mcm_TacticsBattleEffects_Hint" text="Auto-resolve Tactics bonuses also apply in battles you fight, at about 20%–50% strength. Land battles for most effects; Tactical Mastery also at sea at half rate. Captain bonuses are unchanged. Applies when you click Done, or when a game is loaded." />
     <string id="PFx5_TacticsFightDealt" text="Damage dealt by troops in land battles you fight: +{a0}%" />
     <string id="PFx5_TacticsFightTaken" text="Damage taken by troops in land battles you fight: -{a0}%" />
-    <string id="PFx_Tag_Infantry" text="Infantry only" />
-    <string id="PFx_Tag_Ranged" text="Ranged only" />
-    <string id="PFx_Tag_Cavalry" text="Cavalry only" />
-    <string id="PFx_Tag_HorseArchers" text="Horse archers only" />
-    <string id="PFx_Tag_Mounted" text="Mounted only" />
-    <string id="PFx_Tag_OnFoot" text="On foot only" />
-    <string id="PFx_Tag_Melee" text="Melee only" />
-    <string id="PFx_Tag_OneHanded" text="1-Handed only" />
-    <string id="PFx_Tag_TwoHanded" text="2-Handed only" />
-    <string id="PFx_Tag_Polearm" text="Polearm only" />
-    <string id="PFx_Tag_Bow" text="Bow only" />
-    <string id="PFx_Tag_Thrown" text="Thrown only" />
-    <string id="PFx_Tag_Crossbow" text="Crossbow only" />
-    <string id="PFx_Tag_Shield" text="Shield only" />
+    <string id="PFx_Tag_Only" text="{ITEMS} only" />
+    <string id="PFx_Tag_WithEnvironment" text="{ENVIRONMENT}. {RESTRICTION}" />
+    <string id="PFx_Word_Infantry" text="Infantry" />
+    <string id="PFx_Word_Ranged" text="Ranged" />
+    <string id="PFx_Word_Cavalry" text="Cavalry" />
+    <string id="PFx_Word_HorseArchers" text="Horse archers" />
+    <string id="PFx_Word_Mounted" text="Mounted" />
+    <string id="PFx_Word_OnFoot" text="On foot" />
+    <string id="PFx_Word_Melee" text="Melee" />
+    <string id="PFx_Word_OneHanded" text="1-Handed" />
+    <string id="PFx_Word_TwoHanded" text="2-Handed" />
+    <string id="PFx_Word_Polearm" text="Polearm" />
+    <string id="PFx_Word_Bow" text="Bow" />
+    <string id="PFx_Word_Thrown" text="Thrown" />
+    <string id="PFx_Word_Crossbow" text="Crossbow" />
+    <string id="PFx_Word_Shield" text="Shield" />
   </strings>
 </base>
