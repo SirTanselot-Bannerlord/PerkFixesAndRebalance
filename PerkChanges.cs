@@ -575,10 +575,10 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_twoHandedShieldBreaker", TroopUsageFlags.TwoHandedUser);
             SetCaptainMask(perks, "_twoHandedVandal", TroopUsageFlags.Any);
             SetCaptainMask(perks, "_oneHandedBasher", TroopUsageFlags.Any);
-            // Formation size or terrain only. No troop-class gate.
-            SetCaptainMask(perks, "_tacticsSmallUnitTactics", TroopUsageFlags.Any);
-            SetCaptainMask(perks, "_tacticsDecisiveBattle", TroopUsageFlags.Any);
-            SetCaptainMask(perks, "_tacticsExtendedSkirmish", TroopUsageFlags.Any);
+            // Bipedal MaxSpeedMultiplier. Riding uses the horse's speed, so only foot troops benefit.
+            SetCaptainMask(perks, "_tacticsSmallUnitTactics", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_tacticsDecisiveBattle", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_tacticsExtendedSkirmish", TroopUsageFlags.OnFoot);
             SetCaptainMask(perks, "_bowNockingPoint", TroopUsageFlags.OnFoot | TroopUsageFlags.BowUser);
             SetCaptainMask(perks, "_crossbowLooseAndMove", TroopUsageFlags.Ranged);
             // Shield damage taken while the victim is currently dismounted.
@@ -589,15 +589,13 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_athleticsSprint",
                 TroopUsageFlags.OnFoot | TroopUsageFlags.Melee | TroopUsageFlags.OneHandedUser
                 | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser);
-            // Movement speed with no mount gate. Mounted troops get these too.
-            SetCaptainMask(perks, "_athleticsMorningExercise", TroopUsageFlags.Any);
-            SetCaptainMask(perks, "_oneHandedShieldBearer", TroopUsageFlags.Any);
-            SetCaptainMask(perks, "_oneHandedFleetOfFoot", TroopUsageFlags.Any);
-            SetCaptainMask(perks, "_polearmFootwork", TroopUsageFlags.Any);
-            // Damage checks dismount; movement speed does not. Label the side that anyone can receive.
-            SetCaptainMask(perks, "_twoHandedRecklessCharge", TroopUsageFlags.Any);
-            // Tier 3+ path includes IsInfantry with no mount gate; the no-shield path has none either.
-            SetCaptainMask(perks, "_athleticsFormFittingArmor", TroopUsageFlags.Any);
+            // Same bipedal MaxSpeedMultiplier. No HasMount if in the call site; horse speed still ignores it.
+            SetCaptainMask(perks, "_athleticsMorningExercise", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_oneHandedShieldBearer", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_oneHandedFleetOfFoot", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_polearmFootwork", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_twoHandedRecklessCharge", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_athleticsFormFittingArmor", TroopUsageFlags.OnFoot);
             // Horse-charge taken. No victim stance check.
             SetCaptainMask(perks, "_polearmSureFooted", TroopUsageFlags.Any);
             SetCaptainMask(perks, "_athleticsBraced", TroopUsageFlags.Any);
@@ -650,14 +648,15 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_craftingSharpenedEdge", primaryTroopUsageMask: TroopUsageFlags.Undefined);
             Edit(perks, "_craftingSharpenedTip", primaryTroopUsageMask: TroopUsageFlags.Undefined);
 
-            // No mount gate. Vanilla OnFoot was wrong.
-            Edit(perks, "_athleticsMorningExercise", primaryTroopUsageMask: TroopUsageFlags.Undefined);
-            Edit(perks, "_athleticsSprint", primaryTroopUsageMask: TroopUsageFlags.Undefined);
-            Edit(perks, "_oneHandedShieldBearer", primaryTroopUsageMask: TroopUsageFlags.ShieldUser);
+            // Bipedal speed / combat speed. Riding ignores these multipliers.
+            Edit(perks, "_athleticsMorningExercise", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            Edit(perks, "_athleticsSprint", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            Edit(perks, "_oneHandedShieldBearer", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.ShieldUser);
+            Edit(perks, "_rogueryFleetFooted", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            Edit(perks, "_medicineSelfMedication", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // Horse-charge taken. No victim stance check in code.
             Edit(perks, "_polearmSureFooted", primaryTroopUsageMask: TroopUsageFlags.Undefined);
             Edit(perks, "_athleticsBraced", primaryTroopUsageMask: TroopUsageFlags.Undefined);
-            Edit(perks, "_rogueryFleetFooted", primaryTroopUsageMask: TroopUsageFlags.Undefined);
-            Edit(perks, "_medicineSelfMedication", secondaryTroopUsageMask: TroopUsageFlags.Undefined);
 
             // Troop effects whose code checks a class. IsInfantry is the infantry set. IsRanged is the Ranged bit,
             // so horse archers are included. !IsRanged is Melee. !IsMounted / !HasMount is On foot.
@@ -700,8 +699,8 @@ namespace PerkFixesAndRebalance
                 secondaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
             // Attack speed uses that same currently-dismounted melee block. Personal damage stays two-handed.
             Edit(perks, "_twoHandedBladeMaster", secondaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
-            // Polearm movement speed is not inside the on-foot check, so mounted polearms get it too.
-            Edit(perks, "_polearmFootwork", primaryTroopUsageMask: TroopUsageFlags.PolearmUser);
+            // Writes CombatMaxSpeedMultiplier (bipedal). Mounted polearms do not move faster from it.
+            Edit(perks, "_polearmFootwork", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.PolearmUser);
             // Secondary XP goes to troops with no horse in equipment. Primary healing rate is party-wide.
             Edit(perks, "_athleticsWalkItOff", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_athleticsAGoodDaysRest", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
