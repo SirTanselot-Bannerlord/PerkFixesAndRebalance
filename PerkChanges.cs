@@ -562,30 +562,56 @@ namespace PerkFixesAndRebalance
         };
 
         /// <summary>
-        /// Captain troop-usage masks only affect order-of-battle captain scoring, not who gets the bonus in battle.
-        /// Align each mask with the code's real conditions (and with MCM options that change those conditions).
-        /// Land versus sea is vanilla's effect environment, so these masks do not repeat it.
+        /// Captain masks label who the bonus pays. Order-of-battle scoring uses the same mask.
+        /// Each mask follows the apply-site gate (and MCM options that change that gate).
+        /// Land versus sea stays vanilla's effect environment.
         /// </summary>
         private static void ApplyCaptainTroopUsageMasks(DefaultPerks perks, PerkFixesAndRebalanceSettings s)
         {
-            // Always: match vanilla ApplyDamage / StatCalculate conditions.
             SetCaptainMask(perks, "_crossbowCounterFire", TroopUsageFlags.CrossbowUser);
+            // Crossbow attackers. OnFoot in vanilla described the target, not who deals the damage.
             SetCaptainMask(perks, "_crossbowSheriff", TroopUsageFlags.CrossbowUser);
             SetCaptainMask(perks, "_twoHandedWoodChopper", TroopUsageFlags.TwoHandedUser);
             SetCaptainMask(perks, "_twoHandedShieldBreaker", TroopUsageFlags.TwoHandedUser);
             SetCaptainMask(perks, "_twoHandedVandal", TroopUsageFlags.Any);
             SetCaptainMask(perks, "_oneHandedBasher", TroopUsageFlags.Any);
-            SetCaptainMask(perks, "_tacticsSmallUnitTactics", TroopUsageFlags.OnFoot);
+            // Formation size or terrain only. No troop-class gate.
+            SetCaptainMask(perks, "_tacticsSmallUnitTactics", TroopUsageFlags.Any);
+            SetCaptainMask(perks, "_tacticsDecisiveBattle", TroopUsageFlags.Any);
+            SetCaptainMask(perks, "_tacticsExtendedSkirmish", TroopUsageFlags.Any);
             SetCaptainMask(perks, "_bowNockingPoint", TroopUsageFlags.OnFoot | TroopUsageFlags.BowUser);
-            // Any equipped ranged weapon, mounted or on foot. The speed is written either way.
             SetCaptainMask(perks, "_crossbowLooseAndMove", TroopUsageFlags.Ranged);
+            // Shield damage taken while the victim is currently dismounted.
             SetCaptainMask(perks, "_oneHandedSteelCoreShields", TroopUsageFlags.OnFoot | TroopUsageFlags.ShieldUser);
             SetCaptainMask(perks, "_bowRapidFire", TroopUsageFlags.BowUser);
             SetCaptainMask(perks, "_ridingHorseArcher", TroopUsageFlags.Mounted | TroopUsageFlags.Ranged);
-            // Sprint is character.IsInfantry. That set is the "Infantry" tag.
+            // Sprint is character.IsInfantry.
             SetCaptainMask(perks, "_athleticsSprint",
                 TroopUsageFlags.OnFoot | TroopUsageFlags.Melee | TroopUsageFlags.OneHandedUser
                 | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser);
+            // Movement speed with no mount gate. Mounted troops get these too.
+            SetCaptainMask(perks, "_athleticsMorningExercise", TroopUsageFlags.Any);
+            SetCaptainMask(perks, "_oneHandedShieldBearer", TroopUsageFlags.Any);
+            SetCaptainMask(perks, "_oneHandedFleetOfFoot", TroopUsageFlags.Any);
+            SetCaptainMask(perks, "_polearmFootwork", TroopUsageFlags.Any);
+            // Damage checks dismount; movement speed does not. Label the side that anyone can receive.
+            SetCaptainMask(perks, "_twoHandedRecklessCharge", TroopUsageFlags.Any);
+            // Tier 3+ path includes IsInfantry with no mount gate; the no-shield path has none either.
+            SetCaptainMask(perks, "_athleticsFormFittingArmor", TroopUsageFlags.Any);
+            // Horse-charge taken. No victim stance check.
+            SetCaptainMask(perks, "_polearmSureFooted", TroopUsageFlags.Any);
+            SetCaptainMask(perks, "_athleticsBraced", TroopUsageFlags.Any);
+            // Currently dismounted attacker.
+            SetCaptainMask(perks, "_twoHandedHeadBasher", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_polearmPikeman", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_polearmBraced", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_oneHandedDeadlyPurpose", TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
+            SetCaptainMask(perks, "_twoHandedOnTheEdge", TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
+            SetCaptainMask(perks, "_polearmSwiftSwing", TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
+            SetCaptainMask(perks, "_polearmSteedKiller", TroopUsageFlags.OnFoot | TroopUsageFlags.PolearmUser);
+            SetCaptainMask(perks, "_polearmSharpenTheTip", TroopUsageFlags.OnFoot | TroopUsageFlags.PolearmUser);
+            SetCaptainMask(perks, "_athleticsSurgingBlow", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_athleticsIgnorePain", TroopUsageFlags.OnFoot);
             // Flexible Fighter: infantry, and cavalry when that option is on, get control skills. Ranged (incl. HA)
             // get vigor skills. Foot = Inf+Archer. Any also scores HA. Cavalry formations are added in
             // FlexibleFighterCavalryScorePatch when the skill option is on and this mask is still Foot.
@@ -602,22 +628,19 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_polearmCounterweight",
                 s.CounterweightAllTroops ? TroopUsageFlags.PolearmUser : TroopUsageFlags.OnFoot | TroopUsageFlags.PolearmUser);
 
-            // Formation match only. Vanilla already keeps these off the naval list.
             SetCaptainMask(perks, "_twoHandedBeastSlayer", TroopUsageFlags.TwoHandedUser);
             SetCaptainMask(perks, "_throwingKnockOff", TroopUsageFlags.ThrownUser);
-            SetCaptainMask(perks, "_tacticsDecisiveBattle", TroopUsageFlags.OnFoot);
-            SetCaptainMask(perks, "_tacticsExtendedSkirmish", TroopUsageFlags.OnFoot);
         }
 
         /// <summary>
-        /// Masks the character tooltip and PerkQOL read on every role. These sides are not captain-scored.
+        /// Masks label who each effect pays. Tooltip and PerkQOL read every role; captain scoring uses the captain side.
         /// </summary>
         private static void ApplyEffectTroopUsageMasks(DefaultPerks perks)
         {
-            // Speed bonus requires a two-handed weapon and no mount. Captain side stays OnFoot.
+            // Personal speed damage needs a two-handed weapon and no mount. Captain movement has no stance gate.
             Edit(perks, "_twoHandedRecklessCharge",
                 primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.TwoHandedUser);
-            // Melee skills, and only for a troop with no mount. Shield wall has no flag. Captain side stays Polearm.
+            // Melee skills, and only for a troop with no mount in equipment. Shield wall has no flag.
             Edit(perks, "_polearmPhalanx", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
             // The block only happens when a projectile hits the shield on the back. Governor ballistas stay untagged.
             Edit(perks, "_crossbowPavise", primaryTroopUsageMask: TroopUsageFlags.ShieldUser);
@@ -627,8 +650,17 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_craftingSharpenedEdge", primaryTroopUsageMask: TroopUsageFlags.Undefined);
             Edit(perks, "_craftingSharpenedTip", primaryTroopUsageMask: TroopUsageFlags.Undefined);
 
+            // No mount gate. Vanilla OnFoot was wrong.
+            Edit(perks, "_athleticsMorningExercise", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            Edit(perks, "_athleticsSprint", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            Edit(perks, "_oneHandedShieldBearer", primaryTroopUsageMask: TroopUsageFlags.ShieldUser);
+            Edit(perks, "_polearmSureFooted", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            Edit(perks, "_athleticsBraced", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            Edit(perks, "_rogueryFleetFooted", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            Edit(perks, "_medicineSelfMedication", secondaryTroopUsageMask: TroopUsageFlags.Undefined);
+
             // Troop effects whose code checks a class. IsInfantry is the infantry set. IsRanged is the Ranged bit,
-            // so horse archers are included. !IsRanged is Melee. !IsMounted is On foot.
+            // so horse archers are included. !IsRanged is Melee. !IsMounted / !HasMount is On foot.
             TroopUsageFlags infantry =
                 TroopUsageFlags.OnFoot | TroopUsageFlags.Melee | TroopUsageFlags.OneHandedUser
                 | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser;
@@ -662,19 +694,20 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_crossbowMountedCrossbowman", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
             Edit(perks, "_leadershipMakeADifference", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
 
-            // Handling is on foot, and only while a melee weapon is in hand.
+            // Handling is currently dismounted, and only while a melee weapon is in hand.
             Edit(perks, "_athleticsFury",
                 primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.Melee,
                 secondaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
-            // Attack speed uses that same block. Personal damage stays two-handed.
+            // Attack speed uses that same currently-dismounted melee block. Personal damage stays two-handed.
             Edit(perks, "_twoHandedBladeMaster", secondaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
             // Polearm movement speed is not inside the on-foot check, so mounted polearms get it too.
             Edit(perks, "_polearmFootwork", primaryTroopUsageMask: TroopUsageFlags.PolearmUser);
+            // Secondary XP goes to troops with no horse in equipment. Primary healing rate is party-wide.
             Edit(perks, "_athleticsWalkItOff", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_athleticsAGoodDaysRest", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
             // Party speed scales with men who have no horse. Personal vigor stays untagged.
             Edit(perks, "_athleticsStrong", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
-            // Extra speed from spare horses given to men who have none. Men who already have a horse are a different term. Captain side stays mounted melee.
+            // Extra speed from spare horses given to men who have none. Captain side stays mounted melee.
             Edit(perks, "_ridingNomadicTraditions", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             // Dead troops' horses are recovered only when that troop is mounted. Lame-horse recovery stays untagged.
             Edit(perks, "_medicineVeterinarian", secondaryTroopUsageMask: TroopUsageFlags.Mounted);
@@ -684,14 +717,15 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_scoutingMountedScouts",
                 primaryTroopUsageMask: TroopUsageFlags.Mounted | TroopUsageFlags.Melee | TroopUsageFlags.OneHandedUser
                     | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser);
-            // Sentence says infantry. The hit points apply to every troop without a mount.
+            // Hit points for agents currently without a mount. Sentence says infantry.
             Edit(perks, "_polearmHardKnock", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // Same currently-dismounted hit-point gate. Vanilla already OnFoot.
 
             Edit(perks, "_polearmGuards", secondaryTroopUsageMask: TroopUsageFlags.Mounted);
             Edit(perks, "_ridingCavalryTactics", primaryTroopUsageMask: TroopUsageFlags.Mounted, secondaryTroopUsageMask: TroopUsageFlags.Mounted);
             // Mounted ranged damage, bows and crossbows and thrown. Captain side is already Mounted+Ranged.
             Edit(perks, "_ridingHorseArcher", primaryTroopUsageMask: TroopUsageFlags.Mounted | TroopUsageFlags.Ranged);
-            // Speed bonus from being on foot. The captain side stays two-handed.
+            // Speed damage while currently dismounted. Captain side stays two-handed.
             Edit(perks, "_rogueryDashAndSlash", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_leadershipLeadByExample", primaryTroopUsageMask: infantry, secondaryTroopUsageMask: TroopUsageFlags.Mounted);
             // Ranged prisoners. The "troops are sent" side stays untagged.
