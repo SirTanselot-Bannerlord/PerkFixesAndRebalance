@@ -271,6 +271,16 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_navalHorde", primaryTroopUsageMask: TroopUsageFlags.Mounted);
             // Kick, shield bash, and weapon bash are on-foot actions. Same mask as Dirty Fighting.
             Edit(perks, "_bruteForce", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
+            // Enemy morale, ship capacity, and prisoner capture. No troop class receives them.
+            Edit(perks, "_enemyOfTheWood", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            Edit(perks, "_popularCaptain", secondaryTroopUsageMask: TroopUsageFlags.Undefined);
+            Edit(perks, "_riverRaider", secondaryTroopUsageMask: TroopUsageFlags.Undefined);
+            // Deck speed is bipedal. Naval crew spawn on foot, and a rider moves at the horse's speed.
+            Edit(perks, "_windRider",
+                primaryTroopUsageMask: TroopUsageFlags.OnFoot,
+                secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // The helm is a standing point, and naval agents spawn without horses.
+            Edit(perks, "_theHelmsmansShield", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
 
             if (s.PortAuthorityFirstMate) Edit(perks, "_portAuthority", primaryRole: PartyRole.FirstMate);
             if (s.BlessingsOfTheSeaFirstMate) Edit(perks, "_blessingsOfTheSea", primaryRole: PartyRole.FirstMate);
@@ -607,7 +617,8 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_twoHandedOnTheEdge", TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
             SetCaptainMask(perks, "_polearmSwiftSwing", TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
             SetCaptainMask(perks, "_polearmSteedKiller", TroopUsageFlags.OnFoot | TroopUsageFlags.PolearmUser);
-            SetCaptainMask(perks, "_polearmSharpenTheTip", TroopUsageFlags.OnFoot | TroopUsageFlags.PolearmUser);
+            // Every dismounted melee thrust. A polearm mask would leave out one-handed and two-handed thrusts.
+            SetCaptainMask(perks, "_polearmSharpenTheTip", TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
             SetCaptainMask(perks, "_athleticsSurgingBlow", TroopUsageFlags.OnFoot);
             SetCaptainMask(perks, "_athleticsIgnorePain", TroopUsageFlags.OnFoot);
             // Flexible Fighter: infantry, and cavalry when that option is on, get control skills. Ranged (incl. HA)
@@ -651,6 +662,7 @@ namespace PerkFixesAndRebalance
             // Bipedal speed / combat speed. Riding ignores these multipliers.
             Edit(perks, "_athleticsMorningExercise", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_athleticsSprint", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            Edit(perks, "_oneHandedFleetOfFoot", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_oneHandedShieldBearer", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.ShieldUser);
             Edit(perks, "_rogueryFleetFooted", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_medicineSelfMedication", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
@@ -669,6 +681,8 @@ namespace PerkFixesAndRebalance
                 | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser;
 
             Edit(perks, "_oneHandedMilitaryTradition", primaryTroopUsageMask: infantry, secondaryTroopUsageMask: TroopUsageFlags.Any);
+            // Currently dismounted, and the troop must be infantry.
+            Edit(perks, "_oneHandedUnwaveringDefense", secondaryTroopUsageMask: infantry);
             Edit(perks, "_oneHandedCorpsACorps", primaryTroopUsageMask: infantry);
             // Armor penetration is inside the one-handed branch. The old mask was Melee.
             Edit(perks, "_oneHandedChinkInTheArmor", primaryTroopUsageMask: TroopUsageFlags.OneHandedUser, secondaryTroopUsageMask: infantry);
@@ -681,7 +695,10 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_throwingSaddlebags", secondaryTroopUsageMask: infantry);
 
             Edit(perks, "_oneHandedTrainer", secondaryTroopUsageMask: TroopUsageFlags.Melee);
-            Edit(perks, "_twoHandedBaptisedInBlood", secondaryTroopUsageMask: TroopUsageFlags.Melee);
+            // The two-handed kill is the trigger. The experience is paid to infantry in the party.
+            Edit(perks, "_twoHandedBaptisedInBlood",
+                primaryTroopUsageMask: infantry,
+                secondaryTroopUsageMask: TroopUsageFlags.Melee);
 
             // Accuracy while moving, accuracy while turning, and aim time run only for bows.
             Edit(perks, "_bowBowControl", primaryTroopUsageMask: TroopUsageFlags.BowUser);
@@ -693,7 +710,12 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_crossbowPiercer", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
             Edit(perks, "_crossbowMarksmen", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
             Edit(perks, "_crossbowPeasantLeader", primaryTroopUsageMask: TroopUsageFlags.Any, secondaryTroopUsageMask: TroopUsageFlags.Ranged);
-            Edit(perks, "_crossbowRenownMarksmen", primaryTroopUsageMask: TroopUsageFlags.Ranged);
+            Edit(perks, "_crossbowRenownMarksmen",
+                primaryTroopUsageMask: TroopUsageFlags.Ranged,
+                secondaryTroopUsageMask: TroopUsageFlags.Ranged);
+            // Garrison security scales with the ranged share of the garrison.
+            Edit(perks, "_bowMountedArchery", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
+            Edit(perks, "_bowRangersSwiftness", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
             Edit(perks, "_crossbowMountedCrossbowman", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
             Edit(perks, "_leadershipMakeADifference", secondaryTroopUsageMask: TroopUsageFlags.Ranged);
 
@@ -725,6 +747,10 @@ namespace PerkFixesAndRebalance
             // Same currently-dismounted hit-point gate. Vanilla already OnFoot.
 
             Edit(perks, "_polearmGuards", secondaryTroopUsageMask: TroopUsageFlags.Mounted);
+            // The game's field is spelled WellStraped. This applies when the hero's own mount dies or goes lame.
+            Edit(perks, "_ridingWellStraped", primaryTroopUsageMask: TroopUsageFlags.Mounted);
+            // Garrison security scales with the mounted share of the garrison.
+            Edit(perks, "_ridingReliefForce", secondaryTroopUsageMask: TroopUsageFlags.Mounted);
             Edit(perks, "_ridingCavalryTactics", primaryTroopUsageMask: TroopUsageFlags.Mounted, secondaryTroopUsageMask: TroopUsageFlags.Mounted);
             // Mounted ranged damage, bows and crossbows and thrown. Captain side is already Mounted+Ranged.
             Edit(perks, "_ridingHorseArcher", primaryTroopUsageMask: TroopUsageFlags.Mounted | TroopUsageFlags.Ranged);
@@ -736,6 +762,10 @@ namespace PerkFixesAndRebalance
 
             // Bonus damage under half health is inside the throwing branch. Party morale stays Any.
             Edit(perks, "_throwingLastHit", primaryTroopUsageMask: TroopUsageFlags.ThrownUser, secondaryTroopUsageMask: TroopUsageFlags.Any);
+            // The longer pickup range applies only while the hero is mounted.
+            Edit(perks, "_throwingLongReach", primaryTroopUsageMask: TroopUsageFlags.Mounted);
+            // Vanilla limits this to javelins. RBM grants the same shield penetration to every missile.
+            Edit(perks, "_throwingImpale", primaryTroopUsageMask: TroopUsageFlags.Ranged);
             Edit(perks, "_throwingResourceful", secondaryTroopUsageMask: TroopUsageFlags.ThrownUser);
 
             Edit(perks, "_oneHandedLeadByExample", primaryTroopUsageMask: TroopUsageFlags.Any, secondaryTroopUsageMask: TroopUsageFlags.Any);
@@ -775,6 +805,12 @@ namespace PerkFixesAndRebalance
         {
             // Both sides are captain when descriptions are clarified. Bows, crossbows, and thrown weapons, including infantry javelins.
             SetCaptainMask(perks, "_wellStocked", TroopUsageFlags.Any);
+            // Ballista ammunition, sail force, and oar force belong to the ship.
+            SetCaptainMask(perks, "_smoothOperator", TroopUsageFlags.Undefined);
+            SetCaptainMask(perks, "_windborne", TroopUsageFlags.Undefined);
+            SetCaptainMask(perks, "_chainToOars", TroopUsageFlags.Undefined);
+            // Breath hold for human swimmers. Naval crew spawn dismounted.
+            SetCaptainMask(perks, "_oldSaltsTouch", TroopUsageFlags.OnFoot);
         }
 
         private static void SetCaptainMask(object owner, string field, TroopUsageFlags mask)
