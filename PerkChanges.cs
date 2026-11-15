@@ -102,6 +102,9 @@ namespace PerkFixesAndRebalance
             if (CleanThrustAllTroops || clarify)
                 EditCaptain(perks, "_polearmCleanThrust", "{=PFx_CleanThrustAll}{VALUE} Polearm skill to troops in your formation.");
 
+            ApplyCaptainTroopUsageMasks(perks, s);
+            ApplyEffectTroopUsageMasks(perks);
+
             ShieldMovementSpeedFix = s.ShieldMovementSpeedFix;
             FormFittingArmorOnce = s.FormFittingArmorOnce;
             if (clarify)
@@ -193,10 +196,6 @@ namespace PerkFixesAndRebalance
                 // Vanilla leaves the wage side empty while the sentence says ranged troops. Hit points are already Ranged.
                 Edit(perks, "_crossbowPickedShots", primaryTroopUsageMask: TroopUsageFlags.Ranged);
             }
-
-            // Masks last so description Edits cannot drop them. Picked Shots already set its own above.
-            ApplyCaptainTroopUsageMasks(perks, s);
-            ApplyEffectTroopUsageMasks(perks);
         }
 
         /// <summary>
@@ -650,9 +649,7 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_craftingSharpenedTip", primaryTroopUsageMask: TroopUsageFlags.Undefined);
 
             // Bipedal speed / combat speed. Riding ignores these multipliers.
-            Edit(perks, "_athleticsMorningExercise",
-                primaryTroopUsageMask: TroopUsageFlags.OnFoot,
-                secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            Edit(perks, "_athleticsMorningExercise", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_athleticsSprint", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_oneHandedShieldBearer", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.ShieldUser);
             Edit(perks, "_rogueryFleetFooted", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
