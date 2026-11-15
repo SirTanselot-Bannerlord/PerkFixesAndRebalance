@@ -49,13 +49,17 @@ namespace PerkFixesAndRebalance
             }
 
             int searchFrom = 0;
-            InsertLines(__result, ref searchFrom, perk.PrimaryRole, perk.PrimaryDescription, perk.PrimaryTroopUsageMask);
-            InsertLines(__result, ref searchFrom, perk.SecondaryRole, perk.SecondaryDescription, perk.SecondaryTroopUsageMask);
+            InsertLines(__result, ref searchFrom, perk.PrimaryRole, perk.PrimaryTroopUsageMask);
+            InsertLines(__result, ref searchFrom, perk.SecondaryRole, perk.SecondaryTroopUsageMask);
         }
 
-        private static void InsertLines(List<TooltipProperty> rows, ref int searchFrom, PartyRole role, TextObject description, TroopUsageFlags mask)
+        /// <summary>
+        /// Walks the vanilla layout (role → description → optional environment) instead of matching
+        /// description.ToString(), which can miss after other patches or VALUE formatting drift.
+        /// </summary>
+        private static void InsertLines(List<TooltipProperty> rows, ref int searchFrom, PartyRole role, TroopUsageFlags mask)
         {
-            if (role == PartyRole.None || description == null)
+            if (role == PartyRole.None)
             {
                 return;
             }
@@ -66,15 +70,22 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            string descriptionText = description.ToString();
             for (int i = searchFrom; i < rows.Count; i++)
             {
-                if (rows[i].TextHeight != 0 || rows[i].ValueLabel != descriptionText)
+                if (!IsEffectBodyLine(rows[i]))
                 {
                     continue;
                 }
 
                 int next = i + 1;
+                // Role line is followed by the description body. Prefer that pair when present.
+                int descriptionIndex = i;
+                if (next < rows.Count && IsEffectBodyLine(rows[next]))
+                {
+                    descriptionIndex = next;
+                    next = descriptionIndex + 1;
+                }
+
                 if (next < rows.Count && rows[next].TextHeight < 0 && !string.IsNullOrEmpty(rows[next].ValueLabel))
                 {
                     TextObject joined = new TextObject("{=PFx_Tag_WithEnvironment}{ENVIRONMENT}. {RESTRICTION}");
@@ -85,10 +96,25 @@ namespace PerkFixesAndRebalance
                     return;
                 }
 
-                rows.Insert(next, new TooltipProperty("", phrase, -1));
-                searchFrom = next + 1;
+                rows.Insert(descriptionIndex + 1, new TooltipProperty("", phrase, -1));
+                searchFrom = descriptionIndex + 2;
                 return;
             }
+        }
+
+        private static bool IsEffectBodyLine(TooltipProperty row)
+        {
+            if (row == null || row.TextHeight != 0 || string.IsNullOrEmpty(row.ValueLabel))
+            {
+                return false;
+            }
+
+            if (!string.IsNullOrEmpty(row.DefinitionLabel))
+            {
+                return false;
+            }
+
+            return (row.PropertyModifier & (int)TooltipProperty.TooltipPropertyFlags.Title) == 0;
         }
 
         private static string PhraseFor(TroopUsageFlags mask)
