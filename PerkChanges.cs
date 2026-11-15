@@ -662,6 +662,8 @@ namespace PerkFixesAndRebalance
             // Bipedal speed / combat speed. Riding ignores these multipliers.
             Edit(perks, "_athleticsMorningExercise", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_athleticsSprint", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // Kick damage and reduced fall damage. The governor's siege food cut stays untagged.
+            Edit(perks, "_athleticsStrongLegs", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_oneHandedFleetOfFoot", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_oneHandedShieldBearer", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.ShieldUser);
             Edit(perks, "_rogueryFleetFooted", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
