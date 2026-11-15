@@ -596,9 +596,9 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_polearmFootwork", TroopUsageFlags.OnFoot);
             SetCaptainMask(perks, "_twoHandedRecklessCharge", TroopUsageFlags.OnFoot);
             SetCaptainMask(perks, "_athleticsFormFittingArmor", TroopUsageFlags.OnFoot);
-            // Horse-charge taken. No victim stance check.
-            SetCaptainMask(perks, "_polearmSureFooted", TroopUsageFlags.Any);
-            SetCaptainMask(perks, "_athleticsBraced", TroopUsageFlags.Any);
+            // Horse charge only hits troops on foot. Horses stop before trees and other horses.
+            SetCaptainMask(perks, "_polearmSureFooted", TroopUsageFlags.OnFoot);
+            SetCaptainMask(perks, "_athleticsBraced", TroopUsageFlags.OnFoot);
             // Currently dismounted attacker.
             SetCaptainMask(perks, "_twoHandedHeadBasher", TroopUsageFlags.OnFoot);
             SetCaptainMask(perks, "_polearmPikeman", TroopUsageFlags.OnFoot);
@@ -654,9 +654,13 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_oneHandedShieldBearer", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.ShieldUser);
             Edit(perks, "_rogueryFleetFooted", primaryTroopUsageMask: TroopUsageFlags.OnFoot);
             Edit(perks, "_medicineSelfMedication", secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
-            // Horse-charge taken. No victim stance check in code.
-            Edit(perks, "_polearmSureFooted", primaryTroopUsageMask: TroopUsageFlags.Undefined);
-            Edit(perks, "_athleticsBraced", primaryTroopUsageMask: TroopUsageFlags.Undefined);
+            // Horse charge only hits troops on foot. Vanilla OnFoot on both sides; keep it.
+            Edit(perks, "_polearmSureFooted",
+                primaryTroopUsageMask: TroopUsageFlags.OnFoot,
+                secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            Edit(perks, "_athleticsBraced",
+                primaryTroopUsageMask: TroopUsageFlags.OnFoot,
+                secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
 
             // Troop effects whose code checks a class. IsInfantry is the infantry set. IsRanged is the Ranged bit,
             // so horse archers are included. !IsRanged is Melee. !IsMounted / !HasMount is On foot.
