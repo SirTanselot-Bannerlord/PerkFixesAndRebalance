@@ -29,6 +29,9 @@ Initial Nexus release. See `NEXUS.md`.
 
 - Built for Bannerlord v1.5.7 (War Sails). Fixes the game now applies itself are no longer overridden: Arr, Streamlined Operations, Smooth Operator, Accuracy Training, Rapid Development, and Shattering Blow already being naval-only.
 - Cavalry Tactics: the clan leader's +30% cavalry volunteer rate now applies. A governor who has the perk no longer applies the −50% garrison-wage number to that chance.
-- Besieged, Warlord, Famous Commander, and Deep Pockets still pay the party leader after their role labels changed. Relabeling them had stopped the payout.
-- Perk tooltips show who a bonus reaches (on foot, mounted, infantry, ranged, or a weapon) on the same line as land and sea. Captain suggestions use those tags. Sentences no longer repeat the words the tag already shows.
-- Strong Legs is marked on foot.
+- Besieged: the party leader's +50% influence from winning sieges applies again.
+- Warlord: the party leader's +30% influence from battles applies again.
+- Famous Commander: the party leader's +50% renown from battles applies again.
+- Deep Pockets: the party leader's −20% bandit troop wages applies again.
+- Perk tooltips add on foot, mounted, infantry, ranged, or weapon on the land/sea line. Captain suggestions follow those tags. Repeated troop and land/sea words were removed from the sentences.
+- Strong Legs: −50% fall damage and +100% kick damage are marked on foot.

@@ -40,7 +40,10 @@ This mod aims to address all the issues listed above and make perks more consist
 - **On The March [Engineering, 150], Great Leader [Leadership, 225], Enemy of the Wood [Mariner, 100], Commodore [Shipmaster, 275]:** Also work for a party that is not in an army, using that party's leader.
 - **Gilded Purse [Boatswain, 100], Popular Captain [Boatswain, 175], Port Authority / Blessings of the Sea [Boatswain, 200], Shipwright's Hand [Boatswain, 225], Merchant Fleet [Boatswain, 250]:** Moved from party leader to first mate where the effect belongs.
 - **Unflinching / Shore Master [Shipmaster, 175], Fleet Commander [Shipmaster, 200], Stormrider / Master and Commander [Shipmaster, 225]:** Ship-handling / ship-limit effects moved from party leader to navigator (troop XP halves stay with the leader).
-- **Besieged [Tactics, 225], Warlord [Charm, 50], Famous Commander [Leadership, 100], Deep Pockets [Roguery, 50]:** Still pay the party leader after the role label change.
+- **Besieged [Tactics, 225]:** Party leader +50% influence from winning sieges applies again.
+- **Warlord [Charm, 50]:** Party leader +30% influence from battles applies again.
+- **Famous Commander [Leadership, 100]:** Party leader +50% renown from battles applies again.
+- **Deep Pockets [Roguery, 50]:** Party leader −20% bandit troop wages applies again.
 
 **Magnitude sliders (MCM)**
 
