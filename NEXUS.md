@@ -27,6 +27,7 @@ This mod aims to address all the issues listed above and make perks more consist
 **Broken perks that start working (on by default)**
 
 - **Special Arrows [Boatswain, 125]:** +40% fire-arrow damage to enemy sails (instead of a flat +5) and comes from the first mate (instead of the captain).
+- **Cavalry Tactics [Riding, 225]:** The clan leader's +30% cavalry volunteer rate now applies. A governor with the perk no longer applies the −50% garrison-wage figure to that chance.
 
 **Role and ownership fixes (on by default)**
 
@@ -39,6 +40,7 @@ This mod aims to address all the issues listed above and make perks more consist
 - **On The March [Engineering, 150], Great Leader [Leadership, 225], Enemy of the Wood [Mariner, 100], Commodore [Shipmaster, 275]:** Also work for a party that is not in an army, using that party's leader.
 - **Gilded Purse [Boatswain, 100], Popular Captain [Boatswain, 175], Port Authority / Blessings of the Sea [Boatswain, 200], Shipwright's Hand [Boatswain, 225], Merchant Fleet [Boatswain, 250]:** Moved from party leader to first mate where the effect belongs.
 - **Unflinching / Shore Master [Shipmaster, 175], Fleet Commander [Shipmaster, 200], Stormrider / Master and Commander [Shipmaster, 225]:** Ship-handling / ship-limit effects moved from party leader to navigator (troop XP halves stay with the leader).
+- **Besieged [Tactics, 225], Warlord [Charm, 50], Famous Commander [Leadership, 100], Deep Pockets [Roguery, 50]:** Still pay the party leader after the role label change.
 
 **Magnitude sliders (MCM)**
 
@@ -59,10 +61,12 @@ This mod aims to address all the issues listed above and make perks more consist
 **Captain scoring (order-of-battle suggestions)**
 
 - **Flexible Fighter [Throwing, 50]:** Horse-archer formations score this perk by default. Land-only and naval-only suggestions are vanilla's.
+- Suggestions follow who the bonus pays: on foot, mounted, infantry, ranged, or a weapon.
 
 **Tooltip clarifications (on by default)**
 
 - Clearer text for when captain bonuses apply, which quiver types get ammo, auto-resolve-only effects, and role labels that did not match the code (for example Warlord, Famous Commander, Rogue Extraordinaire, Immortal Charm, Improviser). No gameplay change by itself. Turn off if another mod edits the same strings.
+- Each bonus names who it reaches (on foot, mounted, infantry, ranged, or a weapon) on the land/sea line. Sentences no longer repeat those words.
 
 **XP fixes (always on)**
 
@@ -76,7 +80,7 @@ This mod aims to address all the issues listed above and make perks more consist
 
 ### Requirements
 
-Bannerlord v1.4.8. Tested with Harmony v2.4.2, ButterLib v2.12.0, UIExtenderEx v2.13.3, MCM v5.12.3.
+Bannerlord v1.5.7. Tested with Harmony v2.4.2, ButterLib v2.12.0, UIExtenderEx v2.13.3, MCM v5.12.3.
 
 ### Compatibility
 

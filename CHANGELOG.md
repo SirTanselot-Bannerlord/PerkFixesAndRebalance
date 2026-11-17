@@ -24,3 +24,11 @@ Initial Nexus release. See `NEXUS.md`.
 ## 1.0.4
 
 - MCM sliders for **Price of Loyalty** (Steward 275: % per Steward point, vanilla 0.5, range 0.05–1) and **Mighty Blow** (Athletics 275: personal HP per Athletics above 250, vanilla 1, range 0.05–2). Same style as Minister of Health.
+
+## 1.0.5
+
+- Built for Bannerlord v1.5.7 (War Sails). Fixes the game now applies itself are no longer overridden: Arr, Streamlined Operations, Smooth Operator, Accuracy Training, Rapid Development, and Shattering Blow already being naval-only.
+- Cavalry Tactics: the clan leader's +30% cavalry volunteer rate now applies. A governor who has the perk no longer applies the −50% garrison-wage number to that chance.
+- Besieged, Warlord, Famous Commander, and Deep Pockets still pay the party leader after their role labels changed. Relabeling them had stopped the payout.
+- Perk tooltips show who a bonus reaches (on foot, mounted, infantry, ranged, or a weapon) on the same line as land and sea. Captain suggestions use those tags. Sentences no longer repeat the words the tag already shows.
+- Strong Legs is marked on foot.
