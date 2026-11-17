@@ -75,6 +75,11 @@ namespace PerkFixesAndRebalance
                 Edit(perks, "_bowDeepQuivers",
                     primaryDescription: "{=PFx_DeepQuiversA}{VALUE} extra arrows per bow quiver.",
                     secondaryDescription: "{=PFx_DeepQuiversB}{VALUE} extra arrow per bow quiver to troops in your party.");
+                // Add 0.25 prints as "+0.3" and the vanilla sentence adds "%". State the 25 directly.
+                Edit(perks, "_throwingRunningThrow",
+                    primaryDescription: "{=PFx_RunningThrow}Heroes add 25% of speed gained from moving to the throw.");
+                Edit(perks, "_throwingKnockOff",
+                    primaryDescription: "{=PFx_KnockOffDismount}Thrown weapons can dismount, ignoring 25% of maximum hit points as dismount resistance.");
                 foreach ((string field, string text) in CaptainTexts)
                 {
                     EditCaptain(perks, field, text);

@@ -26,6 +26,8 @@
     <string id="PFx_Sheriff" text="{VALUE}% damage against troops on foot by troops in your formation." />
     <string id="PFx_HammerBolts" text="{VALUE}% damage by troops in your formation. Doesn't apply to shields." />
     <string id="PFx_KnockOff" text="{VALUE}% damage against mounted troops and their mounts by troops in your formation." />
+    <string id="PFx_KnockOffDismount" text="Thrown weapons can dismount, ignoring 25% of maximum hit points as dismount resistance." />
+    <string id="PFx_RunningThrow" text="Heroes add 25% of speed gained from moving to the throw." />
     <string id="PFx_HorseArcher" text="{VALUE}% ranged damage by troops in your formation." />
     <string id="PFx_ThunderousCharge" text="{VALUE}% battle morale penalty to enemies from weapon kills by troops in your formation. Horse charge kills don't count." />
     <string id="PFx_Fury" text="{VALUE}% weapon handling to troops in your formation." />
