@@ -22,6 +22,7 @@ namespace PerkFixesAndRebalance
         private const string MovementSpeed = Battle + "|{=PFx_McmGroup_MovementSpeed}Movement speed";
         private const string SkillBonuses = Battle + "|{=PFx_McmGroup_SkillBonuses}Captain skill bonuses for all troops";
         private const string Athletics = Battle + "|{=PFx_McmGroup_Athletics}Athletics";
+        private const string WarriorsMight = Battle + "|{=PFx_McmGroup_WarriorsMight}Warrior's Might (Mariner, 250)";
         private const string VanillaNoHorse = " Vanilla skips any troop with a horse in its equipment, so cavalry and horse archers never get it, even on foot.";
         private const string Campaign = "{=PFx_McmGroup_Campaign}Campaign";
         private const string Crossbow = Campaign + "|{=PFx_McmGroup_Crossbow}Crossbow";
@@ -62,7 +63,7 @@ namespace PerkFixesAndRebalance
         public int ShatteringArmorPenetration { get; set; } = 25;
 
         [SettingPropertyBool("{=PFx_Mcm_VandalTwoHandedOnly}Two-handed weapons only", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_VandalTwoHandedOnly_Hint}The armor penetration only applies to two-handed weapon attacks. Vanilla applies it to every attack, like a general bonus rather than a Two Handed one." + LoadNote)]
+            HintText = "{=PFx_Mcm_VandalTwoHandedOnly_Hint}Heroes get the armor penetration only with two-handed weapons. Regular troops, including troops given the perk by RBM, keep vanilla: every attack." + LoadNote)]
         [SettingPropertyGroup(Vandal, GroupOrder = 1)]
         public bool VandalTwoHandedOnly { get; set; } = true;
 
@@ -70,6 +71,11 @@ namespace PerkFixesAndRebalance
             HintText = "{=PFx_Mcm_VandalArmorPenetration_Hint}Armor penetration from Vandal. Vanilla is 25." + LoadNote)]
         [SettingPropertyGroup(Vandal)]
         public int VandalArmorPenetration { get; set; } = 25;
+
+        [SettingPropertyBool("{=PFx_Mcm_WarriorsMightOnLand}Melee damage on land", Order = 0, RequireRestart = false,
+            HintText = "{=PFx_Mcm_WarriorsMightOnLand_Hint}The personal melee damage also applies in land battles. Vanilla only applies it in naval battles. The captain throwing bonus stays naval." + LoadNote)]
+        [SettingPropertyGroup(WarriorsMight, GroupOrder = 4)]
+        public bool WarriorsMightOnLand { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_ShieldMovementSpeedFix}Movement speed perks work while holding a shield", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_ShieldMovementSpeedFix_Hint}Vanilla skips these while a troop has a shield in its off hand: captain Morning Exercise, Shield Bearer, Fleet of Foot, Reckless Charge, Footwork, Form Fitting Armor and Sprint, and personal Morning Exercise and Self Medication. This applies them with a shield too." + LoadNote)]

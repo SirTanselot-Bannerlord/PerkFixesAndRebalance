@@ -130,6 +130,7 @@
     <string id="PFx_McmGroup_Trade" text="Trade" />
     <string id="PFx_McmGroup_Medicine" text="Medicine" />
     <string id="PFx_McmGroup_Athletics" text="Athletics" />
+    <string id="PFx_McmGroup_WarriorsMight" text="Warrior's Might (Mariner, 250)" />
     <string id="PFx_McmGroup_Engineering" text="Engineering" />
     <string id="PFx_McmGroup_Tactics" text="Tactics" />
     <string id="PFx_McmGroup_ArmyCommander" text="Army commander" />
@@ -141,7 +142,10 @@
     <string id="PFx_Mcm_ShatteringArmorPenetration" text="Armor penetration %" />
     <string id="PFx_Mcm_ShatteringArmorPenetration_Hint" text="Armor penetration from each perk, personal and captain. Vanilla is 50. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_VandalTwoHandedOnly" text="Two-handed weapons only" />
-    <string id="PFx_Mcm_VandalTwoHandedOnly_Hint" text="The armor penetration only applies to two-handed weapon attacks. Vanilla applies it to every attack, like a general bonus rather than a Two Handed one. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_VandalTwoHandedOnly_Hint" text="Heroes get the armor penetration only with two-handed weapons. Regular troops, including troops given the perk by RBM, keep vanilla: every attack. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_VandalSplit" text="{VALUE}% armor penetration with two-handed weapons for heroes, and with every attack for troops." />
+    <string id="PFx_Mcm_WarriorsMightOnLand" text="Melee damage on land" />
+    <string id="PFx_Mcm_WarriorsMightOnLand_Hint" text="The personal melee damage also applies in land battles. Vanilla only applies it in naval battles. The captain throwing bonus stays naval. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_VandalArmorPenetration" text="Armor penetration %" />
     <string id="PFx_Mcm_VandalArmorPenetration_Hint" text="Armor penetration from Vandal. Vanilla is 25. Applies when you click Done, or when a game is loaded." />
     <string id="PFx_Mcm_ShieldMovementSpeedFix" text="Movement speed perks work while holding a shield" />

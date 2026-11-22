@@ -4,6 +4,7 @@ using System.Reflection;
 using HarmonyLib;
 using Helpers;
 using SandBox.GameComponents;
+using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.CharacterDevelopment;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
@@ -11,7 +12,8 @@ using TaleWorlds.MountAndBlade;
 namespace PerkFixesAndRebalance
 {
     /// <summary>
-    /// Vandal only counts for two-handed weapons. Both strike models apply it inside CalculateAdjustedArmorForBlow,
+    /// Vandal's armor penetration is two-handed only for heroes. Regular troops keep the vanilla bonus on every
+    /// attack, which is what RBM's troop perks need. Both strike models apply it inside CalculateAdjustedArmorForBlow,
     /// and the naval model calls the Sandbox model first, so the flag is saved and restored for nesting.
     /// </summary>
     [HarmonyPatch]
@@ -51,9 +53,10 @@ namespace PerkFixesAndRebalance
     [HarmonyPatch(typeof(PerkHelper), nameof(PerkHelper.AddPerkBonusForCharacter))]
     internal static class ArmorPenetrationCharacterBonusPatch
     {
-        private static bool Prefix(PerkObject perk, bool isPrimaryBonus)
+        private static bool Prefix(PerkObject perk, CharacterObject character, bool isPrimaryBonus)
         {
-            return !(isPrimaryBonus && ArmorPenetrationScopePatch.IsSuppressed(perk));
+            return !(isPrimaryBonus && ArmorPenetrationScopePatch.IsSuppressed(perk)
+                && (character == null || character.IsHero));
         }
     }
 

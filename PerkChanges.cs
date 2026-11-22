@@ -25,6 +25,8 @@ namespace PerkFixesAndRebalance
 
         // Set at load (null when the change is off) so combat and wage code match the descriptions if MCM is toggled mid-game.
         public static PerkObject RestrictedVandal { get; private set; }
+        public static PerkObject WarriorsMight { get; private set; }
+        public static bool WarriorsMightOnLand { get; private set; }
         public static PerkObject RestrictedPickedShots { get; private set; }
         public static bool ShieldMovementSpeedFix { get; private set; }
         public static bool FormFittingArmorOnce { get; private set; }
@@ -57,9 +59,19 @@ namespace PerkFixesAndRebalance
             RestrictedVandal = null;
             if (s.VandalTwoHandedOnly || s.VandalArmorPenetration != VanillaVandalPercent)
             {
-                PerkObject vandal = Edit(perks, "_twoHandedVandal", primaryBonus: s.VandalArmorPenetration / 100f,
-                    primaryTroopUsageMask: s.VandalTwoHandedOnly ? TroopUsageFlags.TwoHandedUser : (TroopUsageFlags?)null);
+                PerkObject vandal = Edit(perks, "_twoHandedVandal",
+                    primaryDescription: s.VandalTwoHandedOnly
+                        ? "{=PFx_VandalSplit}{VALUE}% armor penetration with two-handed weapons for heroes, and with every attack for troops."
+                        : "{=u57OuUZR}{VALUE}% armor penetration with your attacks.",
+                    primaryBonus: s.VandalArmorPenetration / 100f,
+                    primaryTroopUsageMask: s.VandalTwoHandedOnly ? TroopUsageFlags.TwoHandedUser : TroopUsageFlags.Any);
                 RestrictedVandal = s.VandalTwoHandedOnly ? vandal : null;
+            }
+            else
+            {
+                Edit(perks, "_twoHandedVandal",
+                    primaryDescription: "{=u57OuUZR}{VALUE}% armor penetration with your attacks.",
+                    primaryTroopUsageMask: TroopUsageFlags.Any);
             }
 
             bool clarify = s.ClarifyPerkDescriptions;
@@ -266,6 +278,8 @@ namespace PerkFixesAndRebalance
         {
             _navalPerks = perks;
             PerkFixesAndRebalanceSettings s = Settings.Current;
+            WarriorsMight = Get(perks, "_warriorsMight");
+            WarriorsMightOnLand = s.WarriorsMightOnLand && WarriorsMight != null;
 
             // Vanilla is already naval-only. The slider only changes the percent and leaves that flag alone.
             if (s.ShatteringArmorPenetration != VanillaShatteringPercent)
