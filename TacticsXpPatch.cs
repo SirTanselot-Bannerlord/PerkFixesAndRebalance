@@ -33,6 +33,24 @@ namespace PerkFixesAndRebalance
 
             return commander?.PartyBelongedTo;
         }
+
+        internal static bool IsNavalBattle(MobileParty party)
+        {
+            if (party?.MapEvent != null && party.MapEvent.IsNavalMapEvent)
+            {
+                return true;
+            }
+
+            Mission mission = Mission.Current;
+            return mission != null && (mission.IsNavalBattle || mission.IsNavalRaidBattle);
+        }
+
+        /// <summary>Same amount as vanilla land auto-resolve: Ceiling(2% of the killed troop's XP reward).</summary>
+        internal static int XpForKill(CharacterObject troop)
+        {
+            int reward = Campaign.Current.Models.PartyTrainingModel.GetXpReward(troop);
+            return MathF.Ceiling(0.02f * reward);
+        }
     }
 
     [HarmonyPatch(typeof(BattleAgentLogic), "EnemyHitReward")]
@@ -75,19 +93,44 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            // Match OnSimulationCombatKill: no Tactics from naval map events.
-            if (party.MapEvent != null && party.MapEvent.IsNavalMapEvent)
+            // Vanilla sim grants no Tactics XP from naval map events. The option uses the land amount instead.
+            if (TacticsXp.IsNavalBattle(party) && !Settings.Current.TacticsXpFromSeaBattles)
             {
                 return;
             }
 
-            int reward = Campaign.Current.Models.PartyTrainingModel.GetXpReward(affectedCharacter);
-            int desired = MathF.Ceiling(0.02f * reward);
+            int desired = TacticsXp.XpForKill(affectedCharacter);
             // Vanilla already applied Ceiling(0.02 * 1) = 1 when commander had a party.
             int extra = desired - (vanillaGranted ? 1 : 0);
             if (extra > 0)
             {
                 SkillLevelingManager.OnTacticsUsed(party, extra);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Land auto-resolve grants Tactics XP in OnSimulationCombatKill and skips naval map events. With the option on,
+    /// a naval kill pays the party leader the same amount. Mariner XP from NavalSkillLevellingManager is left alone.
+    /// </summary>
+    [HarmonyPatch(typeof(DefaultSkillLevelingManager), nameof(DefaultSkillLevelingManager.OnSimulationCombatKill))]
+    internal static class TacticsXpNavalSimulationPatch
+    {
+        private static void Postfix(CharacterObject affectedCharacter, PartyBase commanderParty)
+        {
+            if (!Settings.Current.TacticsXpFromSeaBattles || affectedCharacter == null
+                || commanderParty == null || !commanderParty.IsMobile
+                || commanderParty.MapEvent == null || !commanderParty.MapEvent.IsNavalMapEvent
+                || commanderParty.LeaderHero == null
+                || commanderParty.LeaderHero == affectedCharacter.HeroObject)
+            {
+                return;
+            }
+
+            int xp = TacticsXp.XpForKill(affectedCharacter);
+            if (xp > 0)
+            {
+                SkillLevelingManager.OnTacticsUsed(commanderParty.MobileParty, xp);
             }
         }
     }

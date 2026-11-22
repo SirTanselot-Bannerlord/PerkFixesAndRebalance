@@ -161,6 +161,11 @@ namespace PerkFixesAndRebalance
         [SettingPropertyGroup(Tactics, GroupOrder = 5)]
         public bool TacticalMasteryPartyLeader { get; set; } = true;
 
+        [SettingPropertyBool("{=PFx_Mcm_TacticsXpFromSeaBattles}Tactics XP from sea battles", Order = 1, RequireRestart = false,
+            HintText = "{=PFx_Mcm_TacticsXpFromSeaBattles_Hint}Sea battles grant Tactics XP the same way land battles do. Auto-resolve pays 2% of the killed troop's XP reward. A battle you fight pays that same amount for a fatal troop kill. Mariner XP from sea battles stays. Off leaves sea auto-resolve with no Tactics XP, and a sea battle you fight at 1 Tactics XP per hit." + LoadNote)]
+        [SettingPropertyGroup(Tactics)]
+        public bool TacticsXpFromSeaBattles { get; set; }
+
         [SettingPropertyBool("{=PFx_Mcm_ArmyCommanderPerksWhenAlone}Army commander perks apply without an army", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_ArmyCommanderPerksWhenAlone_Hint}On The March, Great Leader (battle-start morale), Enemy of the Wood, and Commodore also work for a party that is not in an army, using that party's leader. Does not invent a commander for ad-hoc multi-party battles. Encirclement combat is already party leader; its cohesion discount still needs a real army." + LoadNote)]
         [SettingPropertyGroup(ArmyCommander, GroupOrder = 6)]
