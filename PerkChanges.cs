@@ -36,6 +36,7 @@ namespace PerkFixesAndRebalance
         public static bool LeaderOrRoleHero { get; private set; }
         public static bool TacticsBattleEffects { get; private set; }
         public static bool TacticalMasteryPartyLeader { get; private set; }
+        public static bool TacticsSeaDamageHalf { get; private set; }
         public static bool ArmyCommanderPerksWhenAlone { get; private set; }
         public static bool ArtisanCommunityQuartermaster { get; private set; }
         public static bool MasterworkEngineerSkill { get; private set; }
@@ -120,6 +121,7 @@ namespace PerkFixesAndRebalance
             LeaderOrRoleHero = s.LeaderOrRoleHero;
             TacticsBattleEffects = s.TacticsBattleEffects;
             TacticalMasteryPartyLeader = s.TacticalMasteryPartyLeader;
+            TacticsSeaDamageHalf = s.TacticsSeaDamageHalf;
             ArmyCommanderPerksWhenAlone = s.ArmyCommanderPerksWhenAlone;
             // Vanilla-accurate autoresolve wording under Clarify; experimental battle-mirror notes override when that option is on
             // (even if Clarify is off, so the MCM change is visible in tooltips).
@@ -201,7 +203,43 @@ namespace PerkFixesAndRebalance
                 // Vanilla leaves the wage side empty while the sentence says ranged troops. Hit points are already Ranged.
                 Edit(perks, "_crossbowPickedShots", primaryTroopUsageMask: TroopUsageFlags.Ranged);
             }
+
+            ApplyTacticsSeaDamageEnvironments(perks, TacticsSeaDamageHalf);
         }
+
+        /// <summary>
+        /// These primaries are auto-resolve damage and land-only. NavalReduced is a flat half at sea, which sim already
+        /// applies when it passes the battle environment. Counter Offensive's secondary is the same kind of damage.
+        /// Captain secondaries stay land-only. Pre-battle Maneuvers is not flagged: sim adds the full skill gap once
+        /// the perk counts as present.
+        /// </summary>
+        private static void ApplyTacticsSeaDamageEnvironments(DefaultPerks perks, bool halfAtSea)
+        {
+            PerkObject.EffectEnvironment environment = halfAtSea
+                ? PerkObject.EffectEnvironment.NavalReduced
+                : PerkObject.EffectEnvironment.LandOnly;
+            foreach (string field in TacticsSeaDamagePrimary)
+            {
+                Edit(perks, field, primaryEffectEnvironment: environment);
+            }
+
+            Edit(perks, "_tacticsCounteroffensive",
+                primaryEffectEnvironment: environment,
+                secondaryEffectEnvironment: environment);
+        }
+
+        private static readonly string[] TacticsSeaDamagePrimary =
+        {
+            "_tacticsTightFormations",
+            "_tacticsLooseFormations",
+            "_tacticsExtendedSkirmish",
+            "_tacticsDecisiveBattle",
+            "_tacticsLawKeeper",
+            "_tacticsCoaching",
+            "_tacticsEliteReserves",
+            "_tacticsEncirclement",
+            "_tacticsBesieged",
+        };
 
         /// <summary>
         /// Role headers that do not match how the game reads the perk. Sites that call GetPerkValue on the leader

@@ -415,4 +415,34 @@ namespace PerkFixesAndRebalance
             __result.AddFactor(TacticsBattle.TrustedCommanderBattle, DefaultPerks.Leadership.TrustedCommander.Name);
         }
     }
+
+    /// <summary>
+    /// Pre Battle Maneuvers adds the full Tactics gap once HasPerk passes. NavalReduced would make HasPerk pass and
+    /// then pay the full land amount, so the perk stays land-only and this adds half while at sea.
+    /// </summary>
+    [HarmonyPatch(typeof(DefaultCombatSimulationModel), "GetPartyBattleAdvantage")]
+    internal static class TacticsSeaPreBattlePatch
+    {
+        private static void Postfix(MapEvent mapEvent, PartyBase party, PartyBase opposingParty, ref ExplainedNumber __result)
+        {
+            if (!PerkChanges.TacticsSeaDamageHalf || mapEvent == null || !mapEvent.IsNavalMapEvent
+                || party == null || !party.IsMobile || opposingParty == null || !opposingParty.IsMobile)
+            {
+                return;
+            }
+
+            Hero leader = party.LeaderHero;
+            Hero other = opposingParty.LeaderHero;
+            if (leader == null || other == null || !leader.GetPerkValue(DefaultPerks.Tactics.PreBattleManeuvers))
+            {
+                return;
+            }
+
+            int diff = leader.GetSkillValue(DefaultSkills.Tactics) - other.GetSkillValue(DefaultSkills.Tactics);
+            if (diff > 0)
+            {
+                __result.Add(diff * DefaultPerks.Tactics.PreBattleManeuvers.SecondaryBonus * 0.5f);
+            }
+        }
+    }
 }

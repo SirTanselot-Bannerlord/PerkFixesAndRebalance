@@ -166,6 +166,11 @@ namespace PerkFixesAndRebalance
         [SettingPropertyGroup(Tactics)]
         public bool TacticsXpFromSeaBattles { get; set; }
 
+        [SettingPropertyBool("{=PFx_Mcm_TacticsSeaDamageHalf}Tactics auto-resolve damage at half strength at sea", Order = 2, RequireRestart = false,
+            HintText = "{=PFx_Mcm_TacticsSeaDamageHalf_Hint}Land-only Tactics auto-resolve damage instead applies at half strength at sea, same as Tactical Mastery. Tooltips say Reduced effect at sea. Captain effects stay land-only. Pre-battle Maneuvers' battle advantage is halved at sea too. The Tactics skill's own battle advantage stays land-only." + LoadNote)]
+        [SettingPropertyGroup(Tactics)]
+        public bool TacticsSeaDamageHalf { get; set; }
+
         [SettingPropertyBool("{=PFx_Mcm_ArmyCommanderPerksWhenAlone}Army commander perks apply without an army", Order = 0, RequireRestart = false,
             HintText = "{=PFx_Mcm_ArmyCommanderPerksWhenAlone_Hint}On The March, Great Leader (battle-start morale), Enemy of the Wood, and Commodore also work for a party that is not in an army, using that party's leader. Does not invent a commander for ad-hoc multi-party battles. Encirclement combat is already party leader; its cohesion discount still needs a real army." + LoadNote)]
         [SettingPropertyGroup(ArmyCommander, GroupOrder = 6)]
