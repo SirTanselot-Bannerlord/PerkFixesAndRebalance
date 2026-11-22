@@ -220,10 +220,10 @@ namespace PerkFixesAndRebalance
         }
 
         /// <summary>
-        /// These primaries are auto-resolve damage and land-only. NavalReduced is a flat half at sea, which sim already
-        /// applies when it passes the battle environment. Counter Offensive's secondary is the same kind of damage.
-        /// Captain secondaries stay land-only. Tight Formations stays land-only: it is infantry against cavalry.
-        /// Pre-battle Maneuvers is not flagged: sim adds the full skill gap once the perk counts as present.
+        /// These primaries are auto-resolve damage that can occur in a sea battle. NavalReduced is a flat half at sea.
+        /// Counter Offensive's secondary is the same kind of damage. Field battles exist at sea, so that primary stays in.
+        /// Cavalry, named land terrain, and sieges stay land-only, including after an earlier build tagged them.
+        /// Captain secondaries stay land-only. Pre-battle Maneuvers is not flagged: sim adds the full skill gap once the perk counts as present.
         /// </summary>
         private static void ApplyTacticsSeaDamageEnvironments(DefaultPerks perks, bool halfAtSea)
         {
@@ -238,19 +238,28 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_tacticsCounteroffensive",
                 primaryEffectEnvironment: environment,
                 secondaryEffectEnvironment: environment);
-            // Infantry against cavalry. No horses at sea, so a previous "reduced at sea" tag is put back.
-            Edit(perks, "_tacticsTightFormations", primaryEffectEnvironment: PerkObject.EffectEnvironment.LandOnly);
+
+            // Put back a tag from an earlier build. These conditions do not happen at sea.
+            foreach (string field in TacticsSeaDamageStaysLand)
+            {
+                Edit(perks, field, primaryEffectEnvironment: PerkObject.EffectEnvironment.LandOnly);
+            }
         }
 
         private static readonly string[] TacticsSeaDamagePrimary =
         {
             "_tacticsLooseFormations",
-            "_tacticsExtendedSkirmish",
-            "_tacticsDecisiveBattle",
             "_tacticsLawKeeper",
             "_tacticsCoaching",
             "_tacticsEliteReserves",
             "_tacticsEncirclement",
+        };
+
+        private static readonly string[] TacticsSeaDamageStaysLand =
+        {
+            "_tacticsTightFormations",
+            "_tacticsExtendedSkirmish",
+            "_tacticsDecisiveBattle",
             "_tacticsBesieged",
         };
 

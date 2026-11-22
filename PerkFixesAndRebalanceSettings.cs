@@ -173,7 +173,7 @@ namespace PerkFixesAndRebalance
         public bool TacticsXpFromSeaBattles { get; set; }
 
         [SettingPropertyBool("{=PFx_Mcm_TacticsSeaDamageHalf}Tactics damage at half strength at sea", Order = 2, RequireRestart = false,
-            HintText = "{=PFx_Mcm_TacticsSeaDamageHalf_Hint}Land-only Tactics damage applies at half strength at sea, in auto-resolve and in battles you fight when that option is on. Fought battles use half of their land rate, including the per-point Tactics damage. Tooltips say Reduced effect at sea. Tight Formations stays land-only: it is infantry against cavalry. Captain effects stay land-only. Vanilla's Tactics battle-advantage effect stays off at sea in auto-resolve." + LoadNote)]
+            HintText = "{=PFx_Mcm_TacticsSeaDamageHalf_Hint}Land-only Tactics damage applies at half strength at sea, in auto-resolve and in battles you fight when that option is on. Fought battles use half of their land rate, including the per-point Tactics damage. Tooltips say Reduced effect at sea. These stay land-only: Tight Formations (infantry against cavalry), Extended Skirmish and Decisive Battle (land terrain), and Besieged (sieges). Captain effects stay land-only. Vanilla's Tactics battle-advantage effect stays off at sea in auto-resolve." + LoadNote)]
         [SettingPropertyGroup(Tactics)]
         public bool TacticsSeaDamageHalf { get; set; }
 

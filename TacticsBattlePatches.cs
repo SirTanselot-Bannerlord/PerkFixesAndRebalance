@@ -17,8 +17,8 @@ namespace PerkFixesAndRebalance
 {
     /// <summary>
     /// Experimental: mirror party-leader auto-resolve Tactics (and related) damage into commanded battles at the
-    /// agreed fractions. Most effects are land-only unless Tactics damage at half strength at sea is on, in which case
-    /// a sea battle uses half the land fought rate. Tactical Mastery is always half at sea. Captain effects stay vanilla.
+    /// agreed fractions. With Tactics damage at half strength at sea, a sea battle pays half for the perks that can
+    /// occur there. Cavalry, land terrain, and sieges stay off. Tactical Mastery is always half at sea. Captain effects stay vanilla.
     /// </summary>
     internal static class TacticsBattle
     {
@@ -43,8 +43,8 @@ namespace PerkFixesAndRebalance
                 : null;
 
         /// <summary>
-        /// HasPerk is false at sea for a land-only effect. With the sea option on, the owner still counts so the
-        /// fought-battle mirror can pay half.
+        /// HasPerk is false at sea for a land-only effect. With the sea option on, only the perks that can occur in a
+        /// sea battle still count, so the fought-battle mirror can pay half. Cavalry, land terrain, and sieges do not.
         /// </summary>
         internal static bool Has(MobileParty party, PerkObject perk, bool secondary = false)
         {
@@ -53,7 +53,7 @@ namespace PerkFixesAndRebalance
                 return true;
             }
 
-            if (!PerkChanges.TacticsSeaDamageHalf || !IsNavalBattleContext(party) || PerkOwner == null)
+            if (!PerkChanges.TacticsSeaDamageHalf || !IsNavalBattleContext(party) || !SeaHalfPerk(perk, secondary) || PerkOwner == null)
             {
                 return false;
             }
@@ -68,6 +68,27 @@ namespace PerkFixesAndRebalance
                 && role == PartyRole.ArmyCommander
                 && party.Army == null
                 && (party.LeaderHero?.GetPerkValue(perk) ?? false);
+        }
+
+        /// <summary>
+        /// Party-leader damage that is not tied to cavalry, a named land terrain, or a siege.
+        /// Pre-battle Maneuvers stays untagged and is halved by hand, because the sim pays the full gap once the perk counts.
+        /// </summary>
+        private static bool SeaHalfPerk(PerkObject perk, bool secondary)
+        {
+            if (perk == DefaultPerks.Tactics.LooseFormations || perk == DefaultPerks.Tactics.LawKeeper
+                || perk == DefaultPerks.Tactics.Coaching || perk == DefaultPerks.Tactics.EliteReserves
+                || perk == DefaultPerks.Tactics.Encirclement)
+            {
+                return !secondary;
+            }
+
+            if (perk == DefaultPerks.Tactics.Counteroffensive)
+            {
+                return true;
+            }
+
+            return perk == DefaultPerks.Tactics.PreBattleManeuvers && secondary;
         }
 
         internal static bool IsLandBattleContext(MobileParty party)
@@ -204,8 +225,9 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            // Without the sea option, a naval fight keeps only Tactical Mastery at half. With it, the land set is
-            // paid at half of the fought-battle rate. MasteryFactor already includes that sea half.
+            // Without the sea option, a naval fight keeps only Tactical Mastery at half. With it, damage that can
+            // happen at sea is paid at half the fought rate. Cavalry, land terrain, and sieges are skipped.
+            // MasteryFactor already includes its own sea half.
             bool seaHalf = !land && PerkChanges.TacticsSeaDamageHalf;
             if (!land && !seaHalf)
             {
@@ -231,13 +253,14 @@ namespace PerkFixesAndRebalance
             TerrainType terrain = Campaign.Current != null
                 ? Campaign.Current.MapSceneWrapper.GetFaceTerrainType(striker.CurrentNavigationFace)
                 : TerrainType.Plain;
-            if ((terrain == TerrainType.Snow || terrain == TerrainType.Forest)
+            // Snow, forest, plains, steppe, and desert are land. Sea faces are open sea and coastal sea.
+            if (!seaHalf && (terrain == TerrainType.Snow || terrain == TerrainType.Forest)
                 && TacticsBattle.Has(striker, DefaultPerks.Tactics.ExtendedSkirmish))
             {
                 factor += DefaultPerks.Tactics.ExtendedSkirmish.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
-            if ((terrain == TerrainType.Plain || terrain == TerrainType.Steppe || terrain == TerrainType.Desert)
+            if (!seaHalf && (terrain == TerrainType.Plain || terrain == TerrainType.Steppe || terrain == TerrainType.Desert)
                 && TacticsBattle.Has(striker, DefaultPerks.Tactics.DecisiveBattle))
             {
                 factor += DefaultPerks.Tactics.DecisiveBattle.PrimaryBonus * TacticsBattle.SituationalScale;
@@ -268,23 +291,24 @@ namespace PerkFixesAndRebalance
             bool struckIsDefender = battle != null && IsOnSide(battle, struck, BattleSideEnum.Defender);
             bool strikerIsAttacker = battle != null && !struckIsDefender;
 
-            if (battle != null && battle.IsSiegeAssault && strikerIsAttacker && TacticsBattle.Has(striker, DefaultPerks.Tactics.Besieged))
+            // Siege assaults are on land. A blockade is a different battle and does not use this perk.
+            if (!seaHalf && battle != null && battle.IsSiegeAssault && strikerIsAttacker && TacticsBattle.Has(striker, DefaultPerks.Tactics.Besieged))
             {
                 factor += DefaultPerks.Tactics.Besieged.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
-            if (struckIsDefender && TacticsBattle.Has(striker, DefaultPerks.Scouting.Vanguard))
+            if (!seaHalf && struckIsDefender && TacticsBattle.Has(striker, DefaultPerks.Scouting.Vanguard))
             {
                 factor += DefaultPerks.Scouting.Vanguard.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
-            if (battle != null && (battle.IsSiegeOutside || battle.IsSallyOut) && strikerIsAttacker
+            if (!seaHalf && battle != null && (battle.IsSiegeOutside || battle.IsSallyOut) && strikerIsAttacker
                 && TacticsBattle.Has(striker, DefaultPerks.Scouting.Rearguard, secondary: true))
             {
                 factor += DefaultPerks.Scouting.Rearguard.SecondaryBonus * TacticsBattle.SituationalScale;
             }
 
-            if (battle != null && battle.IsSallyOut && struckIsDefender
+            if (!seaHalf && battle != null && battle.IsSallyOut && struckIsDefender
                 && TacticsBattle.Has(striker, DefaultPerks.Scouting.Vanguard, secondary: true))
             {
                 factor += DefaultPerks.Scouting.Vanguard.SecondaryBonus * TacticsBattle.SituationalScale;
@@ -296,12 +320,12 @@ namespace PerkFixesAndRebalance
                 factor += TacticsBattle.CounterOffensiveBattle;
             }
 
-            if (battle != null && battle.IsSiegeAssault && strikerIsAttacker && TacticsBattle.Has(striker, DefaultPerks.Tactics.OnTheMarch))
+            if (!seaHalf && battle != null && battle.IsSiegeAssault && strikerIsAttacker && TacticsBattle.Has(striker, DefaultPerks.Tactics.OnTheMarch))
             {
                 factor += TacticsBattle.OnTheMarchSiegeAttack;
             }
 
-            if (struck.IsBandit && TacticsBattle.Has(striker, DefaultPerks.Scouting.Patrols, secondary: true))
+            if (!seaHalf && struck.IsBandit && TacticsBattle.Has(striker, DefaultPerks.Scouting.Patrols, secondary: true))
             {
                 factor += DefaultPerks.Scouting.Patrols.SecondaryBonus * TacticsBattle.SituationalScale;
             }
@@ -451,8 +475,8 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            bool sea = TacticsBattle.IsNavalBattleContext(party.MobileParty);
-            if (sea && !PerkChanges.TacticsSeaDamageHalf)
+            // Leadership troop XP, still land-only. The sea option is Tactics damage.
+            if (TacticsBattle.IsNavalBattleContext(party.MobileParty))
             {
                 return;
             }
@@ -468,8 +492,7 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            float xp = TacticsBattle.TrustedCommanderBattle * (sea ? 0.5f : 1f);
-            __result.AddFactor(xp, DefaultPerks.Leadership.TrustedCommander.Name);
+            __result.AddFactor(TacticsBattle.TrustedCommanderBattle, DefaultPerks.Leadership.TrustedCommander.Name);
         }
     }
 
