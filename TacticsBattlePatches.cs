@@ -1,3 +1,5 @@
+using System;
+using System.Reflection;
 using HarmonyLib;
 using SandBox.GameComponents;
 using TaleWorlds.CampaignSystem;
@@ -15,8 +17,8 @@ namespace PerkFixesAndRebalance
 {
     /// <summary>
     /// Experimental: mirror party-leader auto-resolve Tactics (and related) damage into commanded battles at the
-    /// agreed fractions. Most effects are land-only (matching sim). Tactical Mastery also applies in naval battles at
-    /// half strength, like vanilla autoresolve. Captain effects stay vanilla.
+    /// agreed fractions. Most effects are land-only unless Tactics damage at half strength at sea is on, in which case
+    /// a sea battle uses half the land fought rate. Tactical Mastery is always half at sea. Captain effects stay vanilla.
     /// </summary>
     internal static class TacticsBattle
     {
@@ -34,6 +36,39 @@ namespace PerkFixesAndRebalance
         internal static bool Enabled => PerkChanges.TacticsBattleEffects;
 
         internal static MobileParty PartyOf(Agent agent) => FirstMate.PartyOf(agent);
+
+        private static readonly Func<MobileParty, PerkObject, bool, Hero> PerkOwner =
+            AccessTools.Method(typeof(MobileParty), "GetPerkOwnerHero") is MethodInfo method
+                ? (Func<MobileParty, PerkObject, bool, Hero>)method.CreateDelegate(typeof(Func<MobileParty, PerkObject, bool, Hero>))
+                : null;
+
+        /// <summary>
+        /// HasPerk is false at sea for a land-only effect. With the sea option on, the owner still counts so the
+        /// fought-battle mirror can pay half.
+        /// </summary>
+        internal static bool Has(MobileParty party, PerkObject perk, bool secondary = false)
+        {
+            if (party.HasPerk(perk, secondary))
+            {
+                return true;
+            }
+
+            if (!PerkChanges.TacticsSeaDamageHalf || !IsNavalBattleContext(party) || PerkOwner == null)
+            {
+                return false;
+            }
+
+            if (PerkOwner(party, perk, secondary) != null)
+            {
+                return true;
+            }
+
+            PartyRole role = secondary ? perk.SecondaryRole : perk.PrimaryRole;
+            return PerkChanges.ArmyCommanderPerksWhenAlone
+                && role == PartyRole.ArmyCommander
+                && party.Army == null
+                && (party.LeaderHero?.GetPerkValue(perk) ?? false);
+        }
 
         internal static bool IsLandBattleContext(MobileParty party)
         {
@@ -169,8 +204,10 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            // Naval commanded battles: only Tactical Mastery (half), matching sim.
-            if (!land)
+            // Without the sea option, a naval fight keeps only Tactical Mastery at half. With it, the land set is
+            // paid at half of the fought-battle rate. MasteryFactor already includes that sea half.
+            bool seaHalf = !land && PerkChanges.TacticsSeaDamageHalf;
+            if (!land && !seaHalf)
             {
                 float masteryOnly = TacticsBattle.MasteryFactor(striker, reduceIncoming: false);
                 if (masteryOnly != 0f)
@@ -181,10 +218,11 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
+            float seaScale = seaHalf ? 0.5f : 1f;
             float factor = 0f;
             MapEvent battle = striker.MapEvent ?? struck.MapEvent;
 
-            if (attacker.IsInfantry && victim.IsMounted && striker.HasPerk(DefaultPerks.Tactics.TightFormations))
+            if (attacker.IsInfantry && victim.IsMounted && TacticsBattle.Has(striker, DefaultPerks.Tactics.TightFormations))
             {
                 factor += DefaultPerks.Tactics.TightFormations.PrimaryBonus * TacticsBattle.SituationalScale;
             }
@@ -193,35 +231,35 @@ namespace PerkFixesAndRebalance
                 ? Campaign.Current.MapSceneWrapper.GetFaceTerrainType(striker.CurrentNavigationFace)
                 : TerrainType.Plain;
             if ((terrain == TerrainType.Snow || terrain == TerrainType.Forest)
-                && striker.HasPerk(DefaultPerks.Tactics.ExtendedSkirmish))
+                && TacticsBattle.Has(striker, DefaultPerks.Tactics.ExtendedSkirmish))
             {
                 factor += DefaultPerks.Tactics.ExtendedSkirmish.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
             if ((terrain == TerrainType.Plain || terrain == TerrainType.Steppe || terrain == TerrainType.Desert)
-                && striker.HasPerk(DefaultPerks.Tactics.DecisiveBattle))
+                && TacticsBattle.Has(striker, DefaultPerks.Tactics.DecisiveBattle))
             {
                 factor += DefaultPerks.Tactics.DecisiveBattle.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
-            if (!striker.IsBandit && struck.IsBandit && striker.HasPerk(DefaultPerks.Tactics.LawKeeper))
+            if (!striker.IsBandit && struck.IsBandit && TacticsBattle.Has(striker, DefaultPerks.Tactics.LawKeeper))
             {
                 factor += DefaultPerks.Tactics.LawKeeper.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
-            if (striker.HasPerk(DefaultPerks.Tactics.Coaching))
+            if (TacticsBattle.Has(striker, DefaultPerks.Tactics.Coaching))
             {
                 factor += TacticsBattle.CoachingBattle;
             }
 
             int strikerHealthy = striker.MemberRoster.TotalHealthyCount;
             int struckHealthy = struck.MemberRoster.TotalHealthyCount;
-            if (strikerHealthy > struckHealthy && striker.HasPerk(DefaultPerks.Tactics.Encirclement))
+            if (strikerHealthy > struckHealthy && TacticsBattle.Has(striker, DefaultPerks.Tactics.Encirclement))
             {
                 factor += DefaultPerks.Tactics.Encirclement.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
-            if (strikerHealthy < struckHealthy && striker.HasPerk(DefaultPerks.Tactics.Counteroffensive, checkSecondaryRole: true))
+            if (strikerHealthy < struckHealthy && TacticsBattle.Has(striker, DefaultPerks.Tactics.Counteroffensive, secondary: true))
             {
                 factor += TacticsBattle.CounterOffensiveBattle;
             }
@@ -229,40 +267,40 @@ namespace PerkFixesAndRebalance
             bool struckIsDefender = battle != null && IsOnSide(battle, struck, BattleSideEnum.Defender);
             bool strikerIsAttacker = battle != null && !struckIsDefender;
 
-            if (battle != null && battle.IsSiegeAssault && strikerIsAttacker && striker.HasPerk(DefaultPerks.Tactics.Besieged))
+            if (battle != null && battle.IsSiegeAssault && strikerIsAttacker && TacticsBattle.Has(striker, DefaultPerks.Tactics.Besieged))
             {
                 factor += DefaultPerks.Tactics.Besieged.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
-            if (struckIsDefender && striker.HasPerk(DefaultPerks.Scouting.Vanguard))
+            if (struckIsDefender && TacticsBattle.Has(striker, DefaultPerks.Scouting.Vanguard))
             {
                 factor += DefaultPerks.Scouting.Vanguard.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
             if (battle != null && (battle.IsSiegeOutside || battle.IsSallyOut) && strikerIsAttacker
-                && striker.HasPerk(DefaultPerks.Scouting.Rearguard, checkSecondaryRole: true))
+                && TacticsBattle.Has(striker, DefaultPerks.Scouting.Rearguard, secondary: true))
             {
                 factor += DefaultPerks.Scouting.Rearguard.SecondaryBonus * TacticsBattle.SituationalScale;
             }
 
             if (battle != null && battle.IsSallyOut && struckIsDefender
-                && striker.HasPerk(DefaultPerks.Scouting.Vanguard, checkSecondaryRole: true))
+                && TacticsBattle.Has(striker, DefaultPerks.Scouting.Vanguard, secondary: true))
             {
                 factor += DefaultPerks.Scouting.Vanguard.SecondaryBonus * TacticsBattle.SituationalScale;
             }
 
             if (battle != null && battle.IsFieldBattle && strikerIsAttacker
-                && striker.HasPerk(DefaultPerks.Tactics.Counteroffensive))
+                && TacticsBattle.Has(striker, DefaultPerks.Tactics.Counteroffensive))
             {
                 factor += TacticsBattle.CounterOffensiveBattle;
             }
 
-            if (battle != null && battle.IsSiegeAssault && strikerIsAttacker && striker.HasPerk(DefaultPerks.Tactics.OnTheMarch))
+            if (battle != null && battle.IsSiegeAssault && strikerIsAttacker && TacticsBattle.Has(striker, DefaultPerks.Tactics.OnTheMarch))
             {
                 factor += TacticsBattle.OnTheMarchSiegeAttack;
             }
 
-            if (struck.IsBandit && striker.HasPerk(DefaultPerks.Scouting.Patrols, checkSecondaryRole: true))
+            if (struck.IsBandit && TacticsBattle.Has(striker, DefaultPerks.Scouting.Patrols, secondary: true))
             {
                 factor += DefaultPerks.Scouting.Patrols.SecondaryBonus * TacticsBattle.SituationalScale;
             }
@@ -272,7 +310,7 @@ namespace PerkFixesAndRebalance
             {
                 factor += strikerLeader.GetSkillValue(DefaultSkills.Tactics) * TacticsBattle.SkillPerLevel;
 
-                if (struck.LeaderHero != null && striker.HasPerk(DefaultPerks.Tactics.PreBattleManeuvers, checkSecondaryRole: true))
+                if (struck.LeaderHero != null && TacticsBattle.Has(striker, DefaultPerks.Tactics.PreBattleManeuvers, secondary: true))
                 {
                     int diff = strikerLeader.GetSkillValue(DefaultSkills.Tactics)
                         - struck.LeaderHero.GetSkillValue(DefaultSkills.Tactics);
@@ -281,9 +319,14 @@ namespace PerkFixesAndRebalance
                         factor += diff * TacticsBattle.PreBattlePerSkillPoint;
                     }
                 }
-
-                factor += TacticsBattle.MasteryFactor(striker, reduceIncoming: false);
             }
+
+            if (seaScale != 1f)
+            {
+                factor *= seaScale;
+            }
+
+            factor += TacticsBattle.MasteryFactor(striker, reduceIncoming: false);
 
             if (factor != 0f)
             {
@@ -348,7 +391,8 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            if (!land)
+            bool seaHalf = !land && PerkChanges.TacticsSeaDamageHalf;
+            if (!land && !seaHalf)
             {
                 float masteryOnly = TacticsBattle.MasteryFactor(struck, reduceIncoming: true);
                 if (masteryOnly != 0f)
@@ -359,15 +403,16 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
+            float seaScale = seaHalf ? 0.5f : 1f;
             float factor = 0f;
 
             // Loose Formations: reduce ranged damage to infantry (sim adds negative factor on the hit).
-            if (attacker.IsRanged && victim.IsInfantry && struck.HasPerk(DefaultPerks.Tactics.LooseFormations))
+            if (attacker.IsRanged && victim.IsInfantry && TacticsBattle.Has(struck, DefaultPerks.Tactics.LooseFormations))
             {
                 factor += DefaultPerks.Tactics.LooseFormations.PrimaryBonus * TacticsBattle.SituationalScale;
             }
 
-            if (victim.Tier >= 3 && struck.HasPerk(DefaultPerks.Tactics.EliteReserves))
+            if (victim.Tier >= 3 && TacticsBattle.Has(struck, DefaultPerks.Tactics.EliteReserves))
             {
                 factor += TacticsBattle.EliteReservesBattle;
             }
@@ -376,6 +421,11 @@ namespace PerkFixesAndRebalance
             if (struckLeader != null)
             {
                 factor -= struckLeader.GetSkillValue(DefaultSkills.Tactics) * TacticsBattle.SkillPerLevel;
+            }
+
+            if (seaScale != 1f)
+            {
+                factor *= seaScale;
             }
 
             factor += TacticsBattle.MasteryFactor(struck, reduceIncoming: true);
@@ -395,8 +445,13 @@ namespace PerkFixesAndRebalance
     {
         private static void Postfix(FlattenedTroopRosterElement troopRosterElement, PartyBase party, ref ExplainedNumber __result)
         {
-            if (!TacticsBattle.Enabled || party?.MobileParty == null || !party.IsMobile
-                || party.MobileParty.IsCurrentlyAtSea || party.MapEvent == null)
+            if (!TacticsBattle.Enabled || party?.MobileParty == null || !party.IsMobile || party.MapEvent == null)
+            {
+                return;
+            }
+
+            bool sea = TacticsBattle.IsNavalBattleContext(party.MobileParty);
+            if (sea && !PerkChanges.TacticsSeaDamageHalf)
             {
                 return;
             }
@@ -407,12 +462,13 @@ namespace PerkFixesAndRebalance
                 return;
             }
 
-            if (!party.MobileParty.HasPerk(DefaultPerks.Leadership.TrustedCommander, checkSecondaryRole: true))
+            if (!TacticsBattle.Has(party.MobileParty, DefaultPerks.Leadership.TrustedCommander, secondary: true))
             {
                 return;
             }
 
-            __result.AddFactor(TacticsBattle.TrustedCommanderBattle, DefaultPerks.Leadership.TrustedCommander.Name);
+            float xp = TacticsBattle.TrustedCommanderBattle * (sea ? 0.5f : 1f);
+            __result.AddFactor(xp, DefaultPerks.Leadership.TrustedCommander.Name);
         }
     }
 

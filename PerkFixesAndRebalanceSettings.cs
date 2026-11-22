@@ -172,8 +172,8 @@ namespace PerkFixesAndRebalance
         [SettingPropertyGroup(Tactics)]
         public bool TacticsXpFromSeaBattles { get; set; }
 
-        [SettingPropertyBool("{=PFx_Mcm_TacticsSeaDamageHalf}Tactics auto-resolve damage at half strength at sea", Order = 2, RequireRestart = false,
-            HintText = "{=PFx_Mcm_TacticsSeaDamageHalf_Hint}Land-only Tactics auto-resolve damage instead applies at half strength at sea, same as Tactical Mastery. Tooltips say Reduced effect at sea. Captain effects stay land-only. Pre-battle Maneuvers' battle advantage is halved at sea too. The Tactics skill's own battle advantage stays land-only." + LoadNote)]
+        [SettingPropertyBool("{=PFx_Mcm_TacticsSeaDamageHalf}Tactics damage at half strength at sea", Order = 2, RequireRestart = false,
+            HintText = "{=PFx_Mcm_TacticsSeaDamageHalf_Hint}Land-only Tactics damage applies at half strength at sea, in auto-resolve and in battles you fight when that option is on. Fought battles use half of their land rate, including the per-point Tactics damage. Tooltips say Reduced effect at sea. Captain effects stay land-only. Vanilla's Tactics battle-advantage effect stays off at sea in auto-resolve." + LoadNote)]
         [SettingPropertyGroup(Tactics)]
         public bool TacticsSeaDamageHalf { get; set; }
 
