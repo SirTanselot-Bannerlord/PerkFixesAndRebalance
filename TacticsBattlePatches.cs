@@ -222,7 +222,8 @@ namespace PerkFixesAndRebalance
             float factor = 0f;
             MapEvent battle = striker.MapEvent ?? struck.MapEvent;
 
-            if (attacker.IsInfantry && victim.IsMounted && TacticsBattle.Has(striker, DefaultPerks.Tactics.TightFormations))
+            // No cavalry at sea, so this matchup stays land-only even when the other Tactics damage is halved there.
+            if (!seaHalf && attacker.IsInfantry && victim.IsMounted && TacticsBattle.Has(striker, DefaultPerks.Tactics.TightFormations))
             {
                 factor += DefaultPerks.Tactics.TightFormations.PrimaryBonus * TacticsBattle.SituationalScale;
             }

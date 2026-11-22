@@ -222,8 +222,8 @@ namespace PerkFixesAndRebalance
         /// <summary>
         /// These primaries are auto-resolve damage and land-only. NavalReduced is a flat half at sea, which sim already
         /// applies when it passes the battle environment. Counter Offensive's secondary is the same kind of damage.
-        /// Captain secondaries stay land-only. Pre-battle Maneuvers is not flagged: sim adds the full skill gap once
-        /// the perk counts as present.
+        /// Captain secondaries stay land-only. Tight Formations stays land-only: it is infantry against cavalry.
+        /// Pre-battle Maneuvers is not flagged: sim adds the full skill gap once the perk counts as present.
         /// </summary>
         private static void ApplyTacticsSeaDamageEnvironments(DefaultPerks perks, bool halfAtSea)
         {
@@ -238,11 +238,12 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_tacticsCounteroffensive",
                 primaryEffectEnvironment: environment,
                 secondaryEffectEnvironment: environment);
+            // Infantry against cavalry. No horses at sea, so a previous "reduced at sea" tag is put back.
+            Edit(perks, "_tacticsTightFormations", primaryEffectEnvironment: PerkObject.EffectEnvironment.LandOnly);
         }
 
         private static readonly string[] TacticsSeaDamagePrimary =
         {
-            "_tacticsTightFormations",
             "_tacticsLooseFormations",
             "_tacticsExtendedSkirmish",
             "_tacticsDecisiveBattle",
