@@ -140,7 +140,7 @@ namespace PerkFixesAndRebalance
     /// <summary>
     /// Skill-scaled role capstones (Price of Loyalty, Uncanny Insight) are read from the role hero's character. With the
     /// leader-or-role-hero option, the perk can come from either and the higher of their two skills is used.
-    /// Masterwork's Engineering read moved into this method; the siege model no longer calls GetSkillValue.
+    /// The siege model passes the party leader for Masterwork, so its perk and Engineering are read from the engineer here.
     /// </summary>
     [HarmonyPatch(typeof(PerkHelper), nameof(PerkHelper.AddEpicPerkBonusForCharacter))]
     internal static class LeaderOrRoleHeroEpicPerkPatch
@@ -165,13 +165,18 @@ namespace PerkFixesAndRebalance
             MobileParty party = character?.HeroObject?.PartyBelongedTo;
             if (masterworkSkill && !PerkChanges.LeaderOrRoleHero)
             {
-                if (character == null || !character.GetPerkValue(perk) || party == null)
+                if (party == null)
                 {
                     return true;
                 }
 
-                int engineering = party.GetEffectiveRoleHolder(PartyRole.Engineer)?.GetSkillValue(skillType) ?? 0;
-                ApplyScaled(perk, isPrimaryBonus, ref bonuses, skillRequired, engineering, battleEnvironment);
+                // character is the party leader. The engineer needs the perk; with none assigned, that is the leader.
+                Hero engineer = party.GetEffectiveRoleHolder(PartyRole.Engineer);
+                if (engineer != null && engineer.GetPerkValue(perk))
+                {
+                    ApplyScaled(perk, isPrimaryBonus, ref bonuses, skillRequired, engineer.GetSkillValue(skillType), battleEnvironment);
+                }
+
                 return false;
             }
 
