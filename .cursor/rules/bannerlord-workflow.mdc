@@ -12,10 +12,10 @@ Localization details: `.cursor/rules/localization.mdc` (also always on).
 - **Module:** `PerkFixesAndRebalance`, deployed to
   `D:\SteamLibrary\steamapps\common\Mount & Blade II Bannerlord\Modules\PerkFixesAndRebalance`.
 - **Deploy** every finished change that builds. Build with `-p:SkipBannerlordDeploy=true`,
-  copy `SubModule.xml`, `ModuleData\` (when present), and the DLL/PDB into the module
-  folder, and if the DLL is locked run
-  `"D:\Games\Bannerlord\Mod-dev\PerkFixesAndRebalance\tools\deploy-watcher.ps1" -Once`
+  then run `"D:\Games\Bannerlord\Mod-dev\tools\deploy-watcher.ps1" -Repo "D:\Games\Bannerlord\Mod-dev\PerkFixesAndRebalance" -Once`
   in the agent Shell (`block_until_ms: 0`, `notify_on_output` `DEPLOYED|UP TO DATE|FAILED|MISMATCH`).
+  It copies the DLL, PDB, SubModule.xml, `GUI\` and `ModuleData\` right away if the game
+  is closed, otherwise once it closes.
 - **Localization:** when adding or changing player-facing strings, follow
   `localization.mdc` (tag with `{=PFx_…}`, update `ModuleData/Languages/pfx_strings_en.xml`,
   run `powershell -File tools/check-localization.ps1` until it prints `Localization OK`).
@@ -24,10 +24,12 @@ Localization details: `.cursor/rules/localization.mdc` (also always on).
   approval. Do not drop the deploy.
 - Never `Start-Process` a watcher, and never poll or `AwaitShell` for it. End the
   turn after starting it. Confirm in chat after any deploy.
-- **Commit after every finished change** that builds. Stage only the files you
+- **Do not commit or push unless asked.** When asked, stage only the files you
   changed (`git add <paths>`, `git commit -- <paths>`); the tree can hold other
-  uncommitted work. No push or amend unless asked.
+  uncommitted work. No amend unless asked.
 - **Version bumps and release zips only when asked.** `dist/` stays gitignored.
   Remove debug logging and stray log files (repo and module folder) before zipping.
   Release zips must include `ModuleData\` next to `bin\` and `SubModule.xml`.
-- Work only in this repo. Never run or edit another mod's watcher or files.
+- **Code only in this repo.** Never edit another mod's code, or run the shared watcher for another mod.
+- Verify behavior from installed code, DLLs, or module data before asking the
+  user to check it in game. Ask only when the code cannot answer it.
