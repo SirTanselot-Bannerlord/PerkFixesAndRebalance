@@ -12,7 +12,7 @@ Localization details: `.cursor/rules/localization.mdc` (also always on).
 - **Module:** `PerkFixesAndRebalance`, deployed to
   `D:\SteamLibrary\steamapps\common\Mount & Blade II Bannerlord\Modules\PerkFixesAndRebalance`.
 - **Deploy** every finished change that builds. Build with `-p:SkipBannerlordDeploy=true`,
-  then run `"D:\Games\Bannerlord\Mod-dev\tools\deploy-watcher.ps1" -Repo "D:\Games\Bannerlord\Mod-dev\PerkFixesAndRebalance" -Once`
+  then run `"D:\Modding\Bannerlord\Mod-dev\tools\deploy-watcher.ps1" -Repo "D:\Modding\Bannerlord\Mod-dev\PerkFixesAndRebalance" -Once`
   in the agent Shell (`block_until_ms: 0`, `notify_on_output` `DEPLOYED|UP TO DATE|FAILED|MISMATCH`).
   It copies the DLL, PDB, SubModule.xml, `GUI\` and `ModuleData\` right away if the game
   is closed, otherwise once it closes.
