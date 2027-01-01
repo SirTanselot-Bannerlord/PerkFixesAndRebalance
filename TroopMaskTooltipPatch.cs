@@ -35,9 +35,6 @@ namespace PerkFixesAndRebalance
         private const TroopUsageFlags CavalryWeapons =
             TroopUsageFlags.OneHandedUser | TroopUsageFlags.ShieldUser | TroopUsageFlags.TwoHandedUser | TroopUsageFlags.PolearmUser;
 
-        private const TroopUsageFlags HorseArcherWeapons =
-            TroopUsageFlags.BowUser | TroopUsageFlags.ThrownUser | TroopUsageFlags.CrossbowUser;
-
         private const TroopUsageFlags WeaponBits =
             CavalryWeapons | TroopUsageFlags.BowUser | TroopUsageFlags.ThrownUser | TroopUsageFlags.CrossbowUser;
 
@@ -157,12 +154,8 @@ namespace PerkFixesAndRebalance
                 impliedWeapons = CavalryWeapons;
                 stance = true;
             }
-            else if (mounted && !onFoot && ranged && !melee)
-            {
-                words.Add(new TextObject("{=PFx_Word_HorseArchers}Horse archers").ToString());
-                impliedWeapons = HorseArcherWeapons;
-                stance = true;
-            }
+            // Mounted + Ranged stays "Mounted": the perks check HasMount and a ranged attack, so javelin cavalry
+            // count too. The game's horse-archer class needs a bow or crossbow. The sentence already says ranged.
             else if (mounted && !onFoot)
             {
                 words.Add(new TextObject("{=PFx_Word_Mounted}Mounted").ToString());
@@ -172,6 +165,11 @@ namespace PerkFixesAndRebalance
             {
                 words.Add(new TextObject("{=PFx_Word_OnFoot}On foot").ToString());
                 stance = true;
+                // On foot does not imply melee: archers fight on foot too.
+                if (melee && !ranged)
+                {
+                    words.Add(new TextObject("{=PFx_Word_Melee}Melee").ToString());
+                }
             }
 
             if (!stance && melee && !ranged)

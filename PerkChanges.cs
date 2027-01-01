@@ -686,7 +686,8 @@ namespace PerkFixesAndRebalance
             SetCaptainMask(perks, "_polearmSteedKiller", TroopUsageFlags.OnFoot | TroopUsageFlags.PolearmUser);
             // Every dismounted melee thrust. A polearm mask would leave out one-handed and two-handed thrusts.
             SetCaptainMask(perks, "_polearmSharpenTheTip", TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
-            SetCaptainMask(perks, "_athleticsSurgingBlow", TroopUsageFlags.OnFoot);
+            // Speed damage in the melee swing, thrust and passive-use formulas only. Missiles never read it.
+            SetCaptainMask(perks, "_athleticsSurgingBlow", TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
             SetCaptainMask(perks, "_athleticsIgnorePain", TroopUsageFlags.OnFoot);
             // Flexible Fighter: infantry, and cavalry when that option is on, get control skills. Ranged (incl. HA)
             // get vigor skills. Foot = Inf+Archer. Any also scores HA. Cavalry formations are added in
@@ -742,6 +743,8 @@ namespace PerkFixesAndRebalance
             Edit(perks, "_athleticsBraced",
                 primaryTroopUsageMask: TroopUsageFlags.OnFoot,
                 secondaryTroopUsageMask: TroopUsageFlags.OnFoot);
+            // Speed damage while on foot, in the melee formulas only (vanilla and RBM). Missiles never read it.
+            Edit(perks, "_athleticsSurgingBlow", primaryTroopUsageMask: TroopUsageFlags.OnFoot | TroopUsageFlags.Melee);
 
             // Troop effects whose code checks a class. IsInfantry is the infantry set. IsRanged is the Ranged bit,
             // so horse archers are included. !IsRanged is Melee. !IsMounted / !HasMount is On foot.

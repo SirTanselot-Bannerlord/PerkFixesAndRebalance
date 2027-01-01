@@ -374,6 +374,8 @@ Mounted, melee weapons, cavalry class.
 | Dash and Slash | Roguery 250 | +2% damage, two handed weapons. |
 | Improved Tools | Engineering 225 | +5% melee damage. |
 
+When they throw javelins while mounted they also get Sagittarius, Horse Archer and Annoying Buzz.
+
 #### Dismounted cavalry
 
 Perks they get only once on foot. They lose the mounted rows above except Nimble Steed, which stays but does nothing. They never get Sprint. They keep Flexible Fighter (+15 Bow, Crossbow and Throwing), because that half follows cavalry class, not whether they are currently mounted.
