@@ -23,7 +23,6 @@ namespace PerkFixesAndRebalance
         private const string SkillBonuses = Battle + "|{=PFx_McmGroup_SkillBonuses}Captain skill bonuses for all troops";
         private const string Athletics = Battle + "|{=PFx_McmGroup_Athletics}Athletics";
         private const string WarriorsMight = Battle + "|{=PFx_McmGroup_WarriorsMight}Warrior's Might (Mariner, 250)";
-        private const string VanillaNoHorse = " Vanilla skips any troop with a horse in its equipment, so cavalry and horse archers never get it, even on foot.";
         private const string Campaign = "{=PFx_McmGroup_Campaign}Campaign";
         private const string Crossbow = Campaign + "|{=PFx_McmGroup_Crossbow}Crossbow";
         private const string Steward = Campaign + "|{=PFx_McmGroup_Steward}Steward";
@@ -36,7 +35,6 @@ namespace PerkFixesAndRebalance
         private const string Shipmaster = Campaign + "|{=PFx_McmGroup_Shipmaster}Shipmaster (War Sails)";
         private const string Descriptions = "{=PFx_McmGroup_Descriptions}Description fixes";
         private const string Experimental = "{=PFx_McmGroup_Experimental}Experimental";
-        private const string LoadNote = " Applies when you click Done, or when a game is loaded.";
 
         public override string Id => "PerkFixesAndRebalance";
         // MCM shows DisplayName as-is (unlike setting and group names), so resolve the {=id} here.
@@ -58,202 +56,202 @@ namespace PerkFixesAndRebalance
         }
 
         [SettingPropertyInteger("{=PFx_Mcm_ShatteringArmorPenetration}Armor penetration %", 0, 100, "0", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_ShatteringArmorPenetration_Hint}Armor penetration from each perk, personal and captain. Vanilla is 50." + LoadNote)]
+            HintText = "{=PFx_Mcm_ShatteringArmorPenetration_Hint}Armor penetration from each perk, personal and captain. Vanilla is 50.")]
         [SettingPropertyGroup(Shattering, GroupOrder = 0)]
         public int ShatteringArmorPenetration { get; set; } = 25;
 
         [SettingPropertyBool("{=PFx_Mcm_VandalTwoHandedOnly}Two-handed weapons only", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_VandalTwoHandedOnly_Hint}Heroes get the armor penetration only with two-handed weapons. Regular troops, including troops given the perk by RBM, keep vanilla: every attack." + LoadNote)]
+            HintText = "{=PFx_Mcm_VandalTwoHandedOnly_Hint}Heroes get the armor penetration only with two-handed weapons. Troops keep it on every attack, as in vanilla.")]
         [SettingPropertyGroup(Vandal, GroupOrder = 1)]
         public bool VandalTwoHandedOnly { get; set; } = true;
 
         [SettingPropertyInteger("{=PFx_Mcm_VandalArmorPenetration}Armor penetration %", 0, 100, "0", Order = 1, RequireRestart = false,
-            HintText = "{=PFx_Mcm_VandalArmorPenetration_Hint}Armor penetration from Vandal. Vanilla is 25." + LoadNote)]
+            HintText = "{=PFx_Mcm_VandalArmorPenetration_Hint}Armor penetration from Vandal. Vanilla is 25.")]
         [SettingPropertyGroup(Vandal)]
         public int VandalArmorPenetration { get; set; } = 25;
 
         [SettingPropertyBool("{=PFx_Mcm_WarriorsMightOnLand}Melee damage on land", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_WarriorsMightOnLand_Hint}The personal melee damage also applies in land battles. Vanilla only applies it in naval battles. The captain throwing bonus stays naval." + LoadNote)]
+            HintText = "{=PFx_Mcm_WarriorsMightOnLand_Hint}The personal melee damage also applies on land. Vanilla applies it only at sea. The captain throwing bonus stays sea-only.")]
         [SettingPropertyGroup(WarriorsMight, GroupOrder = 4)]
         public bool WarriorsMightOnLand { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_ShieldMovementSpeedFix}Movement speed perks work while holding a shield", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_ShieldMovementSpeedFix_Hint}Vanilla skips these while a troop has a shield in its off hand: captain Morning Exercise, Shield Bearer, Fleet of Foot, Reckless Charge, Footwork, Form Fitting Armor and Sprint, and personal Morning Exercise and Self Medication. This applies them with a shield too." + LoadNote)]
+            HintText = "{=PFx_Mcm_ShieldMovementSpeedFix_Hint}Footwork, Sprint, Fleet of Foot and the other movement speed perks also apply to troops holding a shield. Vanilla skips them.")]
         [SettingPropertyGroup(MovementSpeed, GroupOrder = 1)]
         public bool ShieldMovementSpeedFix { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_FormFittingArmorOnce}Form Fitting Armor (Athletics, 50): applies once", Order = 1, RequireRestart = false,
-            HintText = "{=PFx_Mcm_FormFittingArmorOnce_Hint}Vanilla adds the captain bonus twice to tier 3+ infantry without a shield (+8%), once to others without a shield, and not at all to non-infantry with a shield. This gives every tier 3+ unmounted troop +4%, as described." + LoadNote)]
+            HintText = "{=PFx_Mcm_FormFittingArmorOnce_Hint}Every tier 3+ troop on foot gets +4%, as described. Vanilla gives some +8% and others nothing.")]
         [SettingPropertyGroup(MovementSpeed)]
         public bool FormFittingArmorOnce { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_WrappedHandlesAllTroops}Wrapped Handles (One-Handed, 25)", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_WrappedHandlesAllTroops_Hint}The captain +One Handed skill goes to every troop in the formation, mounted or on foot." + VanillaNoHorse + LoadNote)]
+            HintText = "{=PFx_Mcm_WrappedHandlesAllTroops_Hint}Every troop in the formation gets the captain's +One Handed skill. Vanilla skips troops that own a horse, even on foot.")]
         [SettingPropertyGroup(SkillBonuses, GroupOrder = 2)]
         public bool WrappedHandlesAllTroops { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_StrongGripAllTroops}Strong Grip (Two-Handed, 25)", Order = 1, RequireRestart = false,
-            HintText = "{=PFx_Mcm_StrongGripAllTroops_Hint}The captain +Two Handed skill goes to every troop in the formation, mounted or on foot." + VanillaNoHorse + LoadNote)]
+            HintText = "{=PFx_Mcm_StrongGripAllTroops_Hint}Every troop in the formation gets the captain's +Two Handed skill. Vanilla skips troops that own a horse, even on foot.")]
         [SettingPropertyGroup(SkillBonuses)]
         public bool StrongGripAllTroops { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_CleanThrustAllTroops}Clean Thrust (Polearm, 75)", Order = 2, RequireRestart = false,
-            HintText = "{=PFx_Mcm_CleanThrustAllTroops_Hint}The captain +Polearm skill goes to every troop in the formation, mounted or on foot." + VanillaNoHorse + LoadNote)]
+            HintText = "{=PFx_Mcm_CleanThrustAllTroops_Hint}Every troop in the formation gets the captain's +Polearm skill. Vanilla skips troops that own a horse, even on foot.")]
         [SettingPropertyGroup(SkillBonuses)]
         public bool CleanThrustAllTroops { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_CounterweightAllTroops}Counterweight (Polearm, 250)", Order = 3, RequireRestart = false,
-            HintText = "{=PFx_Mcm_CounterweightAllTroops_Hint}The captain +Polearm skill goes to every troop in the formation, mounted or on foot." + VanillaNoHorse + LoadNote)]
+            HintText = "{=PFx_Mcm_CounterweightAllTroops_Hint}Every troop in the formation gets the captain's +Polearm skill. Vanilla skips troops that own a horse, even on foot.")]
         [SettingPropertyGroup(SkillBonuses)]
         public bool CounterweightAllTroops { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_FlexibleFighterScoreHorseArchers}Flexible Fighter (Throwing, 50): also score for horse archers", Order = 4, RequireRestart = false,
-            HintText = "{=PFx_Mcm_FlexibleFighterScoreHorseArchers_Hint}Order-of-battle only. Vanilla tags Foot (infantry and archers). Horse archers get the melee-skill half of the captain bonus but do not score. When on, the tag is Any so horse-archer formations score it too. Does not change who receives the bonus in battle." + LoadNote)]
+            HintText = "{=PFx_Mcm_FlexibleFighterScoreHorseArchers_Hint}Horse archer formations also count this perk when Order of Battle picks a captain. Who gets the bonus is unchanged.")]
         [SettingPropertyGroup(SkillBonuses)]
         public bool FlexibleFighterScoreHorseArchers { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_FlexibleFighterCavalry}Flexible Fighter (Throwing, 50): cavalry get Bow, Crossbow and Throwing", Order = 5, RequireRestart = false,
-            HintText = "{=PFx_Mcm_FlexibleFighterCavalry_Hint}Cavalry get the same captain skill bonus as infantry. Archers and horse archers still get One Handed, Two Handed and Polearm only. Turn off for vanilla, where cavalry get nothing from this perk." + LoadNote)]
+            HintText = "{=PFx_Mcm_FlexibleFighterCavalry_Hint}Cavalry get Bow, Crossbow and Throwing from the captain, like infantry. Vanilla gives cavalry nothing from this perk.")]
         [SettingPropertyGroup(SkillBonuses)]
         public bool FlexibleFighterCavalry { get; set; } = true;
 
         [SettingPropertyFloatingInteger("{=PFx_Mcm_MightyBlowHitpointsPerSkillPoint}Mighty Blow (275): HP per Athletics point above 250", 0.05f, 2f, "0.000", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_MightyBlowHitpointsPerSkillPoint_Hint}Personal hit points per Athletics point above 250. Vanilla is 1. The stun-on-block effect is unchanged." + LoadNote)]
+            HintText = "{=PFx_Mcm_MightyBlowHitpointsPerSkillPoint_Hint}Personal HP per Athletics point above 250. Vanilla is 1.")]
         [SettingPropertyGroup(Athletics, GroupOrder = 3)]
         public float MightyBlowHitpointsPerSkillPoint { get; set; } = 1f;
 
         [SettingPropertyBool("{=PFx_Mcm_PickedShotsCrossbowOnly}Picked Shots (250): crossbow troops only", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_PickedShotsCrossbowOnly_Hint}The -50% wage for tier 4+ ranged troops and the +5 HP for ranged troops only apply to troops that carry a crossbow." + LoadNote)]
+            HintText = "{=PFx_Mcm_PickedShotsCrossbowOnly_Hint}The wage cut and the +5 HP only apply to troops that carry a crossbow.")]
         [SettingPropertyGroup(Crossbow, GroupOrder = 0)]
         public bool PickedShotsCrossbowOnly { get; set; } = true;
 
         [SettingPropertyFloatingInteger("{=PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint}Price of Loyalty (275): % per Steward point", 0.05f, 1f, "0.000", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint_Hint}Percentage points for both effects (quartermaster food, wages and combat morale loss per Steward above 250; governor tax per Steward above 200). 0.5 is vanilla 0.5% per point." + LoadNote)]
+            HintText = "{=PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint_Hint}Percent per Steward point, for both effects. Vanilla is 0.5.")]
         [SettingPropertyGroup(Steward, GroupOrder = 1)]
         public float PriceOfLoyaltyPercentPerSkillPoint { get; set; } = 0.5f;
 
         [SettingPropertyBool("{=PFx_Mcm_ArtisanCommunityQuartermaster}Artisan Community (125): recruit slot from quartermaster", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_ArtisanCommunityQuartermaster_Hint}The +1 recruitment slot with merchant notables comes from the quartermaster of the recruiting hero's party, as described. Vanilla reads the recruiting hero (usually the party leader)." + LoadNote)]
+            HintText = "{=PFx_Mcm_ArtisanCommunityQuartermaster_Hint}The +1 recruit slot comes from the quartermaster, as described. Vanilla reads the recruiting hero.")]
         [SettingPropertyGroup(Trade, GroupOrder = 2)]
         public bool ArtisanCommunityQuartermaster { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_SledgesSurgeon}Sledges (75): mount HP from surgeon", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_SledgesSurgeon_Hint}The +15 mount HP comes from the party surgeon instead of the party leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_SledgesSurgeon_Hint}The +15 mount HP comes from the surgeon instead of the party leader.")]
         [SettingPropertyGroup(Medicine, GroupOrder = 3)]
         public bool SledgesSurgeon { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_FortitudeTonicSurgeon}Fortitude Tonic (225): hero HP from surgeon", Order = 1, RequireRestart = false,
-            HintText = "{=PFx_Mcm_FortitudeTonicSurgeon_Hint}The party-wide +HP goes to every hero except the surgeon, instead of every hero except the leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_FortitudeTonicSurgeon_Hint}Every hero except the surgeon gets the HP, instead of every hero except the leader.")]
         [SettingPropertyGroup(Medicine)]
         public bool FortitudeTonicSurgeon { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_MinisterOfHealthSurgeon}Minister of Health (275): troop HP from surgeon", Order = 2, RequireRestart = false,
-            HintText = "{=PFx_Mcm_MinisterOfHealthSurgeon_Hint}Troop HP bonus reads the surgeon's perk and Medicine instead of the leader's, in battles and in RBM's auto-resolve." + LoadNote)]
+            HintText = "{=PFx_Mcm_MinisterOfHealthSurgeon_Hint}Troop HP reads the surgeon's perk and Medicine instead of the leader's.")]
         [SettingPropertyGroup(Medicine)]
         public bool MinisterOfHealthSurgeon { get; set; } = true;
 
         [SettingPropertyFloatingInteger("{=PFx_Mcm_MinisterOfHealthHitpointsPerSkillPoint}Minister of Health (275): HP per Medicine point above 250", 0.05f, 2f, "0.000", Order = 3, RequireRestart = false,
-            HintText = "{=PFx_Mcm_MinisterOfHealthHitpointsPerSkillPoint_Hint}Troop HP per Medicine point above 250, from whoever holds the perk. Vanilla is 1. The default 0.675 gives +50 HP at 330 Medicine." + LoadNote)]
+            HintText = "{=PFx_Mcm_MinisterOfHealthHitpointsPerSkillPoint_Hint}Troop HP per Medicine point above 250. Vanilla is 1. 0.675 gives +50 HP at 330.")]
         [SettingPropertyGroup(Medicine)]
         public float MinisterOfHealthHitpointsPerSkillPoint { get; set; } = 0.675f;
 
         [SettingPropertyBool("{=PFx_Mcm_MasterworkEngineerSkill}Masterwork (275): skill from engineer", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_MasterworkEngineerSkill_Hint}The siege engine damage scales with the Engineering of the engineer, who is the one that needs the perk. Vanilla uses the party leader's Engineering." + LoadNote)]
+            HintText = "{=PFx_Mcm_MasterworkEngineerSkill_Hint}The engineer needs the perk, and siege engine damage scales with the engineer's Engineering. Vanilla uses the party leader for both.")]
         [SettingPropertyGroup(Engineering, GroupOrder = 4)]
         public bool MasterworkEngineerSkill { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_TacticalMasteryPartyLeader}Tactical Mastery (275): party leader", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_TacticalMasteryPartyLeader_Hint}Vanilla labels Mastery as army commander but only ever buffs the army leader's own party, and only while an army exists. This makes it a party leader perk so any party (including a lone one) gets it from its leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_TacticalMasteryPartyLeader_Hint}Every party gets the bonus from its own leader. Vanilla gives it only to the army leader's own party.")]
         [SettingPropertyGroup(Tactics, GroupOrder = 5)]
         public bool TacticalMasteryPartyLeader { get; set; } = true;
 
-        [SettingPropertyBool("{=PFx_Mcm_TacticsXpFromSeaBattles}Tactics XP from sea battles", Order = 1, RequireRestart = false,
-            HintText = "{=PFx_Mcm_TacticsXpFromSeaBattles_Hint}Sea battles grant Tactics XP the same way land battles do. Auto-resolve pays 2% of the killed troop's XP reward. A battle you fight pays that same amount for a fatal troop kill. Mariner XP from sea battles stays. Off leaves sea auto-resolve with no Tactics XP, and a sea battle you fight at 1 Tactics XP per hit." + LoadNote)]
+        [SettingPropertyBool("{=PFx_Mcm_TacticsXpPerKill}Tactics XP per kill, shared by role", Order = 1, RequireRestart = false,
+            HintText = "{=PFx_Mcm_TacticsXpPerKill_Hint}Tactics XP comes only from downed enemies, on land and at sea. The army leader gets 60%, each party leader 50% of its party's kills, and each captain 40% of its formation's as both Tactics and Leadership XP. A lone party is its own army.")]
         [SettingPropertyGroup(Tactics)]
-        public bool TacticsXpFromSeaBattles { get; set; }
+        public bool TacticsXpPerKill { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_TacticsSeaDamageHalf}Tactics damage at half strength at sea", Order = 2, RequireRestart = false,
-            HintText = "{=PFx_Mcm_TacticsSeaDamageHalf_Hint}Land-only Tactics damage applies at half strength at sea, in auto-resolve and in battles you fight when that option is on. Fought battles use half of their land rate, including the per-point Tactics damage. Tooltips say Reduced effect at sea. These stay land-only: Tight Formations (infantry against cavalry), Extended Skirmish and Decisive Battle (land terrain), and Besieged (sieges). Captain effects stay land-only. Vanilla's Tactics battle-advantage effect stays off at sea in auto-resolve." + LoadNote)]
+            HintText = "{=PFx_Mcm_TacticsSeaDamageHalf_Hint}Land-only Tactics damage bonuses work at half strength at sea. Tight Formations, Extended Skirmish, Decisive Battle, Besieged and captain effects stay land-only.")]
         [SettingPropertyGroup(Tactics)]
         public bool TacticsSeaDamageHalf { get; set; }
 
         [SettingPropertyBool("{=PFx_Mcm_ArmyCommanderPerksWhenAlone}Army commander perks apply without an army", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_ArmyCommanderPerksWhenAlone_Hint}On The March, Great Leader (battle-start morale), Enemy of the Wood, and Commodore also work for a party that is not in an army, using that party's leader. Does not invent a commander for ad-hoc multi-party battles. Encirclement combat is already party leader; its cohesion discount still needs a real army." + LoadNote)]
+            HintText = "{=PFx_Mcm_ArmyCommanderPerksWhenAlone_Hint}On The March, Great Leader, Enemy of the Wood and Commodore also work for a party outside an army, from its own leader.")]
         [SettingPropertyGroup(ArmyCommander, GroupOrder = 6)]
         public bool ArmyCommanderPerksWhenAlone { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_GildedPurseFirstMate}Gilded Purse (100): ship capture from first mate", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_GildedPurseFirstMate_Hint}The ship capture chance comes from the first mate instead of the party leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_GildedPurseFirstMate_Hint}The ship capture chance comes from the first mate instead of the party leader.")]
         [SettingPropertyGroup(Boatswain, GroupOrder = 7)]
         public bool GildedPurseFirstMate { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_SpecialArrowsFirstMate}Special Arrows (125): sail damage from first mate", Order = 2, RequireRestart = false,
-            HintText = "{=PFx_Mcm_SpecialArrowsFirstMate_Hint}The +40% damage to enemy sails from troops' fire arrows comes from the first mate, as described. Vanilla reads it from the formation captain and adds the captain value instead (+5 flat damage). Captain +5 armor for tier 1-3 troops stays with the captain and only applies in naval battles." + LoadNote)]
+            HintText = "{=PFx_Mcm_SpecialArrowsFirstMate_Hint}The +40% sail damage from fire arrows comes from the first mate, as described. Vanilla reads the captain and adds +5 instead.")]
         [SettingPropertyGroup(Boatswain)]
         public bool SpecialArrowsFirstMate { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_PopularCaptainFirstMate}Popular Captain (175): deck size from first mate", Order = 3, RequireRestart = false,
-            HintText = "{=PFx_Mcm_PopularCaptainFirstMate_Hint}The deck size bonus comes from the first mate instead of the party leader. The mariner recruitment discount stays with the leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_PopularCaptainFirstMate_Hint}The deck size bonus comes from the first mate instead of the party leader.")]
         [SettingPropertyGroup(Boatswain)]
         public bool PopularCaptainFirstMate { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_PortAuthorityFirstMate}Port Authority (200): ship limit from first mate", Order = 6, RequireRestart = false,
-            HintText = "{=PFx_Mcm_PortAuthorityFirstMate_Hint}The +1 ship to the command limit comes from the first mate instead of the party leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_PortAuthorityFirstMate_Hint}The +1 ship command limit comes from the first mate instead of the party leader.")]
         [SettingPropertyGroup(Boatswain)]
         public bool PortAuthorityFirstMate { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_BlessingsOfTheSeaFirstMate}Blessings of the Sea (200): ship limit from first mate", Order = 7, RequireRestart = false,
-            HintText = "{=PFx_Mcm_BlessingsOfTheSeaFirstMate_Hint}The +1 ship to the command limit comes from the first mate instead of the party leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_BlessingsOfTheSeaFirstMate_Hint}The +1 ship command limit comes from the first mate instead of the party leader.")]
         [SettingPropertyGroup(Boatswain)]
         public bool BlessingsOfTheSeaFirstMate { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_ShipwrightsHandFirstMate}Shipwright's Hand (225): ship repair from first mate", Order = 8, RequireRestart = false,
-            HintText = "{=PFx_Mcm_ShipwrightsHandFirstMate_Hint}Repairing your ships from discarded ones comes from the first mate instead of the party leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_ShipwrightsHandFirstMate_Hint}Ship repair from discarded ships comes from the first mate instead of the party leader.")]
         [SettingPropertyGroup(Boatswain)]
         public bool ShipwrightsHandFirstMate { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_MerchantFleetFirstMate}Merchant Fleet (250): battle ship limit from first mate", Order = 9, RequireRestart = false,
-            HintText = "{=PFx_Mcm_MerchantFleetFirstMate_Hint}The +1 ship to the battle limit comes from the first mate instead of the party leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_MerchantFleetFirstMate_Hint}The +1 ship battle limit comes from the first mate instead of the party leader.")]
         [SettingPropertyGroup(Boatswain)]
         public bool MerchantFleetFirstMate { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_UnflinchingNavigator}Unflinching (175): disembark speed from navigator", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_UnflinchingNavigator_Hint}The faster disembarking comes from the navigator instead of the party leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_UnflinchingNavigator_Hint}The faster disembarking comes from the navigator instead of the party leader.")]
         [SettingPropertyGroup(Shipmaster, GroupOrder = 8)]
         public bool UnflinchingNavigator { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_ShoreMasterNavigator}Shore Master (175): recall time from navigator", Order = 1, RequireRestart = false,
-            HintText = "{=PFx_Mcm_ShoreMasterNavigator_Hint}The halved ship recall time comes from the navigator instead of the party leader, so both effects are the navigator's." + LoadNote)]
+            HintText = "{=PFx_Mcm_ShoreMasterNavigator_Hint}The halved ship recall time comes from the navigator instead of the party leader.")]
         [SettingPropertyGroup(Shipmaster)]
         public bool ShoreMasterNavigator { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_FleetCommanderNavigator}Fleet Commander (200): both effects from navigator", Order = 2, RequireRestart = false,
-            HintText = "{=PFx_Mcm_FleetCommanderNavigator_Hint}Both effects (fleet-size speed penalty and skeleton crew) come from the navigator instead of the party leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_FleetCommanderNavigator_Hint}Both effects come from the navigator instead of the party leader.")]
         [SettingPropertyGroup(Shipmaster)]
         public bool FleetCommanderNavigator { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_StormriderNavigator}Stormrider (225): ship limit from navigator", Order = 3, RequireRestart = false,
-            HintText = "{=PFx_Mcm_StormriderNavigator_Hint}The +1 ship limit comes from the navigator instead of the party leader. The troop XP stays with the leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_StormriderNavigator_Hint}The +1 ship limit comes from the navigator instead of the party leader.")]
         [SettingPropertyGroup(Shipmaster)]
         public bool StormriderNavigator { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_MasterAndCommanderNavigator}Master and Commander (225): ship limit from navigator", Order = 4, RequireRestart = false,
-            HintText = "{=PFx_Mcm_MasterAndCommanderNavigator_Hint}The +1 ship limit comes from the navigator instead of the party leader. The troop XP stays with the leader." + LoadNote)]
+            HintText = "{=PFx_Mcm_MasterAndCommanderNavigator_Hint}The +1 ship limit comes from the navigator instead of the party leader.")]
         [SettingPropertyGroup(Shipmaster)]
         public bool MasterAndCommanderNavigator { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_ClarifyPerkDescriptions}Clarify perk descriptions", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_ClarifyPerkDescriptions_Hint}Clearer perk tooltips only: captain conditions, quiver types, auto-resolve wording, and similar. No gameplay change. Turn off if another mod edits those texts." + LoadNote)]
+            HintText = "{=PFx_Mcm_ClarifyPerkDescriptions_Hint}Clearer perk tooltips, no gameplay change. Turn off if another mod edits them.")]
         [SettingPropertyGroup(Descriptions, GroupOrder = 0)]
         public bool ClarifyPerkDescriptions { get; set; } = true;
 
         [SettingPropertyBool("{=PFx_Mcm_LeaderOrRoleHero}Role perks from party leader or role hero", Order = 0, RequireRestart = false,
-            HintText = "{=PFx_Mcm_LeaderOrRoleHero_Hint}A scout, quartermaster, surgeon, engineer, first mate or navigator effect applies if either that role's hero or the party leader has the perk (once). Skill-scaling uses the higher skill. Ship-limit pairs still give +1. Also applies to AI." + LoadNote)]
+            HintText = "{=PFx_Mcm_LeaderOrRoleHero_Hint}A role perk works if either the role's hero or the party leader has it, using the higher skill. AI parties too.")]
         [SettingPropertyGroup(Experimental, GroupOrder = 0)]
         public bool LeaderOrRoleHero { get; set; }
 
         [SettingPropertyBool("{=PFx_Mcm_TacticsBattleEffects}Tactics auto-resolve effects in battles", Order = 1, RequireRestart = false,
-            HintText = "{=PFx_Mcm_TacticsBattleEffects_Hint}Auto-resolve Tactics bonuses also apply in battles you fight, at about 20%–50% strength. Land battles for most effects; Tactical Mastery also at sea at half rate. Captain bonuses are unchanged." + LoadNote)]
+            HintText = "{=PFx_Mcm_TacticsBattleEffects_Hint}Auto-resolve Tactics bonuses also apply in battles you fight, at about 20-50% strength.")]
         [SettingPropertyGroup(Experimental)]
         public bool TacticsBattleEffects { get; set; }
     }

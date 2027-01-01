@@ -140,86 +140,86 @@
     <string id="PFx_McmGroup_Experimental" text="Experimental" />
     <string id="PFx_Mcm_ModName" text="Perk Fixes and Rebalance" />
     <string id="PFx_Mcm_ShatteringArmorPenetration" text="Armor penetration %" />
-    <string id="PFx_Mcm_ShatteringArmorPenetration_Hint" text="Armor penetration from each perk, personal and captain. Vanilla is 50. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_ShatteringArmorPenetration_Hint" text="Armor penetration from each perk, personal and captain. Vanilla is 50." />
     <string id="PFx_Mcm_VandalTwoHandedOnly" text="Two-handed weapons only" />
-    <string id="PFx_Mcm_VandalTwoHandedOnly_Hint" text="Heroes get the armor penetration only with two-handed weapons. Regular troops, including troops given the perk by RBM, keep vanilla: every attack. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_VandalTwoHandedOnly_Hint" text="Heroes get the armor penetration only with two-handed weapons. Troops keep it on every attack, as in vanilla." />
     <string id="PFx_VandalSplit" text="{VALUE}% armor penetration with two-handed weapons for heroes, and with every attack for troops." />
     <string id="PFx_Mcm_WarriorsMightOnLand" text="Melee damage on land" />
-    <string id="PFx_Mcm_WarriorsMightOnLand_Hint" text="The personal melee damage also applies in land battles. Vanilla only applies it in naval battles. The captain throwing bonus stays naval. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_WarriorsMightOnLand_Hint" text="The personal melee damage also applies on land. Vanilla applies it only at sea. The captain throwing bonus stays sea-only." />
     <string id="PFx_Mcm_VandalArmorPenetration" text="Armor penetration %" />
-    <string id="PFx_Mcm_VandalArmorPenetration_Hint" text="Armor penetration from Vandal. Vanilla is 25. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_VandalArmorPenetration_Hint" text="Armor penetration from Vandal. Vanilla is 25." />
     <string id="PFx_Mcm_ShieldMovementSpeedFix" text="Movement speed perks work while holding a shield" />
-    <string id="PFx_Mcm_ShieldMovementSpeedFix_Hint" text="Vanilla skips these while a troop has a shield in its off hand: captain Morning Exercise, Shield Bearer, Fleet of Foot, Reckless Charge, Footwork, Form Fitting Armor and Sprint, and personal Morning Exercise and Self Medication. This applies them with a shield too. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_ShieldMovementSpeedFix_Hint" text="Footwork, Sprint, Fleet of Foot and the other movement speed perks also apply to troops holding a shield. Vanilla skips them." />
     <string id="PFx_Mcm_FormFittingArmorOnce" text="Form Fitting Armor (Athletics, 50): applies once" />
-    <string id="PFx_Mcm_FormFittingArmorOnce_Hint" text="Vanilla adds the captain bonus twice to tier 3+ infantry without a shield (+8%), once to others without a shield, and not at all to non-infantry with a shield. This gives every tier 3+ unmounted troop +4%, as described. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_FormFittingArmorOnce_Hint" text="Every tier 3+ troop on foot gets +4%, as described. Vanilla gives some +8% and others nothing." />
     <string id="PFx_Mcm_WrappedHandlesAllTroops" text="Wrapped Handles (One-Handed, 25)" />
-    <string id="PFx_Mcm_WrappedHandlesAllTroops_Hint" text="The captain +One Handed skill goes to every troop in the formation, mounted or on foot. Vanilla skips any troop with a horse in its equipment, so cavalry and horse archers never get it, even on foot. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_WrappedHandlesAllTroops_Hint" text="Every troop in the formation gets the captain's +One Handed skill. Vanilla skips troops that own a horse, even on foot." />
     <string id="PFx_Mcm_StrongGripAllTroops" text="Strong Grip (Two-Handed, 25)" />
-    <string id="PFx_Mcm_StrongGripAllTroops_Hint" text="The captain +Two Handed skill goes to every troop in the formation, mounted or on foot. Vanilla skips any troop with a horse in its equipment, so cavalry and horse archers never get it, even on foot. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_StrongGripAllTroops_Hint" text="Every troop in the formation gets the captain's +Two Handed skill. Vanilla skips troops that own a horse, even on foot." />
     <string id="PFx_Mcm_CleanThrustAllTroops" text="Clean Thrust (Polearm, 75)" />
-    <string id="PFx_Mcm_CleanThrustAllTroops_Hint" text="The captain +Polearm skill goes to every troop in the formation, mounted or on foot. Vanilla skips any troop with a horse in its equipment, so cavalry and horse archers never get it, even on foot. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_CleanThrustAllTroops_Hint" text="Every troop in the formation gets the captain's +Polearm skill. Vanilla skips troops that own a horse, even on foot." />
     <string id="PFx_Mcm_CounterweightAllTroops" text="Counterweight (Polearm, 250)" />
-    <string id="PFx_Mcm_CounterweightAllTroops_Hint" text="The captain +Polearm skill goes to every troop in the formation, mounted or on foot. Vanilla skips any troop with a horse in its equipment, so cavalry and horse archers never get it, even on foot. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_CounterweightAllTroops_Hint" text="Every troop in the formation gets the captain's +Polearm skill. Vanilla skips troops that own a horse, even on foot." />
     <string id="PFx_Mcm_FlexibleFighterScoreHorseArchers" text="Flexible Fighter (Throwing, 50): also score for horse archers" />
-    <string id="PFx_Mcm_FlexibleFighterScoreHorseArchers_Hint" text="Order-of-battle only. Vanilla tags Foot (infantry and archers). Horse archers get the melee-skill half of the captain bonus but do not score. When on, the tag is Any so horse-archer formations score it too. Does not change who receives the bonus in battle. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_FlexibleFighterScoreHorseArchers_Hint" text="Horse archer formations also count this perk when Order of Battle picks a captain. Who gets the bonus is unchanged." />
     <string id="PFx_Mcm_FlexibleFighterCavalry" text="Flexible Fighter (Throwing, 50): cavalry get Bow, Crossbow and Throwing" />
-    <string id="PFx_Mcm_FlexibleFighterCavalry_Hint" text="Cavalry get the same captain skill bonus as infantry. Archers and horse archers still get One Handed, Two Handed and Polearm only. Turn off for vanilla, where cavalry get nothing from this perk. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_FlexibleFighterCavalry_Hint" text="Cavalry get Bow, Crossbow and Throwing from the captain, like infantry. Vanilla gives cavalry nothing from this perk." />
     <string id="PFx_Mcm_PickedShotsCrossbowOnly" text="Picked Shots (250): crossbow troops only" />
-    <string id="PFx_Mcm_PickedShotsCrossbowOnly_Hint" text="The -50% wage for tier 4+ ranged troops and the +5 HP for ranged troops only apply to troops that carry a crossbow. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_PickedShotsCrossbowOnly_Hint" text="The wage cut and the +5 HP only apply to troops that carry a crossbow." />
     <string id="PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint" text="Price of Loyalty (275): % per Steward point" />
-    <string id="PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint_Hint" text="Percentage points for both effects (quartermaster food, wages and combat morale loss per Steward above 250; governor tax per Steward above 200). 0.5 is vanilla 0.5% per point. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_PriceOfLoyaltyPercentPerSkillPoint_Hint" text="Percent per Steward point, for both effects. Vanilla is 0.5." />
     <string id="PFx_Mcm_ArtisanCommunityQuartermaster" text="Artisan Community (125): recruit slot from quartermaster" />
-    <string id="PFx_Mcm_ArtisanCommunityQuartermaster_Hint" text="The +1 recruitment slot with merchant notables comes from the quartermaster of the recruiting hero's party, as described. Vanilla reads the recruiting hero (usually the party leader). Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_ArtisanCommunityQuartermaster_Hint" text="The +1 recruit slot comes from the quartermaster, as described. Vanilla reads the recruiting hero." />
     <string id="PFx_Mcm_SledgesSurgeon" text="Sledges (75): mount HP from surgeon" />
-    <string id="PFx_Mcm_SledgesSurgeon_Hint" text="The +15 mount HP comes from the party surgeon instead of the party leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_SledgesSurgeon_Hint" text="The +15 mount HP comes from the surgeon instead of the party leader." />
     <string id="PFx_Mcm_FortitudeTonicSurgeon" text="Fortitude Tonic (225): hero HP from surgeon" />
-    <string id="PFx_Mcm_FortitudeTonicSurgeon_Hint" text="The party-wide +HP goes to every hero except the surgeon, instead of every hero except the leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_FortitudeTonicSurgeon_Hint" text="Every hero except the surgeon gets the HP, instead of every hero except the leader." />
     <string id="PFx_Mcm_MinisterOfHealthSurgeon" text="Minister of Health (275): troop HP from surgeon" />
-    <string id="PFx_Mcm_MinisterOfHealthSurgeon_Hint" text="Troop HP bonus reads the surgeon's perk and Medicine instead of the leader's, in battles and in RBM's auto-resolve. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_MinisterOfHealthSurgeon_Hint" text="Troop HP reads the surgeon's perk and Medicine instead of the leader's." />
     <string id="PFx_Mcm_MinisterOfHealthHitpointsPerSkillPoint" text="Minister of Health (275): HP per Medicine point above 250" />
-    <string id="PFx_Mcm_MinisterOfHealthHitpointsPerSkillPoint_Hint" text="Troop HP per Medicine point above 250, from whoever holds the perk. Vanilla is 1. The default 0.675 gives +50 HP at 330 Medicine. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_MinisterOfHealthHitpointsPerSkillPoint_Hint" text="Troop HP per Medicine point above 250. Vanilla is 1. 0.675 gives +50 HP at 330." />
     <string id="PFx_Mcm_MightyBlowHitpointsPerSkillPoint" text="Mighty Blow (275): HP per Athletics point above 250" />
-    <string id="PFx_Mcm_MightyBlowHitpointsPerSkillPoint_Hint" text="Personal hit points per Athletics point above 250. Vanilla is 1. The stun-on-block effect is unchanged. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_MightyBlowHitpointsPerSkillPoint_Hint" text="Personal HP per Athletics point above 250. Vanilla is 1." />
     <string id="PFx_Mcm_MasterworkEngineerSkill" text="Masterwork (275): skill from engineer" />
-    <string id="PFx_Mcm_MasterworkEngineerSkill_Hint" text="The siege engine damage scales with the Engineering of the engineer, who is the one that needs the perk. Vanilla uses the party leader's Engineering. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_MasterworkEngineerSkill_Hint" text="The engineer needs the perk, and siege engine damage scales with the engineer's Engineering. Vanilla uses the party leader for both." />
     <string id="PFx_Mcm_TacticalMasteryPartyLeader" text="Tactical Mastery (275): party leader" />
-    <string id="PFx_Mcm_TacticalMasteryPartyLeader_Hint" text="Vanilla labels Mastery as army commander but only ever buffs the army leader's own party, and only while an army exists. This makes it a party leader perk so any party (including a lone one) gets it from its leader. Applies when you click Done, or when a game is loaded." />
-    <string id="PFx_Mcm_TacticsXpFromSeaBattles" text="Tactics XP from sea battles" />
-    <string id="PFx_Mcm_TacticsXpFromSeaBattles_Hint" text="Sea battles grant Tactics XP the same way land battles do. Auto-resolve pays 2% of the killed troop's XP reward. A battle you fight pays that same amount for a fatal troop kill. Mariner XP from sea battles stays. Off leaves sea auto-resolve with no Tactics XP, and a sea battle you fight at 1 Tactics XP per hit. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_TacticalMasteryPartyLeader_Hint" text="Every party gets the bonus from its own leader. Vanilla gives it only to the army leader's own party." />
+    <string id="PFx_Mcm_TacticsXpPerKill" text="Tactics XP per kill, shared by role" />
+    <string id="PFx_Mcm_TacticsXpPerKill_Hint" text="Tactics XP comes only from downed enemies, on land and at sea. The army leader gets 60%, each party leader 50% of its party's kills, and each captain 40% of its formation's as both Tactics and Leadership XP. A lone party is its own army." />
     <string id="PFx_Mcm_TacticsSeaDamageHalf" text="Tactics damage at half strength at sea" />
-    <string id="PFx_Mcm_TacticsSeaDamageHalf_Hint" text="Land-only Tactics damage applies at half strength at sea, in auto-resolve and in battles you fight when that option is on. Fought battles use half of their land rate, including the per-point Tactics damage. Tooltips say Reduced effect at sea. These stay land-only: Tight Formations (infantry against cavalry), Extended Skirmish and Decisive Battle (land terrain), and Besieged (sieges). Captain effects stay land-only. Vanilla's Tactics battle-advantage effect stays off at sea in auto-resolve. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_TacticsSeaDamageHalf_Hint" text="Land-only Tactics damage bonuses work at half strength at sea. Tight Formations, Extended Skirmish, Decisive Battle, Besieged and captain effects stay land-only." />
     <string id="PFx_Mcm_ArmyCommanderPerksWhenAlone" text="Army commander perks apply without an army" />
-    <string id="PFx_Mcm_ArmyCommanderPerksWhenAlone_Hint" text="On The March, Great Leader (battle-start morale), Enemy of the Wood, and Commodore also work for a party that is not in an army, using that party's leader. Does not invent a commander for ad-hoc multi-party battles. Encirclement combat is already party leader; its cohesion discount still needs a real army. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_ArmyCommanderPerksWhenAlone_Hint" text="On The March, Great Leader, Enemy of the Wood and Commodore also work for a party outside an army, from its own leader." />
     <string id="PFx_Mcm_GildedPurseFirstMate" text="Gilded Purse (100): ship capture from first mate" />
-    <string id="PFx_Mcm_GildedPurseFirstMate_Hint" text="The ship capture chance comes from the first mate instead of the party leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_GildedPurseFirstMate_Hint" text="The ship capture chance comes from the first mate instead of the party leader." />
     <string id="PFx_Mcm_SpecialArrowsFirstMate" text="Special Arrows (125): sail damage from first mate" />
-    <string id="PFx_Mcm_SpecialArrowsFirstMate_Hint" text="The +40% damage to enemy sails from troops' fire arrows comes from the first mate, as described. Vanilla reads it from the formation captain and adds the captain value instead (+5 flat damage). Captain +5 armor for tier 1-3 troops stays with the captain and only applies in naval battles. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_SpecialArrowsFirstMate_Hint" text="The +40% sail damage from fire arrows comes from the first mate, as described. Vanilla reads the captain and adds +5 instead." />
     <string id="PFx_Mcm_PopularCaptainFirstMate" text="Popular Captain (175): deck size from first mate" />
-    <string id="PFx_Mcm_PopularCaptainFirstMate_Hint" text="The deck size bonus comes from the first mate instead of the party leader. The mariner recruitment discount stays with the leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_PopularCaptainFirstMate_Hint" text="The deck size bonus comes from the first mate instead of the party leader." />
     <string id="PFx_Mcm_PortAuthorityFirstMate" text="Port Authority (200): ship limit from first mate" />
-    <string id="PFx_Mcm_PortAuthorityFirstMate_Hint" text="The +1 ship to the command limit comes from the first mate instead of the party leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_PortAuthorityFirstMate_Hint" text="The +1 ship command limit comes from the first mate instead of the party leader." />
     <string id="PFx_Mcm_BlessingsOfTheSeaFirstMate" text="Blessings of the Sea (200): ship limit from first mate" />
-    <string id="PFx_Mcm_BlessingsOfTheSeaFirstMate_Hint" text="The +1 ship to the command limit comes from the first mate instead of the party leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_BlessingsOfTheSeaFirstMate_Hint" text="The +1 ship command limit comes from the first mate instead of the party leader." />
     <string id="PFx_Mcm_ShipwrightsHandFirstMate" text="Shipwright's Hand (225): ship repair from first mate" />
-    <string id="PFx_Mcm_ShipwrightsHandFirstMate_Hint" text="Repairing your ships from discarded ones comes from the first mate instead of the party leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_ShipwrightsHandFirstMate_Hint" text="Ship repair from discarded ships comes from the first mate instead of the party leader." />
     <string id="PFx_Mcm_MerchantFleetFirstMate" text="Merchant Fleet (250): battle ship limit from first mate" />
-    <string id="PFx_Mcm_MerchantFleetFirstMate_Hint" text="The +1 ship to the battle limit comes from the first mate instead of the party leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_MerchantFleetFirstMate_Hint" text="The +1 ship battle limit comes from the first mate instead of the party leader." />
     <string id="PFx_Mcm_UnflinchingNavigator" text="Unflinching (175): disembark speed from navigator" />
-    <string id="PFx_Mcm_UnflinchingNavigator_Hint" text="The faster disembarking comes from the navigator instead of the party leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_UnflinchingNavigator_Hint" text="The faster disembarking comes from the navigator instead of the party leader." />
     <string id="PFx_Mcm_ShoreMasterNavigator" text="Shore Master (175): recall time from navigator" />
-    <string id="PFx_Mcm_ShoreMasterNavigator_Hint" text="The halved ship recall time comes from the navigator instead of the party leader, so both effects are the navigator's. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_ShoreMasterNavigator_Hint" text="The halved ship recall time comes from the navigator instead of the party leader." />
     <string id="PFx_Mcm_FleetCommanderNavigator" text="Fleet Commander (200): both effects from navigator" />
-    <string id="PFx_Mcm_FleetCommanderNavigator_Hint" text="Both effects (fleet-size speed penalty and skeleton crew) come from the navigator instead of the party leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_FleetCommanderNavigator_Hint" text="Both effects come from the navigator instead of the party leader." />
     <string id="PFx_Mcm_StormriderNavigator" text="Stormrider (225): ship limit from navigator" />
-    <string id="PFx_Mcm_StormriderNavigator_Hint" text="The +1 ship limit comes from the navigator instead of the party leader. The troop XP stays with the leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_StormriderNavigator_Hint" text="The +1 ship limit comes from the navigator instead of the party leader." />
     <string id="PFx_Mcm_MasterAndCommanderNavigator" text="Master and Commander (225): ship limit from navigator" />
-    <string id="PFx_Mcm_MasterAndCommanderNavigator_Hint" text="The +1 ship limit comes from the navigator instead of the party leader. The troop XP stays with the leader. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_MasterAndCommanderNavigator_Hint" text="The +1 ship limit comes from the navigator instead of the party leader." />
     <string id="PFx_Mcm_ClarifyPerkDescriptions" text="Clarify perk descriptions" />
-    <string id="PFx_Mcm_ClarifyPerkDescriptions_Hint" text="Clearer perk tooltips only: captain conditions, quiver types, auto-resolve wording, and similar. No gameplay change. Turn off if another mod edits those texts. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_ClarifyPerkDescriptions_Hint" text="Clearer perk tooltips, no gameplay change. Turn off if another mod edits them." />
     <string id="PFx_Mcm_LeaderOrRoleHero" text="Role perks from party leader or role hero" />
-    <string id="PFx_Mcm_LeaderOrRoleHero_Hint" text="A scout, quartermaster, surgeon, engineer, first mate or navigator effect applies if either that role's hero or the party leader has the perk (once). Skill-scaling uses the higher skill. Ship-limit pairs still give +1. Also applies to AI. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_LeaderOrRoleHero_Hint" text="A role perk works if either the role's hero or the party leader has it, using the higher skill. AI parties too." />
     <string id="PFx_Mcm_TacticsBattleEffects" text="Tactics auto-resolve effects in battles" />
-    <string id="PFx_Mcm_TacticsBattleEffects_Hint" text="Auto-resolve Tactics bonuses also apply in battles you fight, at about 20%–50% strength. Land battles for most effects; Tactical Mastery also at sea at half rate. Captain bonuses are unchanged. Applies when you click Done, or when a game is loaded." />
+    <string id="PFx_Mcm_TacticsBattleEffects_Hint" text="Auto-resolve Tactics bonuses also apply in battles you fight, at about 20-50% strength." />
     <string id="PFx5_TacticsFightDealt" text="Damage dealt by troops in land battles you fight: +{a0}%" />
     <string id="PFx5_TacticsFightTaken" text="Damage taken by troops in land battles you fight: -{a0}%" />
     <string id="PFx_Tag_Only" text="{ITEMS} only" />
