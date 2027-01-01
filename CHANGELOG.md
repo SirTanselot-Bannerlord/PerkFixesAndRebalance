@@ -35,3 +35,14 @@ Initial Nexus release. See `NEXUS.md`.
 - Deep Pockets: the party leader's −20% bandit troop wages applies again.
 - Perk tooltips add on foot, mounted, infantry, ranged, or weapon on the land/sea line. Captain suggestions follow those tags. Repeated troop and land/sea words were removed from the sentences.
 - Strong Legs: −50% fall damage and +100% kick damage are marked on foot.
+
+## 1.0.6
+
+- Tactics XP per kill, shared by role (MCM, on by default). Tactics XP comes only from downed enemies, killed or knocked out, in battles the player fights and in auto-resolve, on land and at sea. A downed troop pays 2, 3, 4, 6, 8, 10 or 15 XP for tiers 0 to 6, and a downed lord or companion pays half its level. The army leader gets 60%, the striking troop's party leader 50%, and its formation captain 40% as Tactics XP and 40% as Leadership XP. Shares add up, and a party outside an army is its own army, so its leader gets 110%. In auto-resolve, captains earn only with RBM's auto-resolve. War Sails' Mariner XP is unchanged. Off restores vanilla.
+- Tactics damage at half strength at sea (MCM, off by default). Land-only Tactics damage bonuses apply at half strength at sea, in auto-resolve and, with Tactics auto-resolve effects in battles on, in battles the player fights. Tight Formations, Extended Skirmish, Decisive Battle, Besieged and captain effects stay land-only.
+- Warrior's Might: the personal melee damage also applies on land (MCM, on by default). The captain throwing bonus stays at sea.
+- Vandal: regular troops, including troops RBM gives the perk, keep vanilla's armor penetration on every attack. The two-handed-only rule applies to heroes.
+- Running Throw and Knock Off tooltips show the real 25% effect.
+- Sagittarius, Horse Archer and Annoying Buzz are tagged "Mounted only." instead of "Horse archers only.", since mounted javelin throwers get them too.
+- Tags that say "On foot only." also say "Melee only." when the effect is melee only: Surging Blow, Deadly Purpose, On the Edge, Swift Swing, Sharpen the Tip, Fury, Blade Master, Brute Force and Phalanx.
+- Shorter MCM hints.
